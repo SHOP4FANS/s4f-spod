@@ -1,6 +1,11 @@
 import { MedusaService } from "@medusajs/framework/utils";
 import { Logger } from "@medusajs/framework/types";
-import type { Subscription, EventType } from "spreadconnect-js-sdk";
+import type {
+  Subscription,
+  EventType,
+  Spreadconnect,
+  GetSubscriptionsResponse,
+} from "spreadconnect-js-sdk";
 
 export type SpreadconnectOptions = {
   baseUrl: string;
@@ -44,8 +49,49 @@ class SpreadconnectService extends MedusaService({}) {
     }
   }
 
+  async listWebhooks() {
+    const client: Spreadconnect = await this.getClient();
+    this.logger_.info("Getting webhooks from spreadconnect");
+
+    try {
+      const response = await client.subscriptions.list();
+      if (response.status >= 400) {
+        throw new Error(
+          `Spreadconnect API Error: ${response.status} - ${response.rawBody}`,
+        );
+      }
+
+      return response.data || [];
+    } catch (e) {
+      this.logger_.error("Failed to fetch active webhooks");
+      throw e;
+    }
+  }
+
+  async removeWebhook(subscriptionId: string) {
+    const client: Spreadconnect = await this.getClient();
+    this.logger_.info("Removing a webhook from spreadconnect");
+
+    try {
+      const response = await client.subscriptions.delete(subscriptionId);
+      this.logger_.info(`Subscription with id: ${subscriptionId} was removed`);
+      return {
+        status: 200,
+        message: `Subscription with id: ${subscriptionId} was removed`,
+      };
+    } catch (e) {
+      this.logger_.error(
+        `Subscription with id: ${subscriptionId} could not be removed`,
+      );
+      return {
+        status: 500,
+        message: `Subscription with id: ${subscriptionId} could not be removed`,
+      };
+    }
+  }
+
   async registerWebhooks() {
-    const client = await this.getClient();
+    const client: Spreadconnect = await this.getClient();
     this.logger_.info(
       `Starting webhook registration for endpoint: ${this.options_.medusaUrl}`,
     );
