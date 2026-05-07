@@ -1,10 +1,10 @@
 import { MedusaService } from "@medusajs/framework/utils";
 import { Logger } from "@medusajs/framework/types";
+import { createHmac, timingSafeEqual } from "node:crypto";
 import type {
   Subscription,
   EventType,
   Spreadconnect,
-  GetSubscriptionsResponse,
 } from "spreadconnect-js-sdk";
 
 export type SpreadconnectOptions = {
@@ -12,15 +12,23 @@ export type SpreadconnectOptions = {
   token: string;
   medusaUrl: string;
   webhookSecret: string;
+  defaultCurrencyCode?: string;
+  defaultStockLocationId: string;
 };
 
 type InjectedDependencies = {
   logger: Logger;
 };
 
+type SpreadconnectArticleDeleteResult = {
+  status: "deleted" | "not_found";
+  articleId: number;
+  responseStatus?: number;
+};
+
 class SpreadconnectService extends MedusaService({}) {
   protected options_: SpreadconnectOptions;
-  protected client_: any;
+  protected client_: Spreadconnect | null = null;
   protected logger_: Logger;
 
   constructor({ logger }: InjectedDependencies, options: SpreadconnectOptions) {
@@ -90,6 +98,77 @@ class SpreadconnectService extends MedusaService({}) {
     }
   }
 
+  async deleteArticle(
+    articleId: number,
+  ): Promise<SpreadconnectArticleDeleteResult> {
+    const client: Spreadconnect = await this.getClient();
+
+    try {
+      const response = await client.articles.delete(articleId);
+
+      if (response.status === 404) {
+        this.logger_.warn(
+          `Spreadconnect article ${articleId} was already missing during delete sync.`,
+        );
+
+        return {
+          status: "not_found",
+          articleId,
+          responseStatus: response.status,
+        };
+      }
+
+      if (response.status >= 400) {
+        throw new Error(
+          `Spreadconnect API Error: ${response.status} - ${response.rawBody}`,
+        );
+      }
+
+      this.logger_.info(`Spreadconnect article ${articleId} was deleted`);
+
+      return {
+        status: "deleted",
+        articleId,
+        responseStatus: response.status,
+      };
+    } catch (e) {
+      this.logger_.error(
+        `Failed to delete Spreadconnect article ${articleId}`,
+        e,
+      );
+      throw e;
+    }
+  }
+
+  async getStockBySku(sku: string): Promise<number | undefined> {
+    const client: Spreadconnect = await this.getClient();
+    const normalizedSku = sku.trim();
+
+    if (!normalizedSku) {
+      return undefined;
+    }
+
+    try {
+      const response = await client.stocks.get(normalizedSku);
+      if (response.status >= 400) {
+        throw new Error(
+          `Spreadconnect API Error: ${response.status} - ${response.rawBody}`,
+        );
+      }
+
+      return typeof response.data === "number" &&
+        Number.isFinite(response.data)
+        ? response.data
+        : undefined;
+    } catch (e) {
+      this.logger_.error(
+        `Failed to fetch stock from spreadconnect for SKU ${normalizedSku}`,
+        e,
+      );
+      return undefined;
+    }
+  }
+
   async registerWebhooks() {
     const client: Spreadconnect = await this.getClient();
     this.logger_.info(
@@ -130,6 +209,47 @@ class SpreadconnectService extends MedusaService({}) {
     }
 
     return results;
+  }
+
+  getDefaultCurrencyCode(): string {
+    const configuredCurrency = this.options_.defaultCurrencyCode
+      ?.trim()
+      .toLowerCase();
+
+    return configuredCurrency || "eur";
+  }
+
+  getDefaultStockLocationId(): string {
+    const configuredLocationId = this.options_.defaultStockLocationId?.trim();
+
+    if (!configuredLocationId) {
+      throw new Error(
+        "Spreadconnect option `defaultStockLocationId` must be configured.",
+      );
+    }
+
+    return configuredLocationId;
+  }
+
+  verifyWebhookSignature(rawBody: Buffer, signatureHeader?: string): boolean {
+    if (!signatureHeader || !this.options_.webhookSecret) {
+      return false;
+    }
+
+    const expected = createHmac("sha256", this.options_.webhookSecret)
+      .update(rawBody)
+      .digest("base64");
+
+    const received = signatureHeader.trim();
+
+    const expectedBuffer = Buffer.from(expected, "utf8");
+    const receivedBuffer = Buffer.from(received, "utf8");
+
+    if (expectedBuffer.length !== receivedBuffer.length) {
+      return false;
+    }
+
+    return timingSafeEqual(expectedBuffer, receivedBuffer);
   }
 }
 
