@@ -5,7 +5,6 @@ import type {
   Subscription,
   EventType,
   Spreadconnect,
-  GetSubscriptionsResponse,
 } from "spreadconnect-js-sdk";
 
 export type SpreadconnectOptions = {
@@ -19,6 +18,12 @@ export type SpreadconnectOptions = {
 
 type InjectedDependencies = {
   logger: Logger;
+};
+
+type SpreadconnectArticleDeleteResult = {
+  status: "deleted" | "not_found";
+  articleId: number;
+  responseStatus?: number;
 };
 
 class SpreadconnectService extends MedusaService({}) {
@@ -90,6 +95,48 @@ class SpreadconnectService extends MedusaService({}) {
         status: 500,
         message: `Subscription with id: ${subscriptionId} could not be removed`,
       };
+    }
+  }
+
+  async deleteArticle(
+    articleId: number,
+  ): Promise<SpreadconnectArticleDeleteResult> {
+    const client: Spreadconnect = await this.getClient();
+
+    try {
+      const response = await client.articles.delete(articleId);
+
+      if (response.status === 404) {
+        this.logger_.warn(
+          `Spreadconnect article ${articleId} was already missing during delete sync.`,
+        );
+
+        return {
+          status: "not_found",
+          articleId,
+          responseStatus: response.status,
+        };
+      }
+
+      if (response.status >= 400) {
+        throw new Error(
+          `Spreadconnect API Error: ${response.status} - ${response.rawBody}`,
+        );
+      }
+
+      this.logger_.info(`Spreadconnect article ${articleId} was deleted`);
+
+      return {
+        status: "deleted",
+        articleId,
+        responseStatus: response.status,
+      };
+    } catch (e) {
+      this.logger_.error(
+        `Failed to delete Spreadconnect article ${articleId}`,
+        e,
+      );
+      throw e;
     }
   }
 
