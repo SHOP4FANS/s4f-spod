@@ -1,5 +1,6 @@
 import { MedusaService } from "@medusajs/framework/utils";
 import { Logger } from "@medusajs/framework/types";
+import { createHmac, timingSafeEqual } from "node:crypto";
 import type {
   Subscription,
   EventType,
@@ -12,6 +13,8 @@ export type SpreadconnectOptions = {
   token: string;
   medusaUrl: string;
   webhookSecret: string;
+  defaultCurrencyCode?: string;
+  defaultStockLocationId: string;
 };
 
 type InjectedDependencies = {
@@ -20,7 +23,7 @@ type InjectedDependencies = {
 
 class SpreadconnectService extends MedusaService({}) {
   protected options_: SpreadconnectOptions;
-  protected client_: any;
+  protected client_: Spreadconnect | null = null;
   protected logger_: Logger;
 
   constructor({ logger }: InjectedDependencies, options: SpreadconnectOptions) {
@@ -90,6 +93,35 @@ class SpreadconnectService extends MedusaService({}) {
     }
   }
 
+  async getStockBySku(sku: string): Promise<number | undefined> {
+    const client: Spreadconnect = await this.getClient();
+    const normalizedSku = sku.trim();
+
+    if (!normalizedSku) {
+      return undefined;
+    }
+
+    try {
+      const response = await client.stocks.get(normalizedSku);
+      if (response.status >= 400) {
+        throw new Error(
+          `Spreadconnect API Error: ${response.status} - ${response.rawBody}`,
+        );
+      }
+
+      return typeof response.data === "number" &&
+        Number.isFinite(response.data)
+        ? response.data
+        : undefined;
+    } catch (e) {
+      this.logger_.error(
+        `Failed to fetch stock from spreadconnect for SKU ${normalizedSku}`,
+        e,
+      );
+      return undefined;
+    }
+  }
+
   async registerWebhooks() {
     const client: Spreadconnect = await this.getClient();
     this.logger_.info(
@@ -130,6 +162,47 @@ class SpreadconnectService extends MedusaService({}) {
     }
 
     return results;
+  }
+
+  getDefaultCurrencyCode(): string {
+    const configuredCurrency = this.options_.defaultCurrencyCode
+      ?.trim()
+      .toLowerCase();
+
+    return configuredCurrency || "eur";
+  }
+
+  getDefaultStockLocationId(): string {
+    const configuredLocationId = this.options_.defaultStockLocationId?.trim();
+
+    if (!configuredLocationId) {
+      throw new Error(
+        "Spreadconnect option `defaultStockLocationId` must be configured.",
+      );
+    }
+
+    return configuredLocationId;
+  }
+
+  verifyWebhookSignature(rawBody: Buffer, signatureHeader?: string): boolean {
+    if (!signatureHeader || !this.options_.webhookSecret) {
+      return false;
+    }
+
+    const expected = createHmac("sha256", this.options_.webhookSecret)
+      .update(rawBody)
+      .digest("base64");
+
+    const received = signatureHeader.trim();
+
+    const expectedBuffer = Buffer.from(expected, "utf8");
+    const receivedBuffer = Buffer.from(received, "utf8");
+
+    if (expectedBuffer.length !== receivedBuffer.length) {
+      return false;
+    }
+
+    return timingSafeEqual(expectedBuffer, receivedBuffer);
   }
 }
 

@@ -62,3 +62,65 @@ Join our [Discord server](https://discord.com/invite/medusajs) to meet other com
 - [Twitter](https://twitter.com/medusajs)
 - [LinkedIn](https://www.linkedin.com/company/medusajs)
 - [Medusa Blog](https://medusajs.com/blog/)
+
+## Spreadconnect Webhook Import
+
+This plugin exposes a webhook endpoint for Spreadconnect product events:
+
+- `POST /spreadconnect/webhooks`
+
+Webhook behavior:
+
+- Valid signature + supported/unsupported event: `202` with payload `["accepted"]`
+- Invalid signature: `401`
+- Invalid payload for `Article.added`: `422`
+
+The endpoint validates `X-SPRD-SIGNATURE` as a Base64-encoded SHA256 HMAC
+of the raw request body using your configured `webhookSecret`.
+
+### Product Import (`Article.added`)
+
+For `Article.added`, the plugin maps the incoming article into a Medusa v2
+product and upserts by `external_id`:
+
+- `external_id`: `spreadconnect:article:{article.id}`
+- `status`: `draft`
+- `handle`: deterministic slug based on article title and ID
+- variant price source: `d2cPrice`
+- prices are stored as decimals (`21.56 -> 21.56`)
+- `variant.stock`, when present, enables managed inventory and syncs stock to the configured stock location
+- `b2bPrice` and Spreadconnect IDs are stored in metadata
+
+Tax handling:
+
+- the import passes `d2cPrice` through as-is
+- this plugin assumes `d2cPrice` is a gross price
+- whether Medusa treats that price as tax-inclusive is configured on your Medusa currency/region setup, not in the import mapper
+- if your Medusa pricing is tax-exclusive while `d2cPrice` is gross, checkout totals will be wrong
+
+### Plugin Options
+
+The Spreadconnect module options include:
+
+- `baseUrl: string`
+- `token: string`
+- `medusaUrl: string`
+- `webhookSecret: string`
+- `defaultCurrencyCode?: string` (fallback: `eur`)
+- `defaultStockLocationId: string`
+
+Example:
+
+```ts
+{
+  resolve: "s4f-spod",
+  options: {
+    baseUrl: process.env.SPREADCONNECT_BASE_URL,
+    token: process.env.SPREADCONNECT_TOKEN,
+    medusaUrl: `${process.env.MEDUSA_BACKEND_URL}/spreadconnect/webhooks`,
+    webhookSecret: process.env.SPREADCONNECT_WEBHOOK_SECRET,
+    defaultCurrencyCode: "eur",
+    defaultStockLocationId: process.env.SPREADCONNECT_DEFAULT_STOCK_LOCATION_ID,
+  },
+}
+```
