@@ -2,9 +2,13 @@ import { MedusaService } from "@medusajs/framework/utils";
 import { Logger } from "@medusajs/framework/types";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import type {
+  AvailableShippingType,
+  CreateOrder,
+  Order,
   Subscription,
   EventType,
   Spreadconnect,
+  UpdateOrder,
 } from "spreadconnect-js-sdk";
 
 export type SpreadconnectOptions = {
@@ -24,6 +28,12 @@ type SpreadconnectArticleDeleteResult = {
   status: "deleted" | "not_found";
   articleId: number;
   responseStatus?: number;
+};
+
+type SpreadconnectApiResponse<T> = {
+  status: number;
+  data?: T;
+  rawBody?: string;
 };
 
 class SpreadconnectService extends MedusaService({}) {
@@ -138,6 +148,67 @@ class SpreadconnectService extends MedusaService({}) {
       );
       throw e;
     }
+  }
+
+  private assertSuccessfulResponse<T>(
+    response: SpreadconnectApiResponse<T>,
+    operation: string,
+  ): T {
+    if (response.status >= 400) {
+      throw new Error(
+        `Spreadconnect API Error during ${operation}: ${response.status} - ${response.rawBody}`,
+      );
+    }
+
+    return response.data as T;
+  }
+
+  async createOrder(payload: CreateOrder): Promise<Order> {
+    const client: Spreadconnect = await this.getClient();
+    const response = await client.orders.create(payload);
+
+    return this.assertSuccessfulResponse(response, "order create");
+  }
+
+  async updateOrder(orderId: string, payload: UpdateOrder): Promise<Order> {
+    const client: Spreadconnect = await this.getClient();
+    const response = await client.orders.update(orderId, payload);
+
+    return this.assertSuccessfulResponse(response, "order update");
+  }
+
+  async getShippingTypes(orderId: string): Promise<AvailableShippingType[]> {
+    const client: Spreadconnect = await this.getClient();
+    const response = await client.orders.get_available_shipping_types(orderId);
+
+    return this.assertSuccessfulResponse(response, "get shipping types") ?? [];
+  }
+
+  async setShippingType(
+    orderId: string,
+    shippingTypeId: string,
+  ): Promise<void> {
+    const client: Spreadconnect = await this.getClient();
+    const response = await client.orders.set_shipping_type(
+      orderId,
+      shippingTypeId,
+    );
+
+    this.assertSuccessfulResponse(response, "set shipping type");
+  }
+
+  async confirmOrder(orderId: string): Promise<void> {
+    const client: Spreadconnect = await this.getClient();
+    const response = await client.orders.confirm(orderId);
+
+    this.assertSuccessfulResponse(response, "order confirm");
+  }
+
+  async cancelOrder(orderId: string): Promise<void> {
+    const client: Spreadconnect = await this.getClient();
+    const response = await client.orders.cancel(orderId);
+
+    this.assertSuccessfulResponse(response, "order cancel");
   }
 
   async getStockBySku(sku: string): Promise<number | undefined> {

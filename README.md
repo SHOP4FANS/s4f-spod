@@ -113,7 +113,7 @@ Example:
 
 ```ts
 {
-  resolve: "s4f-spod",
+  resolve: "s4f-spreadconnect",
   options: {
     baseUrl: process.env.SPREADCONNECT_BASE_URL,
     token: process.env.SPREADCONNECT_TOKEN,
