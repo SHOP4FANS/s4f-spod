@@ -27,12 +27,7 @@ const toNumber = (value: unknown): number => {
     return value;
   }
 
-  if (typeof value === "string") {
-    const parsed = Number(value);
-    return Number.isFinite(parsed) ? parsed : 0;
-  }
-
-  return 0;
+  throw new Error("Spreadconnect shipping snapshot amount must be a finite number.");
 };
 
 class SpreadconnectFulfillmentProviderService extends AbstractFulfillmentProviderService {
@@ -127,21 +122,6 @@ class SpreadconnectFulfillmentProviderService extends AbstractFulfillmentProvide
     const sync = await this.resolveSync(data);
 
     if (!sync) {
-      const snapshot = data?.shipping_type_snapshot;
-
-      if (
-        snapshot &&
-        typeof snapshot === "object" &&
-        "id" in snapshot &&
-        "amount" in snapshot &&
-        snapshot.id === shippingTypeId
-      ) {
-        return {
-          calculated_amount: toNumber(snapshot.amount),
-          is_calculated_price_tax_inclusive: false,
-        };
-      }
-
       throw new Error("Spreadconnect order sync was not found for price calculation.");
     }
 

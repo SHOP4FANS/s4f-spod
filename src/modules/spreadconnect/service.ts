@@ -1,5 +1,5 @@
 import { MedusaService } from "@medusajs/framework/utils";
-import { Logger } from "@medusajs/framework/types";
+import type { Logger } from "@medusajs/framework/types";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import type {
   AvailableShippingType,
@@ -9,7 +9,7 @@ import type {
   EventType,
   Spreadconnect,
   UpdateOrder,
-} from "spreadconnect-js-sdk";
+} from "spreadconnect-js-sdk" with { "resolution-mode": "import" };
 
 export type SpreadconnectOptions = {
   baseUrl: string;
@@ -18,6 +18,7 @@ export type SpreadconnectOptions = {
   webhookSecret: string;
   defaultCurrencyCode?: string;
   defaultStockLocationId: string;
+  shippingProfileId?: string;
 };
 
 type InjectedDependencies = {
@@ -300,6 +301,14 @@ class SpreadconnectService extends MedusaService({}) {
     }
 
     return configuredLocationId;
+  }
+
+  getShippingProfileId(): string | undefined {
+    const configuredShippingProfileId =
+      this.options_.shippingProfileId?.trim() ||
+      process.env.SPREADCONNECT_SHIPPING_PROFILE_ID?.trim();
+
+    return configuredShippingProfileId || undefined;
   }
 
   verifyWebhookSignature(rawBody: Buffer, signatureHeader?: string): boolean {

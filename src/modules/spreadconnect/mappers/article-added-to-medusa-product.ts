@@ -264,9 +264,11 @@ export const buildSpreadconnectProductExternalId = (
 export const mapArticleWebhookToCreateProductInput = ({
   payload,
   currencyCode,
+  shippingProfileId,
 }: {
   payload: ArticleWebhookPayload;
   currencyCode: string;
+  shippingProfileId?: string;
 }): CreateProductWorkflowInputDTO => {
   const { article } = payload.data;
   const mappedVariants = mapCommonVariants(payload, currencyCode);
@@ -286,6 +288,7 @@ export const mapArticleWebhookToCreateProductInput = ({
   return {
     ...mapProductDetails(payload),
     handle: buildProductHandle(article),
+    ...(shippingProfileId ? { shipping_profile_id: shippingProfileId } : {}),
     images,
     options: mapProductOptions(mappedVariants),
     variants,

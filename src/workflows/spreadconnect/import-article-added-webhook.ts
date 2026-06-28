@@ -75,6 +75,7 @@ export const importArticleAddedWebhookStep = createStep(
         logger,
       });
     const currencyCode = spreadconnectService.getDefaultCurrencyCode();
+    const shippingProfileId = spreadconnectService.getShippingProfileId();
     const defaultStockLocationId =
       spreadconnectService.getDefaultStockLocationId();
     const articleId = payload.data.article.id;
@@ -99,6 +100,7 @@ export const importArticleAddedWebhookStep = createStep(
     const mappedCreateInput = mapArticleWebhookToCreateProductInput({
       payload,
       currencyCode,
+      shippingProfileId,
     });
 
     const { result } = await createProductsWorkflow(container).run({

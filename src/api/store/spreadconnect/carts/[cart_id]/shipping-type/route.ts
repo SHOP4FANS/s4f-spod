@@ -11,12 +11,18 @@ export async function POST(
   res: MedusaResponse,
 ) {
   const { cart_id } = req.params;
-  const { shipping_type_id } = req.body;
+  const shippingTypeId = req.body?.shipping_type_id;
+
+  if (typeof shippingTypeId !== "string" || !shippingTypeId.trim()) {
+    return res.status(400).json({
+      message: "shipping_type_id is required.",
+    });
+  }
 
   const { result } = await selectSpreadconnectShippingTypeForCartWorkflow(req.scope).run({
     input: {
       cart_id,
-      shipping_type_id: shipping_type_id ?? "",
+      shipping_type_id: shippingTypeId.trim(),
     },
   });
 

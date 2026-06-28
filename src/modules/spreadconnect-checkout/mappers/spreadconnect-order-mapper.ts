@@ -3,7 +3,7 @@ import type {
   CreateOrder,
   CreateOrderItem,
   UpdateOrder,
-} from "spreadconnect-js-sdk";
+} from "spreadconnect-js-sdk" assert { "resolution-mode": "import" };
 
 import type { SpreadconnectOrderSyncDTO } from "../../spreadconnect-order-sync/types.js";
 
@@ -24,6 +24,7 @@ export type MedusaLineItemLike = {
   id: string;
   title?: string | null;
   quantity: number;
+  requires_shipping?: boolean | null;
   variant_id?: string | null;
   variant_sku?: string | null;
   unit_price?: number | string | { value?: string | number } | null;
@@ -34,6 +35,10 @@ export type MedusaLineItemLike = {
     metadata?: Record<string, unknown> | null;
     product?: {
       metadata?: Record<string, unknown> | null;
+      shipping_profile?: {
+        id?: string;
+        name?: string | null;
+      } | null;
     } | null;
   } | null;
 };

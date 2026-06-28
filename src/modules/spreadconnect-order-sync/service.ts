@@ -4,6 +4,7 @@ import { SpreadconnectOrderSync } from "./models/index.js";
 import type {
   CreateSpreadconnectOrderSyncInput,
   SpreadconnectOrderSyncDTO,
+  SpreadconnectOrderSyncState,
   UpdateSpreadconnectOrderSyncInput,
 } from "./types.js";
 
@@ -30,16 +31,28 @@ class SpreadconnectOrderSyncModuleService extends MedusaService({
 
   private async updateById(
     id: string,
+    expectedState: SpreadconnectOrderSyncState,
     data: UpdateSpreadconnectOrderSyncInput,
   ): Promise<SpreadconnectOrderSyncDTO> {
     const prunedData = Object.fromEntries(
       Object.entries(data).filter(([, value]) => value !== undefined),
     );
 
-    return (this as any).updateSpreadconnectOrderSyncs({
-      id,
-      ...prunedData,
-    });
+    const updated = (await (this as any).updateSpreadconnectOrderSyncs({
+      selector: {
+        id,
+        state: expectedState,
+      },
+      data: prunedData,
+    })) as SpreadconnectOrderSyncDTO[];
+
+    if (!updated[0]) {
+      throw new Error(
+        `Spreadconnect order sync ${id} is no longer in expected state ${expectedState}.`,
+      );
+    }
+
+    return updated[0];
   }
 
   async findByCartId(cartId: string): Promise<SpreadconnectOrderSyncDTO | null> {
@@ -70,10 +83,11 @@ class SpreadconnectOrderSyncModuleService extends MedusaService({
 
   async updateAfterSpreadconnectOrderCreated(input: {
     id: string;
+    expected_state: SpreadconnectOrderSyncState;
     spreadconnect_order_id: string;
     spreadconnect_order_reference?: string | number | null;
   }): Promise<SpreadconnectOrderSyncDTO> {
-    return this.updateById(input.id, {
+    return this.updateById(input.id, input.expected_state, {
       spreadconnect_order_id: input.spreadconnect_order_id,
       spreadconnect_order_reference:
         input.spreadconnect_order_reference === undefined ||
@@ -87,10 +101,11 @@ class SpreadconnectOrderSyncModuleService extends MedusaService({
 
   async updateAfterQuoteFetched(input: {
     id: string;
+    expected_state: SpreadconnectOrderSyncState;
     cart_fingerprint: string;
     shipping_quote_snapshot: Record<string, unknown>[];
   }): Promise<SpreadconnectOrderSyncDTO> {
-    return this.updateById(input.id, {
+    return this.updateById(input.id, input.expected_state, {
       cart_fingerprint: input.cart_fingerprint,
       shipping_quote_snapshot: input.shipping_quote_snapshot,
       state: "shipping_quoted",
@@ -100,10 +115,11 @@ class SpreadconnectOrderSyncModuleService extends MedusaService({
 
   async updateAfterShippingTypeSelected(input: {
     id: string;
+    expected_state: SpreadconnectOrderSyncState;
     selected_shipping_type_id: string;
     selected_shipping_type_snapshot: Record<string, unknown>;
   }): Promise<SpreadconnectOrderSyncDTO> {
-    return this.updateById(input.id, {
+    return this.updateById(input.id, input.expected_state, {
       selected_shipping_type_id: input.selected_shipping_type_id,
       selected_shipping_type_snapshot: input.selected_shipping_type_snapshot,
       state: "shipping_selected",
@@ -113,11 +129,12 @@ class SpreadconnectOrderSyncModuleService extends MedusaService({
 
   async updateAfterMedusaOrderPlaced(input: {
     id: string;
+    expected_state: SpreadconnectOrderSyncState;
     order_id: string;
     external_order_reference: string;
     external_order_name?: string | null;
   }): Promise<SpreadconnectOrderSyncDTO> {
-    return this.updateById(input.id, {
+    return this.updateById(input.id, input.expected_state, {
       order_id: input.order_id,
       external_order_reference: input.external_order_reference,
       external_order_name: input.external_order_name ?? null,
@@ -126,9 +143,10 @@ class SpreadconnectOrderSyncModuleService extends MedusaService({
 
   async markPaymentCompleted(input: {
     id: string;
+    expected_state: SpreadconnectOrderSyncState;
     order_id?: string | null;
   }): Promise<SpreadconnectOrderSyncDTO> {
-    return this.updateById(input.id, {
+    return this.updateById(input.id, input.expected_state, {
       order_id: input.order_id ?? undefined,
       state: "payment_completed",
       last_error: null,
@@ -137,10 +155,11 @@ class SpreadconnectOrderSyncModuleService extends MedusaService({
 
   async markConfirmed(input: {
     id: string;
+    expected_state: SpreadconnectOrderSyncState;
     order_id?: string | null;
     spreadconnect_order_reference?: string | number | null;
   }): Promise<SpreadconnectOrderSyncDTO> {
-    return this.updateById(input.id, {
+    return this.updateById(input.id, input.expected_state, {
       order_id: input.order_id ?? undefined,
       state: "confirmed",
       confirmed_at: new Date(),
@@ -155,10 +174,11 @@ class SpreadconnectOrderSyncModuleService extends MedusaService({
 
   async markNeedsAction(input: {
     id: string;
+    expected_state: SpreadconnectOrderSyncState;
     last_error: Record<string, unknown>;
     order_id?: string | null;
   }): Promise<SpreadconnectOrderSyncDTO> {
-    return this.updateById(input.id, {
+    return this.updateById(input.id, input.expected_state, {
       order_id: input.order_id ?? undefined,
       state: "needs_action",
       last_error: input.last_error,
@@ -167,9 +187,10 @@ class SpreadconnectOrderSyncModuleService extends MedusaService({
 
   async markCancelled(input: {
     id: string;
+    expected_state: SpreadconnectOrderSyncState;
     last_error?: Record<string, unknown> | null;
   }): Promise<SpreadconnectOrderSyncDTO> {
-    return this.updateById(input.id, {
+    return this.updateById(input.id, input.expected_state, {
       state: "cancelled",
       cancelled_at: new Date(),
       last_error: input.last_error ?? null,
@@ -178,9 +199,10 @@ class SpreadconnectOrderSyncModuleService extends MedusaService({
 
   async clearSelectedShippingType(input: {
     id: string;
+    expected_state: SpreadconnectOrderSyncState;
     cart_fingerprint?: string;
   }): Promise<SpreadconnectOrderSyncDTO> {
-    return this.updateById(input.id, {
+    return this.updateById(input.id, input.expected_state, {
       cart_fingerprint: input.cart_fingerprint,
       selected_shipping_type_id: null,
       selected_shipping_type_snapshot: null,
@@ -190,9 +212,10 @@ class SpreadconnectOrderSyncModuleService extends MedusaService({
 
   async persistLastError(input: {
     id: string;
+    expected_state: SpreadconnectOrderSyncState;
     last_error: Record<string, unknown>;
   }): Promise<SpreadconnectOrderSyncDTO> {
-    return this.updateById(input.id, {
+    return this.updateById(input.id, input.expected_state, {
       last_error: input.last_error,
     });
   }

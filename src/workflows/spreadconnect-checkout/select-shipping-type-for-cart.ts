@@ -20,12 +20,23 @@ type SelectSpreadconnectShippingTypeForCartInput = {
   shipping_type_id: string;
 };
 
+type SelectShippingTypeCompensationInput = {
+  sync_id: string;
+  cart_fingerprint: string;
+};
+
+type ApplySpreadconnectShippingTypeInput = {
+  spreadconnect_order_id: string;
+  shipping_type_id: string;
+  shipping_method_result: unknown;
+};
+
 export const selectSpreadconnectShippingTypeForCartStep = createStep(
   "select-spreadconnect-shipping-type-for-cart-step",
   async (
     input: SelectSpreadconnectShippingTypeForCartInput,
     { container },
-  ): Promise<StepResponse<any>> => {
+  ): Promise<StepResponse<any, SelectShippingTypeCompensationInput>> => {
     const service = container.resolve(
       SPREADCONNECT_CHECKOUT_MODULE,
     ) as SpreadconnectCheckoutService;
@@ -49,7 +60,41 @@ export const selectSpreadconnectShippingTypeForCartStep = createStep(
       },
     );
 
-    return new StepResponse(result);
+    return new StepResponse(result, {
+      sync_id: result.spreadconnect_order_sync_id,
+      cart_fingerprint: result.cart_fingerprint,
+    });
+  },
+  async (input, { container }) => {
+    if (!input) {
+      return;
+    }
+
+    const syncService = container.resolve(
+      SPREADCONNECT_ORDER_SYNC_MODULE,
+    ) as SpreadconnectOrderSyncModuleService;
+
+    await syncService.clearSelectedShippingType({
+      id: input.sync_id,
+      expected_state: "shipping_selected",
+      cart_fingerprint: input.cart_fingerprint,
+    });
+  },
+);
+
+const applySpreadconnectShippingTypeStep = createStep(
+  "apply-spreadconnect-shipping-type-for-cart-step",
+  async (input: ApplySpreadconnectShippingTypeInput, { container }) => {
+    const spreadconnectService = container.resolve(
+      SPREADCONNECT_MODULE,
+    ) as SpreadconnectService;
+
+    await spreadconnectService.setShippingType(
+      input.spreadconnect_order_id,
+      input.shipping_type_id,
+    );
+
+    return new StepResponse(undefined);
   },
 );
 
@@ -58,7 +103,7 @@ export const selectSpreadconnectShippingTypeForCartWorkflow = createWorkflow(
   (input: SelectSpreadconnectShippingTypeForCartInput) => {
     const selected = selectSpreadconnectShippingTypeForCartStep(input);
 
-    addShippingMethodToCartWorkflow.runAsStep({
+    const shippingMethodResult = addShippingMethodToCartWorkflow.runAsStep({
       input: {
         cart_id: input.cart_id,
         options: [
@@ -68,6 +113,12 @@ export const selectSpreadconnectShippingTypeForCartWorkflow = createWorkflow(
           },
         ],
       },
+    });
+
+    applySpreadconnectShippingTypeStep({
+      spreadconnect_order_id: selected.spreadconnect_order_id,
+      shipping_type_id: selected.spreadconnect_shipping_type_id,
+      shipping_method_result: shippingMethodResult,
     });
 
     return new WorkflowResponse(selected);

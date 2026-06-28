@@ -50,6 +50,7 @@ const SpreadconnectOrderSync = model
     {
       name: "IDX_spreadconnect_order_sync_spreadconnect_order_id",
       on: ["spreadconnect_order_id"],
+      unique: true,
       where: "deleted_at IS NULL AND spreadconnect_order_id IS NOT NULL",
     },
     {

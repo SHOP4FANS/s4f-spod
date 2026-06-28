@@ -44,7 +44,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS "IDX_spreadconnect_order_sync_order_id_unique"
   ON "spreadconnect_order_sync" ("order_id")
   WHERE "deleted_at" IS NULL AND "order_id" IS NOT NULL;
 
-CREATE INDEX IF NOT EXISTS "IDX_spreadconnect_order_sync_spreadconnect_order_id"
+CREATE UNIQUE INDEX IF NOT EXISTS "IDX_spreadconnect_order_sync_spreadconnect_order_id"
   ON "spreadconnect_order_sync" ("spreadconnect_order_id")
   WHERE "deleted_at" IS NULL AND "spreadconnect_order_id" IS NOT NULL;
 
