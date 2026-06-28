@@ -52,6 +52,13 @@ type SelectedShippingTypeResponse = {
   shipping_method_data: Record<string, unknown>;
 };
 
+type MedusaShippingOptionLike = {
+  id: string;
+  name?: string | null;
+  price_type?: string | null;
+  shipping_profile_id?: string | null;
+};
+
 const DEFAULT_SHIPPING_OPTION_ID = "so_spreadconnect_calculated";
 const DEFAULT_STALE_DRAFT_HOURS = 24;
 
@@ -297,6 +304,7 @@ class SpreadconnectCheckoutService extends MedusaService({}) {
         "items.id",
         "items.title",
         "items.quantity",
+        "items.requires_shipping",
         "items.variant_id",
         "items.variant_sku",
         "items.unit_price",
@@ -348,6 +356,7 @@ class SpreadconnectCheckoutService extends MedusaService({}) {
         "items.item.id",
         "items.item.title",
         "items.item.quantity",
+        "items.item.requires_shipping",
         "items.item.variant_id",
         "items.item.variant_sku",
         "items.item.unit_price",
@@ -410,7 +419,14 @@ class SpreadconnectCheckoutService extends MedusaService({}) {
 
     const { data: variants } = await query.graph({
       entity: "product_variant",
-      fields: ["id", "sku", "metadata", "product.metadata"],
+      fields: [
+        "id",
+        "sku",
+        "metadata",
+        "product.metadata",
+        "product.shipping_profile.id",
+        "product.shipping_profile.name",
+      ],
       filters: {
         id: variantIds,
       },
@@ -429,6 +445,121 @@ class SpreadconnectCheckoutService extends MedusaService({}) {
         variant: item.variant_id ? variantById.get(item.variant_id) ?? null : null,
       })),
     };
+  }
+
+  private async validateSpreadconnectShippingOptionForCart(
+    cart: MedusaCartLike,
+    query: Query,
+  ): Promise<string> {
+    const shippingOptionId = this.getShippingOptionId();
+    const shippableSpreadconnectItems = (cart.items ?? []).filter(
+      (item) => this.isSpreadconnectLineItem(item) && item.requires_shipping !== false,
+    );
+
+    if (!shippableSpreadconnectItems.length) {
+      return shippingOptionId;
+    }
+
+    const missingProfileItems = shippableSpreadconnectItems.filter(
+      (item) => !item.variant?.product?.shipping_profile?.id,
+    );
+
+    if (missingProfileItems.length) {
+      throw new SpreadconnectCheckoutError({
+        code: "spreadconnect_item_missing_shipping_profile",
+        message:
+          "One or more shippable Spreadconnect line items are missing a product shipping profile.",
+        retryable: false,
+        context: {
+          cart_id: cart.id,
+          shipping_option_id: shippingOptionId,
+          line_item_ids: missingProfileItems.map((item) => item.id),
+        },
+      });
+    }
+
+    const shippingProfileIds = Array.from(
+      new Set(
+        shippableSpreadconnectItems
+          .map((item) => item.variant?.product?.shipping_profile?.id)
+          .filter((id): id is string => Boolean(id)),
+      ),
+    );
+
+    if (shippingProfileIds.length > 1) {
+      throw new SpreadconnectCheckoutError({
+        code: "unsupported_spreadconnect_shipping_profiles",
+        message:
+          "Spreadconnect checkout supports exactly one Medusa shipping profile per cart.",
+        retryable: false,
+        context: {
+          cart_id: cart.id,
+          shipping_option_id: shippingOptionId,
+          shipping_profile_ids: shippingProfileIds,
+          line_item_ids: shippableSpreadconnectItems.map((item) => item.id),
+        },
+      });
+    }
+
+    const requiredShippingProfileId = shippingProfileIds[0];
+    const { data } = await query.graph({
+      entity: "shipping_options",
+      fields: ["id", "name", "price_type", "shipping_profile_id"],
+      filters: {
+        id: shippingOptionId,
+      },
+    });
+    const shippingOption = data[0] as MedusaShippingOptionLike | undefined;
+
+    if (!shippingOption) {
+      throw new SpreadconnectCheckoutError({
+        code: "spreadconnect_shipping_option_not_found",
+        message:
+          "The configured Spreadconnect Medusa shipping option was not found.",
+        retryable: false,
+        context: {
+          cart_id: cart.id,
+          shipping_option_id: shippingOptionId,
+          expected_shipping_profile_id: requiredShippingProfileId,
+          line_item_ids: shippableSpreadconnectItems.map((item) => item.id),
+        },
+      });
+    }
+
+    if (shippingOption.shipping_profile_id !== requiredShippingProfileId) {
+      throw new SpreadconnectCheckoutError({
+        code: "invalid_spreadconnect_shipping_option_profile",
+        message:
+          "The configured Spreadconnect Medusa shipping option does not match the cart's Spreadconnect shipping profile.",
+        retryable: false,
+        context: {
+          cart_id: cart.id,
+          shipping_option_id: shippingOptionId,
+          expected_shipping_profile_id: requiredShippingProfileId,
+          actual_shipping_profile_id: shippingOption.shipping_profile_id ?? null,
+          line_item_ids: shippableSpreadconnectItems.map((item) => item.id),
+        },
+      });
+    }
+
+    if (shippingOption.price_type !== "calculated") {
+      throw new SpreadconnectCheckoutError({
+        code: "invalid_spreadconnect_shipping_option_price_type",
+        message:
+          "The configured Spreadconnect Medusa shipping option must use calculated pricing.",
+        retryable: false,
+        context: {
+          cart_id: cart.id,
+          shipping_option_id: shippingOptionId,
+          expected_shipping_profile_id: requiredShippingProfileId,
+          actual_shipping_profile_id: shippingOption.shipping_profile_id ?? null,
+          actual_price_type: shippingOption.price_type ?? null,
+          line_item_ids: shippableSpreadconnectItems.map((item) => item.id),
+        },
+      });
+    }
+
+    return shippingOptionId;
   }
 
   private validateCartForQuote(cart: MedusaCartLike): void {
@@ -698,6 +829,10 @@ class SpreadconnectCheckoutService extends MedusaService({}) {
 
     const cart = await this.loadCart(cartId, query);
     this.validateCartForQuote(cart);
+    const shippingOptionId = await this.validateSpreadconnectShippingOptionForCart(
+      cart,
+      query,
+    );
 
     let { sync, fingerprint, refreshed } = await this.ensureDraftOrder(cart, runtime);
 
@@ -772,7 +907,7 @@ class SpreadconnectCheckoutService extends MedusaService({}) {
       });
 
     return {
-      shipping_option_id: this.getShippingOptionId(),
+      shipping_option_id: shippingOptionId,
       spreadconnect_order_sync_id: sync.id,
       spreadconnect_order_id: sync.spreadconnect_order_id,
       spreadconnect_shipping_type_id: shippingTypeId,
