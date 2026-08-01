@@ -24,6 +24,8 @@ import {
   isSpreadconnectWebhookEnvelope,
 } from "../../modules/spreadconnect/types/webhook.js";
 import { resolveArticleWebhookVariantStocks } from "./resolve-article-variant-stocks.js";
+import { resolveArticleSizeCharts } from "./resolve-article-size-charts.js";
+import { syncSpreadconnectProductPresentation } from "./sync-article-presentation.js";
 import { syncSpreadconnectVariantInventory } from "./sync-article-inventory.js";
 
 type ImportArticleUpdatedWebhookInput = {
@@ -75,6 +77,11 @@ export const importArticleUpdatedWebhookStep = createStep(
         spreadconnectService,
         logger,
       });
+    const sizeChartsByProductTypeId = await resolveArticleSizeCharts({
+      payload,
+      spreadconnectService,
+      logger,
+    });
     const currencyCode = spreadconnectService.getDefaultCurrencyCode();
     const defaultStockLocationId =
       spreadconnectService.getDefaultStockLocationId();
@@ -111,6 +118,7 @@ export const importArticleUpdatedWebhookStep = createStep(
       payload,
       existingProduct,
       currencyCode,
+      sizeChartsByProductTypeId,
     });
 
     const { result } = await updateProductsWorkflow(container).run({
@@ -124,10 +132,21 @@ export const importArticleUpdatedWebhookStep = createStep(
 
     await productModuleService.updateProducts(
       productId,
-      mapArticleWebhookToUpdateProductDetailsInput(payload),
+      mapArticleWebhookToUpdateProductDetailsInput(
+        payload,
+        sizeChartsByProductTypeId,
+      ),
     );
 
     if (productId) {
+      await syncSpreadconnectProductPresentation(
+        {
+          payload,
+          productId,
+        },
+        productModuleService,
+        logger,
+      );
       await syncSpreadconnectVariantInventory(
         {
           payload,

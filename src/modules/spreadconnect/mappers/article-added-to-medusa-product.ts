@@ -10,6 +10,7 @@ import type {
   ArticleWebhookPayload,
   WebhookArticleVariant,
 } from "../types/webhook.js";
+import type { SizeChart } from "spreadconnect-js-sdk" with { "resolution-mode": "import" };
 
 type ExistingProductForUpdate = Pick<
   ProductTypes.ProductDTO,
@@ -25,6 +26,7 @@ type MappedVariant = {
   manage_inventory: boolean;
   allow_backorder: boolean;
   thumbnail?: string;
+  imageUrls: string[];
 };
 
 type MappedProductDetails = {
@@ -36,9 +38,14 @@ type MappedProductDetails = {
   metadata: Record<string, unknown>;
 };
 
+export type SpreadconnectSizeChartsByProductTypeId = Record<
+  string,
+  SizeChart | null
+>;
+
 const PRODUCT_STATUS: ProductStatus = "draft";
 
-const OPTION_TITLES = {
+export const OPTION_TITLES = {
   productType: "Product Type",
   color: "Color",
   size: "Size",
@@ -107,6 +114,38 @@ const buildVariantOptionValues = (variant: WebhookArticleVariant) => ({
   ),
 });
 
+const getProductTypeIds = (payload: ArticleWebhookPayload): string[] =>
+  dedupe(
+    payload.data.article.variants.map((variant) =>
+      toStringValue(variant.productTypeId),
+    ),
+  );
+
+const getProductTypeNames = (payload: ArticleWebhookPayload): string[] =>
+  dedupe(
+    payload.data.article.variants.map((variant) =>
+      toStringValue(variant.productTypeName),
+    ),
+  );
+
+const normalizeHexCode = (value?: string | null): string | null => {
+  const trimmedValue = value?.trim();
+
+  if (!trimmedValue) {
+    return null;
+  }
+
+  if (trimmedValue.startsWith("#")) {
+    return trimmedValue;
+  }
+
+  if (/^[\da-f]{3}([\da-f]{3})?$/i.test(trimmedValue)) {
+    return `#${trimmedValue}`;
+  }
+
+  return trimmedValue;
+};
+
 const buildVariantTitle = (
   variant: WebhookArticleVariant,
   fallbackSku: string,
@@ -126,7 +165,6 @@ const buildVariantMetadata = (variant: WebhookArticleVariant) => ({
     appearance_id: variant.appearanceId,
     size_id: variant.sizeId,
     image_ids: variant.imageIds ?? [],
-    appearance_color_value: variant.appearanceColorValue ?? null,
     b2b_price: variant.b2bPrice ?? null,
     stock: toStockValue(variant),
   },
@@ -174,6 +212,16 @@ const resolveVariantThumbnail = (
   return imageUrlById.get(firstImageId);
 };
 
+const resolveVariantImageUrls = (
+  variant: WebhookArticleVariant,
+  imageUrlById: Map<number, string>,
+): string[] =>
+  dedupe(
+    (variant.imageIds ?? [])
+      .filter((imageId): imageId is number => typeof imageId === "number")
+      .map((imageId) => imageUrlById.get(imageId) ?? ""),
+  );
+
 const mapCommonVariants = (
   payload: ArticleWebhookPayload,
   currencyCode: string,
@@ -193,6 +241,7 @@ const mapCommonVariants = (
       manage_inventory: hasManagedStock(variant),
       allow_backorder: !hasManagedStock(variant),
       thumbnail: resolveVariantThumbnail(variant, imageUrlById),
+      imageUrls: resolveVariantImageUrls(variant, imageUrlById),
     };
   });
 };
@@ -238,9 +287,12 @@ const mapProductOptions = (variants: MappedVariant[]) => {
 
 const mapProductDetails = (
   payload: ArticleWebhookPayload,
+  sizeChartsByProductTypeId: SpreadconnectSizeChartsByProductTypeId = {},
 ): MappedProductDetails => {
   const { article, pointOfSaleId } = payload.data;
   const images = mapProductImages(payload);
+  const productTypeIds = getProductTypeIds(payload);
+  const primaryProductTypeId = productTypeIds[0] ?? null;
 
   return {
     title: article.title || `Spreadconnect Article ${article.id}`,
@@ -252,6 +304,12 @@ const mapProductDetails = (
       spreadconnect: {
         article_id: article.id,
         point_of_sale_id: String(pointOfSaleId),
+        product_type_ids: productTypeIds,
+        product_type_names: getProductTypeNames(payload),
+        size_chart: primaryProductTypeId
+          ? sizeChartsByProductTypeId[primaryProductTypeId] ?? null
+          : null,
+        size_charts_by_product_type_id: sizeChartsByProductTypeId,
       },
     },
   };
@@ -264,9 +322,13 @@ export const buildSpreadconnectProductExternalId = (
 export const mapArticleWebhookToCreateProductInput = ({
   payload,
   currencyCode,
+  shippingProfileId,
+  sizeChartsByProductTypeId,
 }: {
   payload: ArticleWebhookPayload;
   currencyCode: string;
+  shippingProfileId?: string;
+  sizeChartsByProductTypeId?: SpreadconnectSizeChartsByProductTypeId;
 }): CreateProductWorkflowInputDTO => {
   const { article } = payload.data;
   const mappedVariants = mapCommonVariants(payload, currencyCode);
@@ -284,8 +346,9 @@ export const mapArticleWebhookToCreateProductInput = ({
   );
 
   return {
-    ...mapProductDetails(payload),
+    ...mapProductDetails(payload, sizeChartsByProductTypeId),
     handle: buildProductHandle(article),
+    ...(shippingProfileId ? { shipping_profile_id: shippingProfileId } : {}),
     images,
     options: mapProductOptions(mappedVariants),
     variants,
@@ -296,10 +359,12 @@ export const mapArticleWebhookToUpdateProductInput = ({
   payload,
   existingProduct,
   currencyCode,
+  sizeChartsByProductTypeId,
 }: {
   payload: ArticleWebhookPayload;
   existingProduct: ExistingProductForUpdate;
   currencyCode: string;
+  sizeChartsByProductTypeId?: SpreadconnectSizeChartsByProductTypeId;
 }): UpdateProductWorkflowInputDTO & { id: string } => {
   const { article } = payload.data;
   const mappedVariants = mapCommonVariants(payload, currencyCode);
@@ -341,7 +406,7 @@ export const mapArticleWebhookToUpdateProductInput = ({
 
   return {
     id: existingProduct.id,
-    ...mapProductDetails(payload),
+    ...mapProductDetails(payload, sizeChartsByProductTypeId),
     ...(!existingProduct.handle ? { handle: buildProductHandle(article) } : {}),
     images,
     options: mapProductOptions(mappedVariants),
@@ -350,6 +415,44 @@ export const mapArticleWebhookToUpdateProductInput = ({
 };
 
 export const mapArticleWebhookToUpdateProductDetailsInput = mapProductDetails;
+
+export const mapArticleWebhookToVariantImageUrlsBySku = (
+  payload: ArticleWebhookPayload,
+): Record<string, string[]> => {
+  const imageUrlById = buildImageUrlById(payload);
+
+  return Object.fromEntries(
+    payload.data.article.variants.map((variant, index) => [
+      normalizeSku(buildVariantSku(variant, payload.data.article.id, index)),
+      resolveVariantImageUrls(variant, imageUrlById),
+    ]),
+  );
+};
+
+export const mapArticleWebhookToColorOptionValueMetadata = (
+  payload: ArticleWebhookPayload,
+): Record<string, Record<string, unknown>> => {
+  const metadataByColorValue = new Map<string, Record<string, unknown>>();
+
+  for (const variant of payload.data.article.variants) {
+    const colorValue = buildVariantOptionValues(variant)[OPTION_TITLES.color];
+
+    if (metadataByColorValue.has(colorValue)) {
+      continue;
+    }
+
+    metadataByColorValue.set(colorValue, {
+      spreadconnect: {
+        appearance_id: variant.appearanceId ?? null,
+        hex_code: normalizeHexCode(variant.appearanceColorValue),
+      },
+    });
+  }
+
+  return Object.fromEntries(metadataByColorValue);
+};
+
+export const getSpreadconnectProductTypeIdsFromPayload = getProductTypeIds;
 
 export const mapArticleAddedToCreateProductInput =
   mapArticleWebhookToCreateProductInput;

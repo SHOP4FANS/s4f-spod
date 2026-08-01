@@ -1,4 +1,4 @@
-import type { Article, ArticleVariant, EventType } from "spreadconnect-js-sdk";
+import type { Article, ArticleVariant, EventType } from "spreadconnect-js-sdk" with { "resolution-mode": "import" };
 
 type UnknownRecord = Record<string, unknown>;
 export type ArticleWebhookEventType = Extract<

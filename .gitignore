@@ -8,6 +8,7 @@ yarn-error.log
 .idea
 
 coverage
+local-docs/
 
 !src/**
 
@@ -24,3 +25,5 @@ build
 !.yarn/versions
 
 .medusa
+.agents
+skills-lock.json
