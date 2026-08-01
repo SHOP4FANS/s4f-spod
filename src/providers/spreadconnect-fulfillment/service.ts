@@ -3,53 +3,104 @@ import type {
   CalculateShippingOptionPriceDTO,
   CreateFulfillmentResult,
   CreateShippingOptionDTO,
+  FulfillmentDTO,
+  FulfillmentItemDTO,
   FulfillmentOption,
+  FulfillmentOrderDTO,
+  Logger,
   ValidateFulfillmentDataContext,
 } from "@medusajs/framework/types";
 import { AbstractFulfillmentProviderService } from "@medusajs/framework/utils";
+import { randomUUID } from "node:crypto";
+import type { Order } from "spreadconnect-js-sdk" with {
+  "resolution-mode": "import",
+};
 
-import { SPREADCONNECT_ORDER_SYNC_MODULE } from "../../modules/spreadconnect-order-sync/index.js";
-import SpreadconnectOrderSyncModuleService from "../../modules/spreadconnect-order-sync/service.js";
-import type { SpreadconnectOrderSyncDTO } from "../../modules/spreadconnect-order-sync/types.js";
+import {
+  SpreadconnectClient,
+  type SpreadconnectClientOptions,
+} from "../../lib/spreadconnect-client.js";
+import { SpreadconnectValidationError } from "../../lib/spreadconnect-errors.js";
+import {
+  mapCartContextToQuoteOrder,
+  mapConfirmedOrderResponse,
+  mapOrderAndFulfillmentItemsToConfirmedOrder,
+  mapQuoteOrderResponse,
+  validatePreferredType,
+  validateRateData,
+  type SpreadconnectPreferredType,
+  type SpreadconnectShippingMethodData,
+} from "./mapper.js";
+
+export type SpreadconnectFulfillmentProviderOptions = SpreadconnectClientOptions;
 
 type InjectedDependencies = {
-  [SPREADCONNECT_ORDER_SYNC_MODULE]?: SpreadconnectOrderSyncModuleService;
+  logger: Logger;
 };
 
-const SELECTED_STATES = new Set([
-  "shipping_selected",
-  "payment_completed",
-  "confirmed",
-]);
+const OPTION_PREFERRED_TYPES = {
+  "spreadconnect-standard": "STANDARD",
+  "spreadconnect-express": "EXPRESS",
+} as const satisfies Record<string, SpreadconnectPreferredType>;
 
-const toNumber = (value: unknown): number => {
-  if (typeof value === "number" && Number.isFinite(value)) {
-    return value;
+type SpreadconnectOptionId = keyof typeof OPTION_PREFERRED_TYPES;
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+const optionIdFor = (data: Record<string, unknown>): SpreadconnectOptionId | null => {
+  const id = data.id;
+
+  return typeof id === "string" && id in OPTION_PREFERRED_TYPES
+    ? (id as SpreadconnectOptionId)
+    : null;
+};
+
+const preferredTypeForOption = (data: Record<string, unknown>): SpreadconnectPreferredType => {
+  const id = optionIdFor(data);
+
+  if (
+    !id ||
+    data.integration !== "spreadconnect" ||
+    data.is_return === true ||
+    data.preferred_type !== OPTION_PREFERRED_TYPES[id]
+  ) {
+    throw new SpreadconnectValidationError("Invalid or manipulated Spreadconnect shipping option.");
   }
 
-  throw new Error("Spreadconnect shipping snapshot amount must be a finite number.");
+  return OPTION_PREFERRED_TYPES[id];
 };
+
+const quoteOrderId = (order: Order | null): string | null =>
+  typeof order?.id === "number" || typeof order?.id === "string" ? String(order.id) : null;
 
 class SpreadconnectFulfillmentProviderService extends AbstractFulfillmentProviderService {
   static identifier = "spreadconnect";
 
-  protected syncService_: SpreadconnectOrderSyncModuleService | null = null;
+  protected readonly logger_: Logger;
+  protected client_: SpreadconnectClient;
 
-  constructor(deps: InjectedDependencies) {
+  constructor({ logger }: InjectedDependencies, options: SpreadconnectFulfillmentProviderOptions) {
     super();
-
-    try {
-      this.syncService_ = deps[SPREADCONNECT_ORDER_SYNC_MODULE] ?? null;
-    } catch {
-      this.syncService_ = null;
-    }
+    this.logger_ = logger;
+    this.client_ = new SpreadconnectClient(options, logger);
   }
 
   async getFulfillmentOptions(): Promise<FulfillmentOption[]> {
     return [
       {
-        id: "spreadconnect-calculated",
-        name: "Spreadconnect Calculated Shipping",
+        id: "spreadconnect-standard",
+        name: "Spreadconnect Standard",
+        integration: "spreadconnect",
+        preferred_type: "STANDARD",
+        is_return: false,
+      },
+      {
+        id: "spreadconnect-express",
+        name: "Spreadconnect Express",
+        integration: "spreadconnect",
+        preferred_type: "EXPRESS",
+        is_return: false,
       },
     ];
   }
@@ -58,51 +109,33 @@ class SpreadconnectFulfillmentProviderService extends AbstractFulfillmentProvide
     optionData: Record<string, unknown>,
     data: Record<string, unknown>,
     context: ValidateFulfillmentDataContext,
-  ): Promise<Record<string, unknown>> {
+  ): Promise<SpreadconnectShippingMethodData> {
+    const preferredType = preferredTypeForOption(optionData);
+    const rateData = validateRateData(data, context);
+
     return {
-      ...data,
-      provider: "spreadconnect",
+      integration: "spreadconnect",
+      preferred_type: preferredType,
+      email: rateData.email,
+      currency_code: rateData.currency_code,
     };
   }
 
   async validateOption(data: Record<string, unknown>): Promise<boolean> {
-    return true;
+    try {
+      preferredTypeForOption(data);
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   async canCalculate(data: CreateShippingOptionDTO): Promise<boolean> {
-    return true;
-  }
-
-  private async resolveSync(
-    data: CalculateShippingOptionPriceDTO["data"],
-  ): Promise<SpreadconnectOrderSyncDTO | null> {
-    const syncId =
-      typeof data?.spreadconnect_order_sync_id === "string"
-        ? data.spreadconnect_order_sync_id
-        : null;
-    const spreadconnectOrderId =
-      typeof data?.spreadconnect_order_id === "string" ? data.spreadconnect_order_id : null;
-
-    if (!this.syncService_) {
-      return null;
+    if (!isRecord(data.data)) {
+      return false;
     }
 
-    if (syncId) {
-      const rows = await (this.syncService_ as any).listSpreadconnectOrderSyncs(
-        { id: syncId },
-        { take: 1 },
-      );
-
-      if (rows[0]) {
-        return rows[0] as SpreadconnectOrderSyncDTO;
-      }
-    }
-
-    if (spreadconnectOrderId) {
-      return this.syncService_.findBySpreadconnectOrderId(spreadconnectOrderId);
-    }
-
-    return null;
+    return this.validateOption(data.data);
   }
 
   async calculatePrice(
@@ -110,59 +143,111 @@ class SpreadconnectFulfillmentProviderService extends AbstractFulfillmentProvide
     data: CalculateShippingOptionPriceDTO["data"],
     context: CalculateShippingOptionPriceDTO["context"],
   ): Promise<CalculatedShippingOptionPrice> {
-    const shippingTypeId =
-      typeof data?.spreadconnect_shipping_type_id === "string"
-        ? data.spreadconnect_shipping_type_id
-        : null;
+    const preferredType = preferredTypeForOption(optionData);
+    const rateData = validateRateData(data, context);
+    const payload = mapCartContextToQuoteOrder({
+      context,
+      rateData,
+      preferredType,
+      externalOrderReference: `medusa-quote:${context.id}:${preferredType}:${randomUUID()}`,
+    });
+    let quoteOrder: Order | null = null;
 
-    if (!shippingTypeId) {
-      throw new Error("Spreadconnect shipping type id is required for price calculation.");
+    try {
+      quoteOrder = await this.client_.createOrder(payload);
+      const quote = mapQuoteOrderResponse(quoteOrder, rateData.currency_code);
+
+      return {
+        calculated_amount: quote.shippingPrice.amount,
+        is_calculated_price_tax_inclusive: true,
+      };
+    } finally {
+      const orderId = quoteOrderId(quoteOrder);
+
+      if (orderId) {
+        try {
+          await this.client_.cancelOrderWithRetry(orderId, 3);
+        } catch (cancelError) {
+          this.logger_.error(
+            JSON.stringify({
+              event: "spreadconnect_quote_cancel_failed",
+              spreadconnect_order_id: orderId,
+              error_class:
+                cancelError instanceof Error ? cancelError.constructor.name : "UnknownError",
+            }),
+            cancelError instanceof Error ? cancelError : undefined,
+          );
+
+          throw cancelError;
+        }
+      }
+    }
+  }
+
+  async createFulfillment(
+    data: Record<string, unknown>,
+    items: Partial<Omit<FulfillmentItemDTO, "fulfillment">>[],
+    order: Partial<FulfillmentOrderDTO> | undefined,
+    _fulfillment: Partial<Omit<FulfillmentDTO, "provider_id" | "data" | "items">>,
+  ): Promise<CreateFulfillmentResult> {
+    if (data.integration !== "spreadconnect" || !order || !Array.isArray(items)) {
+      throw new SpreadconnectValidationError("Invalid Spreadconnect fulfillment data.");
     }
 
-    const sync = await this.resolveSync(data);
+    const preferredType = validatePreferredType(data.preferred_type);
+    const payload = mapOrderAndFulfillmentItemsToConfirmedOrder({
+      order,
+      items,
+      preferredType,
+    });
+    const spreadconnectOrder = await this.client_.createOrder(payload);
+    const mapped = mapConfirmedOrderResponse(
+      spreadconnectOrder,
+      payload.shipping.customerPrice.currency ?? "",
+    );
+    const medusaOrderId = order.id?.trim();
 
-    if (!sync) {
-      throw new Error("Spreadconnect order sync was not found for price calculation.");
-    }
-
-    if (!SELECTED_STATES.has(sync.state)) {
-      throw new Error(
-        `Spreadconnect order sync ${sync.id} is not ready for price calculation.`,
+    if (!medusaOrderId) {
+      throw new SpreadconnectValidationError(
+        "Medusa order ID is missing from the fulfillment context.",
       );
     }
 
-    if (sync.selected_shipping_type_id !== shippingTypeId) {
-      throw new Error("Spreadconnect selected shipping type does not match method data.");
-    }
-
-    const selected = sync.selected_shipping_type_snapshot;
-
-    if (!selected || selected.id !== shippingTypeId) {
-      throw new Error("Spreadconnect selected shipping type snapshot is missing.");
-    }
-
     return {
-      calculated_amount: toNumber(selected.amount),
-      is_calculated_price_tax_inclusive: false,
-    };
-  }
-
-  async createFulfillment(): Promise<CreateFulfillmentResult> {
-    return {
-      data: {},
+      data: {
+        integration: "spreadconnect",
+        medusa_order_id: medusaOrderId,
+        spreadconnect_order_id: mapped.orderId,
+        spreadconnect_order_reference: mapped.orderReference,
+        external_order_reference: mapped.externalOrderReference ?? payload.externalOrderReference,
+        preferred_type: preferredType,
+        shipping_type: mapped.shippingType,
+        shipping_price: mapped.shippingPrice,
+      },
       labels: [],
     };
   }
 
-  async cancelFulfillment(): Promise<Record<string, unknown>> {
-    return {};
+  async cancelFulfillment(data: Record<string, unknown>): Promise<Record<string, unknown>> {
+    const orderId =
+      typeof data.spreadconnect_order_id === "string" ? data.spreadconnect_order_id.trim() : "";
+
+    if (!orderId) {
+      throw new SpreadconnectValidationError(
+        "Spreadconnect fulfillment data is missing `spreadconnect_order_id`.",
+      );
+    }
+
+    const result = await this.client_.cancelOrderWithRetry(orderId, 3);
+
+    return {
+      spreadconnect_order_id: orderId,
+      cancellation_status: result.status,
+    };
   }
 
   async createReturnFulfillment(): Promise<CreateFulfillmentResult> {
-    return {
-      data: {},
-      labels: [],
-    };
+    throw new SpreadconnectValidationError("Spreadconnect return fulfillments are not supported.");
   }
 }
 

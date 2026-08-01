@@ -32,6 +32,8 @@
   "scripts": {
     "build": "medusa plugin:build",
     "dev": "medusa plugin:develop",
+    "test": "npm run build && node --test tests/provider.test.cjs tests/reconciliation.test.cjs",
+    "test:staging": "npm run build && node --test tests/spreadconnect-staging.contract.cjs",
     "prepublishOnly": "medusa plugin:build"
   },
   "devDependencies": {
