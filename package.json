@@ -32,7 +32,7 @@
   "scripts": {
     "build": "medusa plugin:build",
     "dev": "medusa plugin:develop",
-    "test": "npm run build && node --test tests/provider.test.cjs tests/reconciliation.test.cjs",
+    "test": "npm run build && node --test tests/provider.test.cjs tests/reconciliation.test.cjs tests/spreadconnect-product-import-global-options.test.cjs",
     "test:staging": "npm run build && node --test tests/spreadconnect-staging.contract.cjs",
     "prepublishOnly": "medusa plugin:build"
   },
@@ -65,8 +65,7 @@
     "@medusajs/icons": "2.18.0",
     "@medusajs/medusa": "2.18.0",
     "@medusajs/test-utils": "2.18.0",
-    "@medusajs/ui": "4.2.0",
-    "spreadconnect-js-sdk": "^1.1.3"
+    "@medusajs/ui": "4.2.0"
   },
   "engines": {
     "node": ">=20"

@@ -14,6 +14,7 @@ import {
 import { SPREADCONNECT_MODULE } from "../../modules/spreadconnect/index.js";
 import {
   buildSpreadconnectProductExternalId,
+  mapArticleWebhookToProductOptions,
   mapArticleWebhookToUpdateProductDetailsInput,
   mapArticleWebhookToUpdateProductInput,
 } from "../../modules/spreadconnect/mappers/article-added-to-medusa-product.js";
@@ -25,6 +26,12 @@ import {
 } from "../../modules/spreadconnect/types/webhook.js";
 import { resolveArticleWebhookVariantStocks } from "./resolve-article-variant-stocks.js";
 import { resolveArticleSizeCharts } from "./resolve-article-size-charts.js";
+import {
+  ensureProductGlobalOptionValueLinks,
+  resolveGlobalProductOptions,
+  syncProductGlobalOptionValueLinks,
+  toProductOptionIds,
+} from "./resolve-global-product-options.js";
 import { syncSpreadconnectProductPresentation } from "./sync-article-presentation.js";
 import { syncSpreadconnectVariantInventory } from "./sync-article-inventory.js";
 
@@ -120,6 +127,19 @@ export const importArticleUpdatedWebhookStep = createStep(
       currencyCode,
       sizeChartsByProductTypeId,
     });
+    const globalOptions = await resolveGlobalProductOptions({
+      options: mapArticleWebhookToProductOptions(payload),
+      productModuleService,
+      logger,
+    });
+
+    mappedUpdateInput.option_ids = toProductOptionIds(globalOptions);
+
+    await ensureProductGlobalOptionValueLinks({
+      productId: existingProduct.id,
+      options: globalOptions,
+      productModuleService,
+    });
 
     const { result } = await updateProductsWorkflow(container).run({
       input: {
@@ -129,6 +149,12 @@ export const importArticleUpdatedWebhookStep = createStep(
 
     const updatedProductId = result[0]?.id;
     const productId = updatedProductId || existingProduct.id;
+
+    await syncProductGlobalOptionValueLinks({
+      productId,
+      options: globalOptions,
+      productModuleService,
+    });
 
     await productModuleService.updateProducts(
       productId,

@@ -22,10 +22,12 @@ const normalizeSku = (sku?: string | null): string =>
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
-const mergeMetadata = (
+const mergeSharedOptionValueMetadata = (
   existingMetadata: unknown,
   patchMetadata: Record<string, unknown>,
-): Record<string, unknown> => {
+  logger: Logger,
+  optionValue: ProductTypes.ProductOptionValueDTO,
+): { metadata: Record<string, unknown>; changed: boolean } => {
   const existing = isObject(existingMetadata) ? existingMetadata : {};
   const existingSpreadconnect = isObject(existing.spreadconnect)
     ? existing.spreadconnect
@@ -33,14 +35,32 @@ const mergeMetadata = (
   const patchSpreadconnect = isObject(patchMetadata.spreadconnect)
     ? patchMetadata.spreadconnect
     : {};
+  const nextSpreadconnect = { ...existingSpreadconnect };
+  let changed = false;
+
+  for (const [key, value] of Object.entries(patchSpreadconnect)) {
+    const existingValue = nextSpreadconnect[key];
+
+    if (existingValue === undefined || existingValue === null) {
+      nextSpreadconnect[key] = value;
+      changed = true;
+      continue;
+    }
+
+    if (existingValue !== value) {
+      logger.warn(
+        `Skipping conflicting Spreadconnect metadata for shared color option value ${optionValue.id} (${optionValue.value}): ${key}.`,
+      );
+    }
+  }
 
   return {
-    ...existing,
-    ...patchMetadata,
-    spreadconnect: {
-      ...existingSpreadconnect,
-      ...patchSpreadconnect,
+    metadata: {
+      ...existing,
+      ...patchMetadata,
+      spreadconnect: nextSpreadconnect,
     },
+    changed,
   };
 };
 
@@ -99,6 +119,7 @@ const syncColorOptionValueMetadata = async (
   payload: ArticleWebhookPayload,
   product: ProductTypes.ProductDTO,
   productModuleService: IProductModuleService,
+  logger: Logger,
 ) => {
   const colorMetadataByValue =
     mapArticleWebhookToColorOptionValueMetadata(payload);
@@ -117,9 +138,18 @@ const syncColorOptionValueMetadata = async (
       continue;
     }
 
-    await productModuleService.updateProductOptionValues(optionValue.id, {
-      metadata: mergeMetadata(optionValue.metadata, metadataPatch),
-    });
+    const { metadata, changed } = mergeSharedOptionValueMetadata(
+      optionValue.metadata,
+      metadataPatch,
+      logger,
+      optionValue,
+    );
+
+    if (changed) {
+      await productModuleService.updateProductOptionValues(optionValue.id, {
+        metadata,
+      });
+    }
   }
 };
 
@@ -152,5 +182,10 @@ export const syncSpreadconnectProductPresentation = async (
   }
 
   await syncVariantImages(input.payload, product, productModuleService);
-  await syncColorOptionValueMetadata(input.payload, product, productModuleService);
+  await syncColorOptionValueMetadata(
+    input.payload,
+    product,
+    productModuleService,
+    logger,
+  );
 };

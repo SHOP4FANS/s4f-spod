@@ -256,7 +256,9 @@ const mapProductImages = (payload: ArticleWebhookPayload) => {
   return imageUrls.map((url) => ({ url }));
 };
 
-const mapProductOptions = (variants: MappedVariant[]) => {
+const mapProductOptions = (
+  variants: Pick<MappedVariant, "options">[],
+): ProductTypes.CreateProductOptionDTO[] => {
   const productTypes = dedupe(
     variants.map(
       (variant) => variant.options?.[OPTION_TITLES.productType] || "",
@@ -283,6 +285,16 @@ const mapProductOptions = (variants: MappedVariant[]) => {
       values: sizes.length ? sizes : ["Unknown Size"],
     },
   ];
+};
+
+export const mapArticleWebhookToProductOptions = (
+  payload: ArticleWebhookPayload,
+): ProductTypes.CreateProductOptionDTO[] => {
+  const variants = payload.data.article.variants.map((variant) => ({
+    options: buildVariantOptionValues(variant),
+  }));
+
+  return mapProductOptions(variants);
 };
 
 const mapProductDetails = (
