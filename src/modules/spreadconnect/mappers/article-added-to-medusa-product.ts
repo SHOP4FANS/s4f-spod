@@ -409,7 +409,6 @@ export const mapArticleWebhookToUpdateProductInput = ({
     ...mapProductDetails(payload, sizeChartsByProductTypeId),
     ...(!existingProduct.handle ? { handle: buildProductHandle(article) } : {}),
     images,
-    options: mapProductOptions(mappedVariants),
     variants,
   };
 };
