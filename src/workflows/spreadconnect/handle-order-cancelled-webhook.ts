@@ -498,12 +498,18 @@ const cancelSpreadconnectWebhookFulfillmentLocallyStep = createStep(
   },
 );
 
-const isActiveOrderChangeError = (error: unknown): boolean =>
-  error instanceof Error &&
-  error.message.includes("already has an existing active order change");
+const getErrorMessage = (error: unknown): string =>
+  error instanceof Error
+    ? error.message
+    : isRecord(error) && typeof error.message === "string"
+      ? error.message
+      : "";
 
-const isOrderAlreadyCanceledError = (error: unknown): boolean =>
-  error instanceof Error && error.message.includes("has been canceled");
+export const isActiveOrderChangeError = (error: unknown): boolean =>
+  getErrorMessage(error).includes("already has an existing active order change");
+
+export const isOrderAlreadyCanceledError = (error: unknown): boolean =>
+  getErrorMessage(error).includes("has been canceled");
 
 const queryOrderStatus = async (
   container: Parameters<Parameters<typeof createStep>[1]>[1]["container"],

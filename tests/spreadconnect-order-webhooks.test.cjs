@@ -11,9 +11,14 @@ const {
   isOrderWebhookPayload,
 } = require("../.medusa/server/src/modules/spreadconnect/types/webhook.js");
 const {
+  isOrderAlreadyCanceledError,
   resolveSpreadconnectOrderCancellationLockState,
   resolveSpreadconnectOrderCancellationTargetState,
 } = require("../.medusa/server/src/workflows/spreadconnect/handle-order-cancelled-webhook.js");
+const {
+  resolveSpreadconnectOrderProcessedLockState,
+  resolveSpreadconnectOrderProcessedTargetState,
+} = require("../.medusa/server/src/workflows/spreadconnect/handle-order-status-webhook.js");
 
 const orderPayload = (overrides = {}) => {
   const { data: dataOverrides = {}, ...rest } = overrides;
@@ -30,10 +35,21 @@ const orderPayload = (overrides = {}) => {
   };
 };
 
+const processedPayload = (overrides = {}) =>
+  orderPayload({
+    eventType: "Order.processed",
+    data: {
+      state: "PROCESSED",
+      ...overrides.data,
+    },
+    ...Object.fromEntries(Object.entries(overrides).filter(([key]) => key !== "data")),
+  });
+
 const order = (overrides = {}) => ({
   id: "order_1",
   status: "pending",
   fulfillments: [],
+  shipping_methods: [],
   ...overrides,
 });
 
@@ -44,6 +60,17 @@ const fulfillment = (overrides = {}) => ({
   shipped_at: null,
   data: {
     integration: "spreadconnect",
+    spreadconnect_order_id: "9001",
+  },
+  ...overrides,
+});
+
+const shippingMethod = (overrides = {}) => ({
+  id: "ordsm_1",
+  shipping_option_id: "so_standard",
+  data: {
+    integration: "spreadconnect",
+    preferred_type: "STANDARD",
     spreadconnect_order_id: "9001",
   },
   ...overrides,
@@ -168,6 +195,103 @@ describe("Spreadconnect order webhook payload guards", () => {
       ),
       "order_2",
     );
+  });
+});
+
+describe("Spreadconnect order processed target resolution", () => {
+  it("resolves confirmed processed webhooks to a stable order lock target", () => {
+    const result = resolveSpreadconnectOrderProcessedLockState({
+      payload: processedPayload(),
+    });
+
+    assert.deepEqual(result, {
+      action: "lock",
+      order_id: "order_1",
+      spreadconnect_order_id: "9001",
+      spreadconnect_order_reference: null,
+      external_order_reference: "medusa:order_1",
+    });
+  });
+
+  it("ignores processed quote references and missing Medusa orders", () => {
+    const quote = resolveSpreadconnectOrderProcessedTargetState({
+      payload: processedPayload({
+        data: {
+          externalOrderReference: "medusa-quote:cart_1:STANDARD:uuid",
+        },
+      }),
+    });
+    const missingOrder = resolveSpreadconnectOrderProcessedTargetState({
+      payload: processedPayload(),
+    });
+
+    assert.deepEqual(quote, {
+      action: "ignored",
+      reason: "missing_medusa_reference",
+      spreadconnect_order_id: "9001",
+      external_order_reference: "medusa-quote:cart_1:STANDARD:uuid",
+    });
+    assert.deepEqual(missingOrder, {
+      action: "ignored",
+      reason: "order_not_found",
+      spreadconnect_order_id: "9001",
+      external_order_reference: "medusa:order_1",
+    });
+  });
+
+  it("skips processed webhooks when a matching active fulfillment already exists", () => {
+    const result = resolveSpreadconnectOrderProcessedTargetState({
+      payload: processedPayload(),
+      order: order({
+        fulfillments: [fulfillment({ id: "ful_1" })],
+        shipping_methods: [shippingMethod()],
+      }),
+    });
+
+    assert.deepEqual(result, {
+      action: "already_fulfilled",
+      order_id: "order_1",
+      fulfillment_id: "ful_1",
+      spreadconnect_order_id: "9001",
+      external_order_reference: "medusa:order_1",
+    });
+  });
+
+  it("creates a fulfillment target for a processed order with pending Spreadconnect shipping", () => {
+    const result = resolveSpreadconnectOrderProcessedTargetState({
+      payload: processedPayload(),
+      order: order({
+        shipping_methods: [shippingMethod()],
+      }),
+    });
+
+    assert.deepEqual(result, {
+      action: "fulfill",
+      order_id: "order_1",
+      shipping_method_id: "ordsm_1",
+      spreadconnect_order_id: "9001",
+      spreadconnect_order_reference: null,
+      external_order_reference: "medusa:order_1",
+    });
+  });
+
+  it("accepts processed webhooks before the shipping method has a stored order ID", () => {
+    const result = resolveSpreadconnectOrderProcessedTargetState({
+      payload: processedPayload(),
+      order: order({
+        shipping_methods: [
+          shippingMethod({
+            data: {
+              integration: "spreadconnect",
+              preferred_type: "STANDARD",
+            },
+          }),
+        ],
+      }),
+    });
+
+    assert.equal(result.action, "fulfill");
+    assert.equal(result.shipping_method_id, "ordsm_1");
   });
 });
 
@@ -329,5 +453,15 @@ describe("Spreadconnect order cancellation target resolution", () => {
       external_order_reference: "medusa:order_1",
       fulfillment_id: undefined,
     });
+  });
+
+  it("recognizes already-canceled workflow errors across package boundaries", () => {
+    assert.equal(
+      isOrderAlreadyCanceledError({
+        message: "Order with id order_1 has been canceled.",
+        name: "Error",
+      }),
+      true,
+    );
   });
 });
