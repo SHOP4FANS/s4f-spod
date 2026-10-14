@@ -1,3 +1,4 @@
+import { spreadconnectOrderLockKey } from "../../lib/spreadconnect-order-lock.js";
 import {
   acquireLockStep,
   releaseLockStep,
@@ -24,16 +25,15 @@ export const reconcileSpreadconnectOrderPaymentWorkflow = createWorkflow(
   function (input: ReconcileSpreadconnectOrderInput) {
     const target = resolveReconciliationTargetStep(input);
     const lock = transform({ target }, ({ target }) => ({
-      key: target.resolved ? `spreadconnect:order-submit:${target.order_id}` : [],
-    }));
-
-    acquireLockStep({
-      key: lock.key,
+      key: target.resolved ? spreadconnectOrderLockKey(target.order_id) : [],
       timeout: 30,
       ttl: 300,
-    });
+      executeOnSubWorkflow: true,
+    }));
 
-    const prepared = preparePaidSpreadconnectFulfillmentStep(target);
+    const acquiredLock = acquireLockStep(lock);
+
+    const prepared = preparePaidSpreadconnectFulfillmentStep({ target, acquiredLock });
     const submission = when(
       "submit-paid-spreadconnect-order",
       { prepared },
@@ -46,7 +46,8 @@ export const reconcileSpreadconnectOrderPaymentWorkflow = createWorkflow(
     });
 
     const releaseLockInput = transform({ target, storedSubmission }, ({ target }) => ({
-      key: target.resolved ? `spreadconnect:order-submit:${target.order_id}` : [],
+      key: target.resolved ? spreadconnectOrderLockKey(target.order_id) : [],
+      executeOnSubWorkflow: true,
     }));
 
     releaseLockStep(releaseLockInput);

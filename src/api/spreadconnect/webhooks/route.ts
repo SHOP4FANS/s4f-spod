@@ -9,8 +9,8 @@ import {
   isArticleUpdatedWebhookPayload,
   isSpreadconnectWebhookEnvelope,
 } from "../../../modules/spreadconnect/types/webhook.js";
-import { handleSpreadconnectOrderCancelledWebhookWorkflow } from "../../../workflows/spreadconnect/handle-order-cancelled-webhook.js";
-import { handleSpreadconnectOrderStatusWebhookWorkflow } from "../../../workflows/spreadconnect/handle-order-status-webhook.js";
+import { receiveSpreadconnectOrderWebhookWorkflow } from "../../../workflows/spreadconnect/receive-order-webhook.js";
+import { processSpreadconnectWebhookReceiptWorkflow } from "../../../workflows/spreadconnect/process-webhook-receipt.js";
 import { importArticleAddedWebhookWorkflow } from "../../../workflows/spreadconnect/import-article-added-webhook.js";
 import { importArticleRemovedWebhookWorkflow } from "../../../workflows/spreadconnect/import-article-removed-webhook.js";
 import { importArticleUpdatedWebhookWorkflow } from "../../../workflows/spreadconnect/import-article-updated-webhook.js";
@@ -119,62 +119,21 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
       return;
     }
 
-    case "Order.cancelled": {
-      const payload = req.body;
-
+    case "Order.cancelled":
+    case "Order.processed":
+    case "Order.needs-action":
+    case "Shipment.sent": {
+      const { result } = await receiveSpreadconnectOrderWebhookWorkflow(req.scope).run({
+        input: { payload: req.body },
+      });
       res.status(202).json(ACCEPTED_PAYLOAD);
-
-      void handleSpreadconnectOrderCancelledWebhookWorkflow(req.scope)
-        .run({
-          input: {
-            payload,
-          },
-        })
-        .catch((error) => {
-          logger.error(
-            "Failed to process Spreadconnect Order.cancelled webhook.",
-            error,
-          );
-        });
-      return;
-    }
-
-    case "Order.processed": {
-      const payload = req.body;
-
-      res.status(202).json(ACCEPTED_PAYLOAD);
-
-      void handleSpreadconnectOrderStatusWebhookWorkflow(req.scope)
-        .run({
-          input: {
-            payload,
-          },
-        })
-        .catch((error) => {
-          logger.error(
-            "Failed to process Spreadconnect Order.processed webhook.",
-            error,
-          );
-        });
-      return;
-    }
-
-    case "Order.needs-action": {
-      const payload = req.body;
-
-      res.status(202).json(ACCEPTED_PAYLOAD);
-
-      void handleSpreadconnectOrderStatusWebhookWorkflow(req.scope)
-        .run({
-          input: {
-            payload,
-          },
-        })
-        .catch((error) => {
-          logger.error(
-            "Failed to process Spreadconnect Order.needs-action webhook.",
-            error,
-          );
+      void processSpreadconnectWebhookReceiptWorkflow(req.scope)
+        .run({ input: { receipt_id: result.receipt_id } })
+        .catch(() => {
+          logger.warn(JSON.stringify({
+            event: "spreadconnect_webhook_processing_deferred",
+            receipt_id: result.receipt_id,
+          }));
         });
       return;
     }

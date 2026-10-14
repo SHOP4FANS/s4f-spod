@@ -1,4 +1,4 @@
-import { updateProductsWorkflow } from "@medusajs/core-flows";
+import { updateProductsWorkflow } from "@medusajs/medusa/core-flows";
 import type {
   IProductModuleService,
   Logger,

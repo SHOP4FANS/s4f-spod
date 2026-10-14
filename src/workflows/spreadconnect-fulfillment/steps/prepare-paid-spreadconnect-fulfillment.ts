@@ -18,6 +18,7 @@ export type PreparedSpreadconnectOrderSubmissionReason =
   | "payment_collection_not_found"
   | "payment_not_fully_captured"
   | "order_not_found"
+  | "order_canceled"
   | "not_spreadconnect"
   | "already_submitted"
   | "already_fulfilled"
@@ -213,6 +214,7 @@ export const preparePaidSpreadconnectFulfillmentState = (input: {
   shippingOptions: ReconciliationShippingOption[];
   configuredFulfillmentProviderId: string;
   allowSubmitted?: boolean;
+  shippingMethodId?: string;
   target: {
     order_id: string;
     payment_collection_id: string;
@@ -229,6 +231,10 @@ export const preparePaidSpreadconnectFulfillmentState = (input: {
       reason: "order_not_found",
       ...base,
     };
+  }
+
+  if (input.order.status === "canceled") {
+    return { eligible: false, reason: "order_canceled", ...base };
   }
 
   if (
@@ -259,6 +265,9 @@ export const preparePaidSpreadconnectFulfillmentState = (input: {
 
   const shippingOptions = new Map(input.shippingOptions.map((option) => [option.id, option]));
   const spreadconnectMethod = input.order.shipping_methods?.find((method) => {
+    if (input.shippingMethodId && method.id !== input.shippingMethodId) {
+      return false;
+    }
     const option = method.shipping_option_id
       ? shippingOptions.get(method.shipping_option_id)
       : undefined;
@@ -407,9 +416,10 @@ export const preparePaidSpreadconnectFulfillmentState = (input: {
 export const preparePaidSpreadconnectFulfillmentStep = createStep(
   "prepare-paid-spreadconnect-fulfillment",
   async (
-    target: ReconciliationTarget,
+    input: { target: ReconciliationTarget; acquiredLock?: unknown },
     { container },
   ): Promise<StepResponse<PreparedFulfillment>> => {
+    const { target } = input;
     if (!target.resolved) {
       return new StepResponse({
         eligible: false,

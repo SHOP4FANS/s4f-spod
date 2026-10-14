@@ -1,3 +1,4 @@
+import { spreadconnectOrderLockKey } from "../../lib/spreadconnect-order-lock.js";
 import {
   acquireLockStep,
   createOrderFulfillmentWorkflow,
@@ -117,9 +118,9 @@ const orderStatusLogPayload = (
   payload: OrderProcessedWebhookPayload | OrderNeedsActionWebhookPayload,
 ) => ({
   spreadconnect_order_id: getSpreadconnectWebhookOrderId(payload),
-  spreadconnect_order_reference: toNonEmptyString(payload.data.orderReference) ?? null,
+  spreadconnect_order_reference: toNonEmptyString(payload.data.order?.orderReference ?? payload.data.orderReference) ?? null,
   external_order_reference: getSpreadconnectWebhookExternalOrderReference(payload),
-  state: payload.data.state,
+  state: payload.data.order?.state ?? payload.data.state,
 });
 
 const getSpreadconnectOrderIdFromData = (
@@ -195,7 +196,7 @@ export const resolveSpreadconnectOrderProcessedLockState = (input: {
     action: "lock",
     order_id: medusaOrderId,
     spreadconnect_order_id: spreadconnectOrderId,
-    spreadconnect_order_reference: toNonEmptyString(input.payload.data.orderReference) ?? null,
+    spreadconnect_order_reference: toNonEmptyString(input.payload.data.order?.orderReference ?? input.payload.data.orderReference) ?? null,
     external_order_reference: externalOrderReference,
   };
 };
@@ -277,7 +278,7 @@ export const resolveSpreadconnectOrderProcessedTargetState = (input: {
     order_id: input.order.id,
     shipping_method_id: shippingMethod.id,
     spreadconnect_order_id: spreadconnectOrderId,
-    spreadconnect_order_reference: toNonEmptyString(input.payload.data.orderReference) ?? null,
+    spreadconnect_order_reference: toNonEmptyString(input.payload.data.order?.orderReference ?? input.payload.data.orderReference) ?? null,
     external_order_reference: externalOrderReference,
   };
 };
@@ -497,6 +498,7 @@ const prepareProcessedSpreadconnectFulfillmentStep = createStep(
         shippingOptions: shippingOptions as unknown as ReconciliationShippingOption[],
         configuredFulfillmentProviderId,
         allowSubmitted: true,
+        shippingMethodId: target.shipping_method_id,
         target: {
           order_id: target.order_id,
           payment_collection_id: paymentCollectionId,
@@ -515,15 +517,14 @@ export const handleSpreadconnectOrderStatusWebhookWorkflow = createWorkflow(
     const lock = transform({ lockTarget }, ({ lockTarget }) => ({
       key:
         lockTarget.action === "lock"
-          ? `spreadconnect:order-fulfillment:${lockTarget.order_id}`
+          ? spreadconnectOrderLockKey(lockTarget.order_id)
           : [],
-    }));
-
-    const acquiredLock = acquireLockStep({
-      key: lock.key,
       timeout: 30,
       ttl: 300,
-    });
+      executeOnSubWorkflow: true,
+    }));
+
+    const acquiredLock = acquireLockStep(lock);
 
     const target = resolveSpreadconnectOrderProcessedTargetStep({
       payload: input.payload,
@@ -598,8 +599,9 @@ export const handleSpreadconnectOrderStatusWebhookWorkflow = createWorkflow(
       ({ lockTarget }) => ({
         key:
           lockTarget.action === "lock"
-            ? `spreadconnect:order-fulfillment:${lockTarget.order_id}`
+            ? spreadconnectOrderLockKey(lockTarget.order_id)
             : [],
+        executeOnSubWorkflow: true,
       }),
     );
 

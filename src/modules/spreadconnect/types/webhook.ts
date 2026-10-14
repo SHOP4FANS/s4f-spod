@@ -1,4 +1,4 @@
-import type { Article, ArticleVariant, EventType, Order } from "spreadconnect-js-sdk" with { "resolution-mode": "import" };
+import type { Article, ArticleVariant, EventType, Order, Shipment } from "spreadconnect-js-sdk" with { "resolution-mode": "import" };
 
 type UnknownRecord = Record<string, unknown>;
 export type ArticleWebhookEventType = Extract<
@@ -83,8 +83,50 @@ export type OrderProcessedWebhookPayload =
 export type OrderNeedsActionWebhookPayload =
   OrderWebhookPayload<"Order.needs-action">;
 
+export type ShipmentSentWebhookPayload = {
+  eventType: Extract<EventType, "Shipment.sent">;
+  data: {
+    pointOfSaleId?: string | number;
+    shipment: Shipment & { id: number; orderId: number };
+  };
+};
+
 const isObject = (value: unknown): value is UnknownRecord =>
-  typeof value === "object" && value !== null;
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+export const isShipmentSentWebhookPayload = (
+  payload: unknown,
+): payload is ShipmentSentWebhookPayload => {
+  if (!isObject(payload) || payload.eventType !== "Shipment.sent" || !isObject(payload.data)) {
+    return false;
+  }
+
+  const shipment = payload.data.shipment;
+  if (!isObject(shipment)) {
+    return false;
+  }
+
+  const isId = (value: unknown) => typeof value === "number" && Number.isSafeInteger(value) && value > 0;
+  const optionalString = (value: unknown) => value === undefined || typeof value === "string";
+  const optionalDate = (value: unknown) => value === undefined ||
+    (typeof value === "string" && Number.isFinite(Date.parse(value)));
+
+  return isId(shipment.id) && isId(shipment.orderId) &&
+    (payload.data.pointOfSaleId === undefined || isNonEmptyStringOrFiniteNumber(payload.data.pointOfSaleId)) &&
+    optionalString(shipment.externalOrderReference) &&
+    (shipment.orderReference === undefined || isId(shipment.orderReference)) &&
+    (shipment.externalOrderItemReferences === undefined ||
+      (Array.isArray(shipment.externalOrderItemReferences) && shipment.externalOrderItemReferences.every(
+        (value) => typeof value === "string" && value.trim().length > 0,
+      ))) &&
+    (shipment.orderItemReferences === undefined ||
+      (Array.isArray(shipment.orderItemReferences) && shipment.orderItemReferences.every(isId))) &&
+    (shipment.tracking === undefined ||
+      (Array.isArray(shipment.tracking) && shipment.tracking.every(
+        (value) => isObject(value) && optionalString(value.code) && optionalString(value.url),
+      ))) &&
+    optionalDate(shipment.sentDate) && optionalDate(shipment.closedDate);
+};
 
 const isNonEmptyStringOrFiniteNumber = (value: unknown): boolean =>
   (typeof value === "string" && value.trim().length > 0) ||
@@ -315,6 +357,12 @@ export const getMedusaOrderIdFromSpreadconnectExternalReference = (
   const externalOrderReference =
     getSpreadconnectWebhookExternalOrderReference(payload);
 
+  return getMedusaOrderIdFromExternalReference(externalOrderReference);
+};
+
+export const getMedusaOrderIdFromExternalReference = (
+  externalOrderReference: string | undefined,
+): string | undefined => {
   if (!externalOrderReference?.startsWith("medusa:")) {
     return undefined;
   }

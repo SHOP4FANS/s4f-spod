@@ -397,7 +397,7 @@ describe("Spreadconnect order cancellation target resolution", () => {
     });
   });
 
-  it("cancels the order without a fulfillment when the match is missing or canceled", () => {
+  it("cancels a stored canceled match but ignores an external order mismatch", () => {
     const canceledMatch = resolveSpreadconnectOrderCancellationTargetState({
       payload: orderPayload(),
       order: order({
@@ -424,11 +424,10 @@ describe("Spreadconnect order cancellation target resolution", () => {
       fulfillment_id: undefined,
     });
     assert.deepEqual(missingMatch, {
-      action: "cancel",
-      order_id: "order_1",
+      action: "ignored",
+      reason: "spreadconnect_order_mismatch",
       spreadconnect_order_id: "9001",
       external_order_reference: "medusa:order_1",
-      fulfillment_id: undefined,
     });
   });
 
@@ -447,11 +446,10 @@ describe("Spreadconnect order cancellation target resolution", () => {
     });
 
     assert.deepEqual(result, {
-      action: "cancel",
-      order_id: "order_1",
+      action: "ignored",
+      reason: "spreadconnect_order_mismatch",
       spreadconnect_order_id: "9001",
       external_order_reference: "medusa:order_1",
-      fulfillment_id: undefined,
     });
   });
 

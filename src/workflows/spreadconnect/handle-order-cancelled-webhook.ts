@@ -1,3 +1,4 @@
+import { spreadconnectOrderLockKey } from "../../lib/spreadconnect-order-lock.js";
 import {
   acquireLockStep,
   cancelOrderWorkflow,
@@ -62,6 +63,7 @@ export type SpreadconnectWebhookOrderRecord = {
   status?: string | null;
   items?: SpreadconnectWebhookOrderItemRecord[] | null;
   fulfillments?: SpreadconnectWebhookFulfillmentRecord[] | null;
+  shipping_methods?: Array<{ data?: Record<string, unknown> | null }> | null;
 };
 
 export type SpreadconnectOrderCancellationLockTarget =
@@ -81,7 +83,7 @@ export type SpreadconnectOrderCancellationLockTarget =
 export type SpreadconnectOrderCancellationTarget =
   | {
       action: "ignored";
-      reason: "invalid_payload" | "missing_medusa_reference" | "order_not_found";
+      reason: "invalid_payload" | "missing_medusa_reference" | "order_not_found" | "spreadconnect_order_mismatch";
       spreadconnect_order_id?: string;
       external_order_reference?: string | null;
     }
@@ -208,6 +210,21 @@ export const resolveSpreadconnectOrderCancellationTargetState = (input: {
     isMatchingSpreadconnectFulfillment(fulfillment, spreadconnectOrderId),
   );
 
+  const hasStoredMatch = (input.order.shipping_methods ?? []).some((method) =>
+    toNonEmptyString(method.data?.spreadconnect_order_id) === spreadconnectOrderId,
+  ) || (input.order.fulfillments ?? []).some((entry) =>
+    entry.data?.integration === "spreadconnect" &&
+    toNonEmptyString(entry.data.spreadconnect_order_id) === spreadconnectOrderId,
+  );
+  if (!hasStoredMatch) {
+    return {
+      action: "ignored",
+      reason: "spreadconnect_order_mismatch",
+      spreadconnect_order_id: spreadconnectOrderId,
+      external_order_reference: externalOrderReference,
+    };
+  }
+
   return {
     action: "cancel",
     order_id: input.order.id,
@@ -292,6 +309,7 @@ export const resolveSpreadconnectOrderCancellationTargetStep = createStep(
       fields: [
         "id",
         "status",
+        "shipping_methods.data",
         "fulfillments.id",
         "fulfillments.provider_id",
         "fulfillments.canceled_at",
@@ -612,15 +630,14 @@ export const handleSpreadconnectOrderCancelledWebhookWorkflow = createWorkflow(
     const lock = transform({ lockTarget }, ({ lockTarget }) => ({
       key:
         lockTarget.action === "lock"
-          ? `spreadconnect:order-cancel:${lockTarget.order_id}`
+          ? spreadconnectOrderLockKey(lockTarget.order_id)
           : [],
-    }));
-
-    const acquiredLock = acquireLockStep({
-      key: lock.key,
       timeout: 30,
       ttl: 300,
-    });
+      executeOnSubWorkflow: true,
+    }));
+
+    const acquiredLock = acquireLockStep(lock);
 
     const target = resolveSpreadconnectOrderCancellationTargetStep({
       payload: input.payload,
@@ -659,8 +676,9 @@ export const handleSpreadconnectOrderCancelledWebhookWorkflow = createWorkflow(
       ({ lockTarget }) => ({
         key:
           lockTarget.action === "lock"
-            ? `spreadconnect:order-cancel:${lockTarget.order_id}`
+            ? spreadconnectOrderLockKey(lockTarget.order_id)
             : [],
+        executeOnSubWorkflow: true,
       }),
     );
 
