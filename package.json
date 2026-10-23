@@ -43,7 +43,7 @@
     "@medusajs/icons": "2.18.0",
     "@medusajs/medusa": "2.18.0",
     "@medusajs/test-utils": "2.18.0",
-    "@medusajs/ui": "4.2.0",
+    "@medusajs/ui": "4.2.7",
     "@swc/core": "^1.7.28",
     "@types/node": "^20.0.0",
     "@types/react": "^18.3.2",
@@ -65,7 +65,7 @@
     "@medusajs/icons": "2.18.0",
     "@medusajs/medusa": "2.18.0",
     "@medusajs/test-utils": "2.18.0",
-    "@medusajs/ui": "4.2.0"
+    "@medusajs/ui": "4.2.7"
   },
   "engines": {
     "node": ">=20"
