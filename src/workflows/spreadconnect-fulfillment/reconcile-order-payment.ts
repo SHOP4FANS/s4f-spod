@@ -1,6 +1,6 @@
+import { spreadconnectOrderLockKey } from "../../lib/spreadconnect-order-lock.js";
 import {
   acquireLockStep,
-  createOrderFulfillmentWorkflow,
   releaseLockStep,
 } from "@medusajs/medusa/core-flows";
 import {
@@ -12,64 +12,51 @@ import {
 
 import {
   preparePaidSpreadconnectFulfillmentStep,
-  type PreparedFulfillment,
 } from "./steps/prepare-paid-spreadconnect-fulfillment.js";
 import {
   resolveReconciliationTargetStep,
   type ReconcileSpreadconnectOrderInput,
 } from "./steps/resolve-reconciliation-target.js";
+import { storeSpreadconnectSubmissionOnShippingMethodStep } from "./steps/store-spreadconnect-submission.js";
+import { submitPaidSpreadconnectOrderStep } from "./steps/submit-paid-spreadconnect-order.js";
 
 export const reconcileSpreadconnectOrderPaymentWorkflow = createWorkflow(
   "reconcile-spreadconnect-order-payment",
   function (input: ReconcileSpreadconnectOrderInput) {
     const target = resolveReconciliationTargetStep(input);
     const lock = transform({ target }, ({ target }) => ({
-      key: target.resolved ? `spreadconnect:order-fulfillment:${target.order_id}` : [],
-    }));
-
-    acquireLockStep({
-      key: lock.key,
+      key: target.resolved ? spreadconnectOrderLockKey(target.order_id) : [],
       timeout: 30,
       ttl: 300,
-    });
+      executeOnSubWorkflow: true,
+    }));
 
-    const prepared = preparePaidSpreadconnectFulfillmentStep(target);
-    const fulfillmentInput = transform(
-      { prepared },
-      ({ prepared }: { prepared: PreparedFulfillment }) => {
-        if (!prepared.eligible) {
-          return {
-            order_id: "",
-            shipping_option_id: "",
-            items: [],
-          };
-        }
+    const acquiredLock = acquireLockStep(lock);
 
-        return {
-          order_id: prepared.order_id,
-          shipping_option_id: prepared.shipping_option_id,
-          items: prepared.items,
-        };
-      },
-    );
-    const fulfillment = when(
-      "create-paid-spreadconnect-fulfillment",
+    const prepared = preparePaidSpreadconnectFulfillmentStep({ target, acquiredLock });
+    const submission = when(
+      "submit-paid-spreadconnect-order",
       { prepared },
       ({ prepared }) => prepared.eligible,
-    ).then(() =>
-      createOrderFulfillmentWorkflow.runAsStep({
-        input: fulfillmentInput,
-      }),
-    );
+    ).then(() => submitPaidSpreadconnectOrderStep(prepared));
 
-    releaseLockStep({
-      key: lock.key,
+    const storedSubmission = storeSpreadconnectSubmissionOnShippingMethodStep({
+      prepared,
+      submission,
     });
+
+    const releaseLockInput = transform({ target, storedSubmission }, ({ target }) => ({
+      key: target.resolved ? spreadconnectOrderLockKey(target.order_id) : [],
+      executeOnSubWorkflow: true,
+    }));
+
+    releaseLockStep(releaseLockInput);
 
     return new WorkflowResponse({
       target,
       prepared,
-      fulfillment,
+      submission,
+      storedSubmission,
     });
   },
 );

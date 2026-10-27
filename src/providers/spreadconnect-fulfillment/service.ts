@@ -23,8 +23,7 @@ import {
 import { SpreadconnectValidationError } from "../../lib/spreadconnect-errors.js";
 import {
   mapCartContextToQuoteOrder,
-  mapConfirmedOrderResponse,
-  mapOrderAndFulfillmentItemsToConfirmedOrder,
+  mapPreSubmittedOrderToFulfillmentData,
   mapQuoteOrderResponse,
   validatePreferredType,
   validateRateData,
@@ -195,35 +194,13 @@ class SpreadconnectFulfillmentProviderService extends AbstractFulfillmentProvide
     }
 
     const preferredType = validatePreferredType(data.preferred_type);
-    const payload = mapOrderAndFulfillmentItemsToConfirmedOrder({
-      order,
-      items,
-      preferredType,
-    });
-    const spreadconnectOrder = await this.client_.createOrder(payload);
-    const mapped = mapConfirmedOrderResponse(
-      spreadconnectOrder,
-      payload.shipping.customerPrice.currency ?? "",
-    );
-    const medusaOrderId = order.id?.trim();
-
-    if (!medusaOrderId) {
-      throw new SpreadconnectValidationError(
-        "Medusa order ID is missing from the fulfillment context.",
-      );
-    }
 
     return {
-      data: {
-        integration: "spreadconnect",
-        medusa_order_id: medusaOrderId,
-        spreadconnect_order_id: mapped.orderId,
-        spreadconnect_order_reference: mapped.orderReference,
-        external_order_reference: mapped.externalOrderReference ?? payload.externalOrderReference,
-        preferred_type: preferredType,
-        shipping_type: mapped.shippingType,
-        shipping_price: mapped.shippingPrice,
-      },
+      data: mapPreSubmittedOrderToFulfillmentData({
+        data,
+        order,
+        preferredType,
+      }),
       labels: [],
     };
   }

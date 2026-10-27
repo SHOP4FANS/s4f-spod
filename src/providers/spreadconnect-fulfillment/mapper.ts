@@ -1,5 +1,6 @@
 import type {
   CalculateShippingOptionPriceDTO,
+  CreateFulfillmentResult,
   FulfillmentItemDTO,
   FulfillmentOrderDTO,
 } from "@medusajs/framework/types";
@@ -415,5 +416,51 @@ export const mapConfirmedOrderResponse = (order: Order, expectedCurrency: string
     ...mapped,
     orderReference: typeof order.orderReference === "number" ? String(order.orderReference) : null,
     externalOrderReference: order.externalOrderReference?.trim() || null,
+  };
+};
+
+const optionalString = (value: unknown): string | null => {
+  if (typeof value === "string") {
+    return value.trim() || null;
+  }
+
+  if (typeof value === "number" && Number.isFinite(value)) {
+    return String(value);
+  }
+
+  return null;
+};
+
+export const mapPreSubmittedOrderToFulfillmentData = (input: {
+  data: Record<string, unknown>;
+  order: Partial<FulfillmentOrderDTO> | undefined;
+  preferredType: SpreadconnectPreferredType;
+}): CreateFulfillmentResult["data"] => {
+  const medusaOrderId = input.order?.id?.trim();
+  const spreadconnectOrderId = optionalString(input.data.spreadconnect_order_id);
+
+  if (!medusaOrderId) {
+    throw new SpreadconnectValidationError(
+      "Medusa order ID is missing from the fulfillment context.",
+    );
+  }
+
+  if (!spreadconnectOrderId) {
+    throw new SpreadconnectValidationError(
+      "Spreadconnect order must be submitted before fulfillment.",
+    );
+  }
+
+  return {
+    integration: "spreadconnect",
+    medusa_order_id: medusaOrderId,
+    spreadconnect_order_id: spreadconnectOrderId,
+    spreadconnect_order_reference: optionalString(input.data.spreadconnect_order_reference),
+    external_order_reference:
+      optionalString(input.data.external_order_reference) ?? `medusa:${medusaOrderId}`,
+    preferred_type: input.preferredType,
+    shipping_type: isRecord(input.data.shipping_type) ? input.data.shipping_type : undefined,
+    shipping_price: isRecord(input.data.shipping_price) ? input.data.shipping_price : undefined,
+    spreadconnect_status: "processed",
   };
 };
