@@ -447,6 +447,76 @@ old table is unused and may be removed manually:
 DROP TABLE IF EXISTS spreadconnect_order_sync;
 ```
 
+## Live stock checks
+
+The plugin uses the Spreadconnect SDK method `stocks.get(sku)` to check current stock.
+It does not use the daily inventory snapshot for these checks.
+
+The plugin checks stock when a customer:
+
+- Creates a cart with items.
+- Adds items to a cart.
+- Updates a cart item.
+- Creates a payment session through the Store API.
+- Completes a cart.
+
+The check adds quantities across cart lines that share a Spreadconnect SKU.
+An item update uses the new quantity in place of the old quantity.
+The plugin identifies Spreadconnect variants from stored product data, variant metadata, or the configured shipping profile.
+Customer-supplied cart metadata cannot disable the check.
+
+If stock is insufficient, checkout stops before Medusa creates the order or authorizes its payment.
+If Spreadconnect cannot confirm stock, checkout also stops.
+The same rule blocks cart changes and payment-session creation.
+A retry for an already completed cart does not require another stock check.
+
+### Frontend errors
+
+The standard Store API returns HTTP `400` with one of these codes:
+
+- `spreadconnect_insufficient_stock`: Show the stock message. Ask the customer to reduce the quantity or remove the item.
+- `spreadconnect_stock_check_failed`: Explain that stock could not be confirmed. Allow the customer to retry.
+
+Example response:
+
+```json
+{
+  "type": "invalid_data",
+  "code": "spreadconnect_insufficient_stock",
+  "message": "Spreadconnect has insufficient stock for variant variant_123 (SKU SC-123). Requested: 3. Available: 2."
+}
+```
+
+Use `code` to select the frontend behavior. Do not parse the message.
+The message identifies the first variant that failed the check.
+The frontend must not continue checkout after either error.
+
+### Payment and stock limits
+
+A stock lookup does not reserve stock. Another customer can purchase stock after a successful check.
+These checks prevent new order creation and payment authorization by the Medusa cart completion workflow when validation fails.
+They cannot prevent an external provider from charging an existing payment session independently.
+A payment that occurred before checkout validation is outside this guarantee.
+Medusa retains its existing payment compensation behavior.
+
+For a strict no-charge policy, the host payment integration must defer payment authorization until Medusa completes stock validation.
+Custom payment routes must call `validatePaymentCollectionStockWorkflow` before they create a payment session.
+Custom order routes that bypass Medusa cart completion must also apply live stock validation.
+
+### Manual verification
+
+1. Install the updated plugin in the host Medusa application.
+2. Start the host application with its development command, usually `npm run dev`.
+3. Add a Spreadconnect variant through `POST /store/carts/:id/line-items`.
+4. Request more units than Spreadconnect has available.
+5. Confirm that the API returns `spreadconnect_insufficient_stock` and leaves the cart unchanged.
+6. Test `POST /store/payment-collections/:id/payment-sessions` with insufficient stock.
+7. Confirm that the payment provider receives no session-creation request.
+8. Complete a prepared cart through `POST /store/carts/:id/complete` after supplier stock becomes insufficient.
+9. Confirm that Medusa creates no order and makes no new payment authorization request.
+10. Repeat the checks with an unavailable stock service.
+11. Confirm that the API returns `spreadconnect_stock_check_failed`.
+
 ## Validation
 
 ```bash
