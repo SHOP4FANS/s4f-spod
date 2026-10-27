@@ -32,7 +32,7 @@
   "scripts": {
     "build": "medusa plugin:build",
     "dev": "medusa plugin:develop",
-    "test": "npm run build && node --test tests/provider.test.cjs tests/reconciliation.test.cjs tests/spreadconnect-product-import-global-options.test.cjs",
+    "test": "npm run build && node --test tests/live-stock-workflows.test.cjs tests/live-stock.test.cjs tests/provider.test.cjs tests/reconciliation.test.cjs tests/spreadconnect-product-import-global-options.test.cjs",
     "test:staging": "npm run build && node --test tests/spreadconnect-staging.contract.cjs",
     "prepublishOnly": "medusa plugin:build"
   },
