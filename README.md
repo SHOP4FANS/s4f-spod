@@ -364,6 +364,69 @@ using `webhookSecret`. `Article.added`, `Article.updated`, and
 values are stored as provided; tax-inclusive interpretation remains a Medusa
 currency/region configuration concern.
 
+## Daily stock sync
+
+The plugin registers `spreadconnect-stock-sync` with the schedule `0 3 * * *`.
+It runs each day at 03:00 in the scheduler process timezone. Use `TZ=UTC`
+on the Medusa server and worker for a fixed UTC schedule.
+The Medusa process that runs scheduled jobs must remain active.
+The job does not run immediately at startup.
+
+The job uses the existing plugin credentials and `defaultStockLocationId`.
+No database migration or external cron service is required.
+This follows the [Medusa scheduled job pattern](https://docs.medusajs.com/learn/fundamentals/scheduled-jobs).
+
+The sync reads the bulk stock endpoint through the SDK method
+`stocks.list({ limit: 100, offset })`. It advances by the page size returned
+by Spreadconnect. A short or empty page ends the scan.
+This avoids a separate API request for each variant.
+
+For each stock page, the sync queries matching Medusa variants in batches of 100.
+It selects only products with an external ID that starts with
+`spreadconnect:article:`. This is the ID format used by this plugin's imports.
+Legacy products need this identifier and Medusa 2 inventory links before this
+job can update them.
+
+Each batch uses Medusa's `updateInventoryLevelsWorkflow` to write changed
+`stocked_quantity` values at the configured location. Explicit zero values
+mark variants as out of stock. The job preserves reservations and levels at
+other locations. Medusa calculates available stock from stocked quantities
+and reservations.
+
+The job skips missing, negative, fractional, or invalid stock values.
+It also skips unmanaged variants, missing inventory levels, and inventory
+links that differ from the importer's one-item, one-unit setup.
+It logs the number of skipped variants. Use the product import to restore
+missing inventory links or levels.
+The job does not change `manage_inventory` or `allow_backorder`.
+
+An API or database error stops the run. Completed batches remain committed.
+The next daily run reads current stock again. Unchanged values cause no writes.
+The completion log reports page, update, unchanged, and skipped counts.
+Stock can be up to one day old between runs.
+
+To test immediately, add this script to the consuming Medusa application as
+`src/scripts/sync-spreadconnect-stock.ts`:
+
+```ts
+import type { ExecArgs } from "@medusajs/framework/types";
+import spreadconnectStockSyncJob from "s4f-spreadconnect/jobs/spreadconnect-stock-sync";
+
+export default async function syncStock({ container }: ExecArgs) {
+  await spreadconnectStockSyncJob(container);
+}
+```
+
+Install the updated plugin in that application. Run the script there:
+
+```bash
+npx medusa exec ./src/scripts/sync-spreadconnect-stock.ts
+```
+
+Check the completion log and the inventory levels in Medusa Admin.
+Start the application with `npm run dev` to test scheduled execution.
+In production, run the Medusa worker or shared process with the updated plugin.
+
 ## Breaking changes and database cleanup
 
 This release removes the custom checkout routes:

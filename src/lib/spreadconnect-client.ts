@@ -3,6 +3,8 @@ import type {
   AvailableShippingType,
   CreateOrder,
   EventType,
+  GetStocksParams,
+  GetStocksResponse,
   Order,
   Shipment,
   SizeChart,
@@ -336,6 +338,28 @@ export class SpreadconnectClient {
       return "deleted";
     } catch (error) {
       throw this.normalizeTransportError(error, "delete article");
+    }
+  }
+
+  async listStocks(params: GetStocksParams): Promise<GetStocksResponse> {
+    try {
+      const client = await this.sdk();
+      const response = await client.stocks.list(params);
+      const page = this.assertSuccessful(response, "list stocks");
+      if (
+        !page ||
+        !page.items ||
+        typeof page.items !== "object" ||
+        Array.isArray(page.items) ||
+        !Number.isSafeInteger(page.limit) ||
+        page.limit <= 0 ||
+        (page.offset !== undefined && page.offset !== params.offset)
+      ) {
+        throw new SpreadconnectError("Spreadconnect returned an invalid stock page.");
+      }
+      return page;
+    } catch (error) {
+      throw this.normalizeTransportError(error, "list stocks");
     }
   }
 

@@ -9,6 +9,7 @@ import type {
   SizeChart,
   Subscription,
   EventType,
+  GetStocksParams,
   UpdateOrder,
 } from "spreadconnect-js-sdk" with { "resolution-mode": "import" };
 
@@ -138,6 +139,10 @@ class SpreadconnectService extends MedusaService({ WebhookReceipt }) {
 
   async cancelOrder(orderId: string): Promise<void> {
     await this.client_.cancelOrderWithRetry(orderId, 3);
+  }
+
+  async listStocks(params: GetStocksParams) {
+    return this.client_.listStocks(params);
   }
 
   async getStockBySku(sku: string): Promise<number | undefined> {
