@@ -91,14 +91,39 @@ const prepare = ({
   });
 
 describe("Spreadconnect payment reconciliation", () => {
-  it("prepares one fulfillment for an auto-captured order", () => {
-    assert.deepEqual(prepare(), {
-      eligible: true,
-      order_id: "order_1",
-      payment_collection_id: "paycol_1",
-      shipping_option_id: "so_standard",
-      items: [{ id: "item_1", quantity: 2 }],
+  it("prepares one Spreadconnect submission for an auto-captured order", () => {
+    const result = prepare();
+
+    assert.equal(result.eligible, true);
+    assert.equal(result.order_id, "order_1");
+    assert.equal(result.payment_collection_id, "paycol_1");
+    assert.equal(result.shipping_method_id, "sm_1");
+    assert.equal(result.shipping_option_id, "so_standard");
+    assert.equal(result.preferred_type, "STANDARD");
+    assert.deepEqual(result.items, [{ id: "item_1", quantity: 2 }]);
+    assert.deepEqual(result.fulfillment_items, [{ line_item_id: "item_1", quantity: 2 }]);
+    assert.equal(result.order.id, "order_1");
+    assert.equal(result.order.shipping_methods[0].data.integration, "spreadconnect");
+  });
+
+  it("does not submit an already submitted Spreadconnect order again", () => {
+    const result = prepare({
+      currentOrder: order({
+        shipping_methods: [
+          {
+            id: "sm_1",
+            shipping_option_id: "so_standard",
+            data: {
+              integration: "spreadconnect",
+              preferred_type: "STANDARD",
+              spreadconnect_order_id: "9001",
+            },
+          },
+        ],
+      }),
     });
+
+    assert.equal(result.reason, "already_submitted");
   });
 
   it("calculates open quantity from Medusa order item detail fields", () => {

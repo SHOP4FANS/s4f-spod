@@ -6,6 +6,7 @@ import type {
   GetStocksParams,
   GetStocksResponse,
   Order,
+  Shipment,
   SizeChart,
   Spreadconnect,
   Subscription,
@@ -178,6 +179,24 @@ export class SpreadconnectClient {
       return this.assertSuccessful(response, "order update");
     } catch (error) {
       throw this.normalizeTransportError(error, "order update");
+    }
+  }
+
+  async getOrder(orderId: string): Promise<Order> {
+    try {
+      const client = await this.sdk();
+      return this.assertSuccessful(await client.orders.get(orderId), "get order");
+    } catch (error) {
+      throw this.normalizeTransportError(error, "get order");
+    }
+  }
+
+  async getShipments(orderId: string): Promise<Shipment[]> {
+    try {
+      const client = await this.sdk();
+      return this.assertSuccessful(await client.orders.get_shipments(orderId), "get shipments") ?? [];
+    } catch (error) {
+      throw this.normalizeTransportError(error, "get shipments");
     }
   }
 

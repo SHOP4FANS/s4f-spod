@@ -1,4 +1,4 @@
-import { createLinksWorkflow } from "@medusajs/core-flows";
+import { createLinksWorkflow } from "@medusajs/medusa/core-flows";
 import type {
   IInventoryService,
   IStockLocationService,
