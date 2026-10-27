@@ -2,13 +2,12 @@
 
 `s4f-spreadconnect` imports Spreadconnect products and provides native Medusa
 shipping, checkout, and fulfillment integration. This version targets Medusa
-`2.12.4`.
+`2.18.0`.
 
 Spreadconnect Standard and Express are calculated Medusa Shipping Options.
-Storefronts use only Medusa's standard Store API. When an order's Medusa
-Payment Collection is fully captured, the plugin creates a normal Medusa
-Fulfillment. The fulfillment provider then creates the production order at
-Spreadconnect.
+Storefronts use Medusa's standard Store API. Full payment capture starts the
+Spreadconnect production order. `Order.processed` creates the Medusa fulfillment.
+`Shipment.sent` adds tracking and shipment status to that fulfillment.
 
 ## Installation and configuration
 
@@ -52,6 +51,15 @@ export default defineConfig({
   ],
 });
 ```
+
+After registration, apply the plugin migration in the host Medusa application:
+
+```bash
+npx medusa db:migrate
+```
+
+The migration creates `spreadconnect_webhook_receipt`. Apply it before the
+application receives order or shipment webhooks.
 
 Required environment variables:
 
@@ -122,9 +130,8 @@ const { shipping_options } = await sdk.store.fulfillment.listCartOptions({
 });
 ```
 
-Medusa 2.12.4 does not include the cart email and currency in the provider
-context of the explicit calculate route. Pass both through its normal `data`
-field:
+The shipping quote needs the cart email and currency. Pass both through the
+calculate route's `data` field:
 
 ```ts
 const rateData = {
@@ -209,7 +216,7 @@ paymentCollection.captured_amount >= paymentCollection.amount;
 The plugin does not call a Payment Provider, consume Stripe webhooks, inspect
 Stripe-specific fields, mark Payments as paid, or bypass Medusa capture logic.
 
-- With auto-capture, `order.placed` can create the Fulfillment immediately.
+- With auto-capture, `order.placed` can submit the Spreadconnect order immediately.
 - With manual capture, `order.placed` exits without mutation while the
   collection is `authorized`; a later `payment.captured` retries reconciliation.
 - Partial captures never start production.
@@ -224,13 +231,17 @@ and selects only shippable items belonging to the selected Shipping Option's
 Shipping Profile. Existing non-canceled Spreadconnect Fulfillments prevent a
 second external handoff.
 
-Eligible orders are passed to Medusa's
-`createOrderFulfillmentWorkflow`. Only the fulfillment provider's
-`createFulfillment` creates a production Spreadconnect order. It sends state
-`CONFIRMED`, a stable `medusa:<order_id>` reference, the chosen
-`preferredType`, the actual Fulfillment Items, and Medusa customer prices.
+The submission step creates the Spreadconnect order with state `CONFIRMED`.
+It sends a stable `medusa:<order_id>` reference, the selected shipping type,
+eligible quantities, and Medusa customer prices. Each external item receives the
+Medusa line item ID as `externalOrderItemReference`.
 
-The provider stores external state only in `fulfillment.data`, including:
+The step stores the external order ID and shipping data in `shipping_method.data`.
+`Order.processed` then calls Medusa's `createOrderFulfillmentWorkflow`.
+The fulfillment provider copies the stored data into `fulfillment.data`.
+It does not create another Spreadconnect order.
+
+The fulfillment data includes:
 
 ```ts
 {
@@ -255,17 +266,68 @@ The provider stores external state only in `fulfillment.data`, including:
 }
 ```
 
-Missing external order IDs, unconfirmed responses, or missing shipping types
-cause fulfillment creation to fail.
+The submission fails if the external order ID, confirmed state, or shipping type
+is missing.
 
-## Fulfilled versus shipped
+## Fulfillment and shipment status
 
-A successfully created Medusa Fulfillment means the order was handed to
-Spreadconnect and production may start. The affected quantities are
-`fulfilled`; they are not automatically `shipped`.
+`Order.processed` creates one Medusa fulfillment for the submitted items.
+Those quantities become fulfilled. `Shipment.sent` updates that existing
+fulfillment with tracking and shipment data.
 
-Shipment/tracking updates from `Shipment.sent` require a separate webhook
-integration and are outside this refactor.
+The handler reads `data.shipment` with the SDK `Shipment` type.
+It matches the Medusa order through `externalOrderReference`.
+It also checks the stored Spreadconnect order ID before any mutation.
+Canceled orders and canceled fulfillments receive no shipment updates.
+
+A shipment can contain only part of an order. The Spreadconnect shipment schema
+contains item references but no quantities. Medusa 2.18 marks the whole fulfillment
+as shipped. The handler therefore checks the external order through the SDK.
+It waits until every fulfillment line item has state `SENT`.
+Partial shipments add tracking but leave `shipped_at` empty.
+
+When all items have state `SENT`, the handler calls `createOrderShipmentWorkflow`
+once. This workflow registers the shipment quantities and emits
+`shipment.created`. Normal Medusa notification subscribers can consume that event.
+
+The handler stores shipment records in `fulfillment.data.spreadconnect_shipments`.
+Each record uses the external shipment ID as its key. It contains the item
+references, tracking records, and Spreadconnect's `sentDate` as `sent_at`.
+The Medusa workflow sets `shipped_at` to its own execution time.
+
+Tracking codes and URLs become Medusa fulfillment labels.
+Spreadconnect does not supply a label document URL, so `label_url` stays empty.
+Shipments without tracking remain valid. Later tracking updates add or update
+labels without another shipment registration.
+
+## Durable order and shipment webhooks
+
+The route verifies the signature before receipt storage. It stores
+`Order.processed`, `Order.cancelled`, `Order.needs-action`, and `Shipment.sent`
+before it returns `202` with `["accepted"]`.
+Storage failures prevent acknowledgment, so Spreadconnect can retry delivery.
+
+Each receipt uses a hash of the normalized payload as its primary key.
+Identical deliveries share one receipt, including deliveries with different JSON
+property order. A changed payload creates another receipt for later tracking data.
+
+The route attempts processing after acknowledgment. A scheduled job checks
+pending receipts each minute. Retry delays start at one minute and increase
+up to one hour. Pending receipts survive application restarts.
+The job processes up to 50 due receipts per run.
+
+If a shipment arrives before its fulfillment exists, the receipt remains pending.
+The worker retries after `Order.processed` creates the fulfillment.
+Transport errors, database errors, and incomplete shipments also remain pending.
+
+Submission, fulfillment creation, shipment updates, and cancellation use the same
+order lock. Receipt processing also uses a receipt lock.
+Use a shared Locking Module provider when multiple Medusa processes run.
+An in-memory provider coordinates only one process.
+
+Receipt status is `pending`, `completed`, or `ignored`.
+The receipt contains its attempt count, next attempt time, and last retry reason.
+Retry logs contain receipt IDs and error classes. They exclude webhook payloads.
 
 ## Canceling and manual Admin fulfillment
 
@@ -278,9 +340,13 @@ idempotently. If Spreadconnect refuses cancellation because production or
 shipping has started, the provider throws and Medusa does not mark the
 Fulfillment canceled.
 
-Creating a Fulfillment manually in Medusa Admin invokes the provider immediately
-and therefore creates the confirmed Spreadconnect order independently of the
-automatic payment-reconciliation workflow.
+Manual fulfillment creation requires a stored Spreadconnect submission.
+The provider rejects requests before submission. It does not submit production
+orders from the Admin fulfillment flow.
+
+`Order.cancelled` requires a stored match in shipping method or fulfillment data.
+The handler ignores cancellations for a different external order ID.
+Shipped fulfillments cannot be canceled through the local cancellation handler.
 
 Return Fulfillments are not supported and fail with an explicit error.
 
@@ -297,6 +363,69 @@ using `webhookSecret`. `Article.added`, `Article.updated`, and
 `Article.removed` synchronize products and inventory. Imported `d2cPrice`
 values are stored as provided; tax-inclusive interpretation remains a Medusa
 currency/region configuration concern.
+
+## Daily stock sync
+
+The plugin registers `spreadconnect-stock-sync` with the schedule `0 3 * * *`.
+It runs each day at 03:00 in the scheduler process timezone. Use `TZ=UTC`
+on the Medusa server and worker for a fixed UTC schedule.
+The Medusa process that runs scheduled jobs must remain active.
+The job does not run immediately at startup.
+
+The job uses the existing plugin credentials and `defaultStockLocationId`.
+No database migration or external cron service is required.
+This follows the [Medusa scheduled job pattern](https://docs.medusajs.com/learn/fundamentals/scheduled-jobs).
+
+The sync reads the bulk stock endpoint through the SDK method
+`stocks.list({ limit: 100, offset })`. It advances by the page size returned
+by Spreadconnect. A short or empty page ends the scan.
+This avoids a separate API request for each variant.
+
+For each stock page, the sync queries matching Medusa variants in batches of 100.
+It selects only products with an external ID that starts with
+`spreadconnect:article:`. This is the ID format used by this plugin's imports.
+Legacy products need this identifier and Medusa 2 inventory links before this
+job can update them.
+
+Each batch uses Medusa's `updateInventoryLevelsWorkflow` to write changed
+`stocked_quantity` values at the configured location. Explicit zero values
+mark variants as out of stock. The job preserves reservations and levels at
+other locations. Medusa calculates available stock from stocked quantities
+and reservations.
+
+The job skips missing, negative, fractional, or invalid stock values.
+It also skips unmanaged variants, missing inventory levels, and inventory
+links that differ from the importer's one-item, one-unit setup.
+It logs the number of skipped variants. Use the product import to restore
+missing inventory links or levels.
+The job does not change `manage_inventory` or `allow_backorder`.
+
+An API or database error stops the run. Completed batches remain committed.
+The next daily run reads current stock again. Unchanged values cause no writes.
+The completion log reports page, update, unchanged, and skipped counts.
+Stock can be up to one day old between runs.
+
+To test immediately, add this script to the consuming Medusa application as
+`src/scripts/sync-spreadconnect-stock.ts`:
+
+```ts
+import type { ExecArgs } from "@medusajs/framework/types";
+import spreadconnectStockSyncJob from "s4f-spreadconnect/jobs/spreadconnect-stock-sync";
+
+export default async function syncStock({ container }: ExecArgs) {
+  await spreadconnectStockSyncJob(container);
+}
+```
+
+Install the updated plugin in that application. Run the script there:
+
+```bash
+npx medusa exec ./src/scripts/sync-spreadconnect-stock.ts
+```
+
+Check the completion log and the inventory levels in Medusa Admin.
+Start the application with `npm run dev` to test scheduled execution.
+In production, run the Medusa worker or shared process with the updated plugin.
 
 ## Breaking changes and database cleanup
 
@@ -395,19 +524,44 @@ npm test
 npm run build
 ```
 
-The Spreadconnect staging contract test is intentionally opt-in and requires
-non-production staging credentials. The URL must contain `staging`, `sandbox`,
-or `test`; the test refuses other hosts.
+The suite covers shipment workflows, duplicate events, split shipments,
+tracking updates, reversed event order, acknowledgment, and retry recovery.
+Workflow tests use controlled module services and the actual Medusa workflows.
+
+The PostgreSQL receipt test verifies migration, concurrent delivery, retry
+queries, and persistence after module restart. Use an isolated local database
+whose name contains `test`:
+
+```bash
+SPREADCONNECT_TEST_DATABASE_URL=postgresql://localhost/spreadconnect_test \
+npm run test:integration
+```
+
+The staging contract tests require a separate Spreadconnect staging account:
 
 ```bash
 SPREADCONNECT_RUN_STAGING_CONTRACT=true \
-SPREADCONNECT_STAGING_BASE_URL=https://staging.example \
+SPREADCONNECT_STAGING_BASE_URL=https://rest.spreadconnect-staging.app \
 SPREADCONNECT_STAGING_TOKEN=... \
 SPREADCONNECT_STAGING_ORDER_FIXTURE='{"orderItems":[...],"shipping":{...},"phone":"...","email":"..."}' \
+SPREADCONNECT_STAGING_SHIPPED_ORDER_ID=... \
 npm run test:staging
 ```
 
-The fixture is a valid Spreadconnect `CreateOrder` payload. The test overrides
-its state, external reference, and preferred type. It creates and cancels one
-Standard and one Express `NEW` quote, then creates one `CONFIRMED` staging
-order. Do not run it against a production account.
+The shipping test creates and cancels Standard and Express quote orders.
+It also creates one confirmed staging order. The shipment test reads an existing
+shipped staging order and checks SDK shipment fields and item references.
+
+To test live webhook delivery, register the staging Medusa webhook URL.
+Use the SDK's `subscriptions.simulate_order_processed(orderId)` and
+`subscriptions.simulate_shipment_sent(orderId)` methods.
+Simulated events do not change the external order state.
+Use an order whose items already have state `SENT` for a complete shipment test.
+
+Verify these cases in the host Medusa application:
+
+1. Send `Order.processed` and confirm one fulfillment exists.
+2. Send `Shipment.sent` and confirm tracking labels appear.
+3. Repeat the event and confirm the shipment quantities stay unchanged.
+4. Send a shipment before `Order.processed` and confirm receipt retry.
+5. Stop the application after receipt storage and confirm retry after restart.

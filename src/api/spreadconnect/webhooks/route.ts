@@ -9,6 +9,8 @@ import {
   isArticleUpdatedWebhookPayload,
   isSpreadconnectWebhookEnvelope,
 } from "../../../modules/spreadconnect/types/webhook.js";
+import { receiveSpreadconnectOrderWebhookWorkflow } from "../../../workflows/spreadconnect/receive-order-webhook.js";
+import { processSpreadconnectWebhookReceiptWorkflow } from "../../../workflows/spreadconnect/process-webhook-receipt.js";
 import { importArticleAddedWebhookWorkflow } from "../../../workflows/spreadconnect/import-article-added-webhook.js";
 import { importArticleRemovedWebhookWorkflow } from "../../../workflows/spreadconnect/import-article-removed-webhook.js";
 import { importArticleUpdatedWebhookWorkflow } from "../../../workflows/spreadconnect/import-article-updated-webhook.js";
@@ -113,6 +115,25 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
             "Failed to process Spreadconnect Article.removed webhook import.",
             error,
           );
+        });
+      return;
+    }
+
+    case "Order.cancelled":
+    case "Order.processed":
+    case "Order.needs-action":
+    case "Shipment.sent": {
+      const { result } = await receiveSpreadconnectOrderWebhookWorkflow(req.scope).run({
+        input: { payload: req.body },
+      });
+      res.status(202).json(ACCEPTED_PAYLOAD);
+      void processSpreadconnectWebhookReceiptWorkflow(req.scope)
+        .run({ input: { receipt_id: result.receipt_id } })
+        .catch(() => {
+          logger.warn(JSON.stringify({
+            event: "spreadconnect_webhook_processing_deferred",
+            receipt_id: result.receipt_id,
+          }));
         });
       return;
     }

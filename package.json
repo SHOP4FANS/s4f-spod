@@ -32,9 +32,10 @@
   "scripts": {
     "build": "medusa plugin:build",
     "dev": "medusa plugin:develop",
-    "test": "npm run build && node --test tests/live-stock-workflows.test.cjs tests/live-stock.test.cjs tests/provider.test.cjs tests/reconciliation.test.cjs tests/spreadconnect-product-import-global-options.test.cjs",
+    "test": "npm run build && node --test tests/provider.test.cjs tests/reconciliation.test.cjs tests/spreadconnect-product-import-global-options.test.cjs tests/stock-sync.test.cjs",
     "test:staging": "npm run build && node --test tests/spreadconnect-staging.contract.cjs",
-    "prepublishOnly": "medusa plugin:build"
+    "prepublishOnly": "medusa plugin:build",
+    "test:integration": "npm run build && node --test tests/webhook-receipts.integration.cjs"
   },
   "devDependencies": {
     "@medusajs/admin-sdk": "2.18.0",

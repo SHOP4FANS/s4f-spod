@@ -3,7 +3,10 @@ import type {
   AvailableShippingType,
   CreateOrder,
   EventType,
+  GetStocksParams,
+  GetStocksResponse,
   Order,
+  Shipment,
   SizeChart,
   Spreadconnect,
   Subscription,
@@ -179,6 +182,24 @@ export class SpreadconnectClient {
     }
   }
 
+  async getOrder(orderId: string): Promise<Order> {
+    try {
+      const client = await this.sdk();
+      return this.assertSuccessful(await client.orders.get(orderId), "get order");
+    } catch (error) {
+      throw this.normalizeTransportError(error, "get order");
+    }
+  }
+
+  async getShipments(orderId: string): Promise<Shipment[]> {
+    try {
+      const client = await this.sdk();
+      return this.assertSuccessful(await client.orders.get_shipments(orderId), "get shipments") ?? [];
+    } catch (error) {
+      throw this.normalizeTransportError(error, "get shipments");
+    }
+  }
+
   async getShippingTypes(orderId: string): Promise<AvailableShippingType[]> {
     try {
       const client = await this.sdk();
@@ -317,6 +338,28 @@ export class SpreadconnectClient {
       return "deleted";
     } catch (error) {
       throw this.normalizeTransportError(error, "delete article");
+    }
+  }
+
+  async listStocks(params: GetStocksParams): Promise<GetStocksResponse> {
+    try {
+      const client = await this.sdk();
+      const response = await client.stocks.list(params);
+      const page = this.assertSuccessful(response, "list stocks");
+      if (
+        !page ||
+        !page.items ||
+        typeof page.items !== "object" ||
+        Array.isArray(page.items) ||
+        !Number.isSafeInteger(page.limit) ||
+        page.limit <= 0 ||
+        (page.offset !== undefined && page.offset !== params.offset)
+      ) {
+        throw new SpreadconnectError("Spreadconnect returned an invalid stock page.");
+      }
+      return page;
+    } catch (error) {
+      throw this.normalizeTransportError(error, "list stocks");
     }
   }
 

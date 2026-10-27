@@ -5,13 +5,16 @@ import type {
   AvailableShippingType,
   CreateOrder,
   Order,
+  Shipment,
   SizeChart,
   Subscription,
   EventType,
+  GetStocksParams,
   UpdateOrder,
 } from "spreadconnect-js-sdk" with { "resolution-mode": "import" };
 
 import { SpreadconnectClient } from "../../lib/spreadconnect-client.js";
+import WebhookReceipt from "./models/webhook-receipt.js";
 
 export type SpreadconnectPluginOptions = {
   baseUrl: string;
@@ -36,7 +39,7 @@ type SpreadconnectArticleDeleteResult = {
   responseStatus?: number;
 };
 
-class SpreadconnectService extends MedusaService({}) {
+class SpreadconnectService extends MedusaService({ WebhookReceipt }) {
   protected options_: SpreadconnectOptions;
   protected client_: SpreadconnectClient;
   protected logger_: Logger;
@@ -110,6 +113,14 @@ class SpreadconnectService extends MedusaService({}) {
     return this.client_.createOrder(payload);
   }
 
+  async getOrder(orderId: string): Promise<Order> {
+    return this.client_.getOrder(orderId);
+  }
+
+  async getShipments(orderId: string): Promise<Shipment[]> {
+    return this.client_.getShipments(orderId);
+  }
+
   async updateOrder(orderId: string, payload: UpdateOrder): Promise<Order> {
     return this.client_.updateOrder(orderId, payload);
   }
@@ -128,6 +139,10 @@ class SpreadconnectService extends MedusaService({}) {
 
   async cancelOrder(orderId: string): Promise<void> {
     await this.client_.cancelOrderWithRetry(orderId, 3);
+  }
+
+  async listStocks(params: GetStocksParams) {
+    return this.client_.listStocks(params);
   }
 
   async getStockBySku(sku: string): Promise<number | undefined> {
