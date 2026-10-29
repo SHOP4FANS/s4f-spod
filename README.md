@@ -341,3 +341,6 @@ The fixture is a valid Spreadconnect `CreateOrder` payload. The test overrides
 its state, external reference, and preferred type. It creates and cancels one
 Standard and one Express `NEW` quote, then creates one `CONFIRMED` staging
 order. Do not run it against a production account.
+
+Automated test coverage and the function audit are documented in [tests/README.md](tests/README.md).
+Run `npm test` for the local suite or `npm run test:coverage` for coverage.
