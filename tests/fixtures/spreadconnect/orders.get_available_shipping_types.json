@@ -1,0 +1,39 @@
+{
+  "status": 200,
+  "data": [
+    {
+      "id": "900000002",
+      "name": "Standard",
+      "description": "Sendungsverfolgung und Lieferdatum nicht garantiert. Briefsendung oder Versand per DHL möglich.",
+      "price": {
+        "amount": 4.6,
+        "taxRate": 0,
+        "taxAmount": 0,
+        "currency": "EUR"
+      }
+    },
+    {
+      "id": "900000003",
+      "name": "Premium",
+      "description": "Sendungsverfolgung garantiert. Lieferdatum nicht garantiert. Versand mit DHL.",
+      "price": {
+        "amount": 7.99,
+        "taxRate": 0,
+        "taxAmount": 0,
+        "currency": "EUR"
+      }
+    },
+    {
+      "id": "900000004",
+      "name": "Express",
+      "description": "Sendungsverfolgung und Lieferdatum garantiert. Versand mit DHL.",
+      "price": {
+        "amount": 14.99,
+        "taxRate": 0,
+        "taxAmount": 0,
+        "currency": "EUR"
+      }
+    }
+  ],
+  "rawBody": "[{\"id\":\"900000002\",\"name\":\"Standard\",\"description\":\"Sendungsverfolgung und Lieferdatum nicht garantiert. Briefsendung oder Versand per DHL möglich.\",\"price\":{\"amount\":4.6,\"taxRate\":0,\"taxAmount\":0,\"currency\":\"EUR\"}},{\"id\":\"900000003\",\"name\":\"Premium\",\"description\":\"Sendungsverfolgung garantiert. Lieferdatum nicht garantiert. Versand mit DHL.\",\"price\":{\"amount\":7.99,\"taxRate\":0,\"taxAmount\":0,\"currency\":\"EUR\"}},{\"id\":\"900000004\",\"name\":\"Express\",\"description\":\"Sendungsverfolgung und Lieferdatum garantiert. Versand mit DHL.\",\"price\":{\"amount\":14.99,\"taxRate\":0,\"taxAmount\":0,\"currency\":\"EUR\"}}]"
+}

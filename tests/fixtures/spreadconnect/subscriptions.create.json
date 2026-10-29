@@ -1,0 +1,10 @@
+{
+  "status": 201,
+  "data": {
+    "id": "00000000-0000-4000-8000-000900000001",
+    "eventType": "Article.added",
+    "url": "https://example.invalid/fixture/900000078",
+    "secret": "fixture-secret"
+  },
+  "rawBody": "{\"id\":\"00000000-0000-4000-8000-000900000001\",\"eventType\":\"Article.added\",\"url\":\"https://example.invalid/fixture/900000078\",\"secret\":\"fixture-secret\"}"
+}

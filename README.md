@@ -548,20 +548,10 @@ SPREADCONNECT_STAGING_SHIPPED_ORDER_ID=... \
 npm run test:staging
 ```
 
-The shipping test creates and cancels Standard and Express quote orders.
-It also creates one confirmed staging order. The shipment test reads an existing
-shipped staging order and checks SDK shipment fields and item references.
+The fixture is a valid Spreadconnect `CreateOrder` payload. The test overrides
+its state, external reference, and preferred type. It creates and cancels one
+Standard and one Express `NEW` quote, then creates one `CONFIRMED` staging
+order. Do not run it against a production account.
 
-To test live webhook delivery, register the staging Medusa webhook URL.
-Use the SDK's `subscriptions.simulate_order_processed(orderId)` and
-`subscriptions.simulate_shipment_sent(orderId)` methods.
-Simulated events do not change the external order state.
-Use an order whose items already have state `SENT` for a complete shipment test.
-
-Verify these cases in the host Medusa application:
-
-1. Send `Order.processed` and confirm one fulfillment exists.
-2. Send `Shipment.sent` and confirm tracking labels appear.
-3. Repeat the event and confirm the shipment quantities stay unchanged.
-4. Send a shipment before `Order.processed` and confirm receipt retry.
-5. Stop the application after receipt storage and confirm retry after restart.
+Automated test coverage and the function audit are documented in [tests/README.md](tests/README.md).
+Run `npm test` for the local suite or `npm run test:coverage` for coverage.

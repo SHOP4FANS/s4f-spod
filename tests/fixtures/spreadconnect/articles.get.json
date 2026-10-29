@@ -1,0 +1,40 @@
+{
+  "status": 200,
+  "data": {
+    "id": 900000001,
+    "title": "title 900000001",
+    "description": "description 900000001",
+    "variants": [
+      {
+        "id": 900000001,
+        "productTypeId": 20,
+        "productTypeName": "Männer Premium Hoodie",
+        "productId": 900000001,
+        "appearanceId": 1247,
+        "appearanceName": "Taupe",
+        "appearanceColorValue": "#B1A5A0",
+        "sizeId": 1,
+        "sizeName": "XS",
+        "sku": "900000001-P20A1247S1",
+        "deprecatedSku": "P900000001A1247S1",
+        "d2cPrice": 39.99,
+        "b2bPrice": 25.6,
+        "imageIds": [
+          900000001
+        ],
+        "stock": 27
+      }
+    ],
+    "images": [
+      {
+        "id": 900000001,
+        "productId": 900000001,
+        "appearanceId": 1247,
+        "appearanceName": "Taupe",
+        "perspective": "front",
+        "imageUrl": "https://example.invalid/fixture/900000001"
+      }
+    ]
+  },
+  "rawBody": "{\"id\":900000001,\"title\":\"title 900000001\",\"description\":\"description 900000001\",\"variants\":[{\"id\":900000001,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000001,\"appearanceId\":1247,\"appearanceName\":\"Taupe\",\"appearanceColorValue\":\"#B1A5A0\",\"sizeId\":1,\"sizeName\":\"XS\",\"sku\":\"900000001-P20A1247S1\",\"deprecatedSku\":\"P900000001A1247S1\",\"d2cPrice\":39.99,\"b2bPrice\":25.6,\"imageIds\":[900000001],\"stock\":27}],\"images\":[{\"id\":900000001,\"productId\":900000001,\"appearanceId\":1247,\"appearanceName\":\"Taupe\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000001\"}]}"
+}

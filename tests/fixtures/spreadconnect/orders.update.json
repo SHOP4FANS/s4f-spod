@@ -1,0 +1,88 @@
+{
+  "status": 201,
+  "data": {
+    "id": 900000001,
+    "orderReference": 900000002,
+    "externalOrderReference": "externalOrderReference 900000001",
+    "externalOrderName": "externalOrderName 900000001",
+    "state": "NEW",
+    "orderItems": [
+      {
+        "orderItemReference": 900000002,
+        "externalOrderItemReference": "externalOrderItemReference 900000001",
+        "state": "NEW",
+        "sku": "900000001-P20A1247S1",
+        "quantity": 1,
+        "price": {
+          "amount": 30.47,
+          "taxRate": 19,
+          "taxAmount": 0,
+          "currency": "EUR"
+        },
+        "customerPrice": {
+          "amount": 39.99,
+          "taxRate": 0,
+          "taxAmount": 0,
+          "currency": "EUR"
+        }
+      }
+    ],
+    "shipping": {
+      "address": {
+        "firstName": "Alex",
+        "lastName": "Example",
+        "street": "Example Street 1",
+        "city": "Berlin",
+        "country": "DE",
+        "zipCode": "10115"
+      },
+      "fromAddress": {
+        "company": "",
+        "firstName": "Alex",
+        "lastName": "Example",
+        "street": "Example Street 1",
+        "city": "Berlin",
+        "country": "DE",
+        "state": "",
+        "zipCode": "10115"
+      },
+      "type": {
+        "id": "900000002",
+        "company": "DHL",
+        "name": "Standard",
+        "description": "Sendungsverfolgung und Lieferdatum nicht garantiert. Briefsendung oder Versand per DHL möglich."
+      },
+      "price": {
+        "amount": 5.48,
+        "taxRate": 0,
+        "taxAmount": 0.88,
+        "currency": "EUR"
+      },
+      "customerPrice": {
+        "amount": 4.99,
+        "taxRate": 0,
+        "taxAmount": 0,
+        "currency": "EUR"
+      }
+    },
+    "billingAddress": {
+      "firstName": "Alex",
+      "lastName": "Example",
+      "street": "Example Street 1",
+      "city": "Berlin",
+      "country": "DE",
+      "zipCode": "10115"
+    },
+    "phone": "+493000000000",
+    "email": "alex@example.invalid",
+    "price": {
+      "amount": 35.95,
+      "taxRate": 0,
+      "taxAmount": 5.75,
+      "currency": "EUR"
+    },
+    "taxType": "VAT",
+    "customerTaxType": "NOT_TAXABLE"
+  },
+  "rawBody": "{\"id\":900000001,\"orderReference\":900000002,\"externalOrderReference\":\"externalOrderReference 900000001\",\"externalOrderName\":\"externalOrderName 900000001\",\"state\":\"NEW\",\"orderItems\":[{\"orderItemReference\":900000002,\"externalOrderItemReference\":\"externalOrderItemReference 900000001\",\"state\":\"NEW\",\"sku\":\"900000001-P20A1247S1\",\"quantity\":1,\"price\":{\"amount\":30.47,\"taxRate\":19,\"taxAmount\":0,\"currency\":\"EUR\"},\"customerPrice\":{\"amount\":39.99,\"taxRate\":0,\"taxAmount\":0,\"currency\":\"EUR\"}}],\"shipping\":{\"address\":{\"firstName\":\"Alex\",\"lastName\":\"Example\",\"street\":\"Example Street 1\",\"city\":\"Berlin\",\"country\":\"DE\",\"zipCode\":\"10115\"},\"fromAddress\":{\"company\":\"\",\"firstName\":\"Alex\",\"lastName\":\"Example\",\"street\":\"Example Street 1\",\"city\":\"Berlin\",\"country\":\"DE\",\"state\":\"\",\"zipCode\":\"10115\"},\"type\":{\"id\":\"900000002\",\"company\":\"DHL\",\"name\":\"Standard\",\"description\":\"Sendungsverfolgung und Lieferdatum nicht garantiert. Briefsendung oder Versand per DHL möglich.\"},\"price\":{\"amount\":5.48,\"taxRate\":0,\"taxAmount\":0.88,\"currency\":\"EUR\"},\"customerPrice\":{\"amount\":4.99,\"taxRate\":0,\"taxAmount\":0,\"currency\":\"EUR\"}},\"billingAddress\":{\"firstName\":\"Alex\",\"lastName\":\"Example\",\"street\":\"Example Street 1\",\"city\":\"Berlin\",\"country\":\"DE\",\"zipCode\":\"10115\"},\"phone\":\"+493000000000\",\"email\":\"alex@example.invalid\",\"price\":{\"amount\":35.95,\"taxRate\":0,\"taxAmount\":5.75,\"currency\":\"EUR\"},\"taxType\":\"VAT\",\"customerTaxType\":\"NOT_TAXABLE\"}"
+}

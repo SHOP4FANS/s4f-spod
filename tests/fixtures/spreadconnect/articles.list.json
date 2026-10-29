@@ -1,0 +1,3351 @@
+{
+  "status": 200,
+  "data": {
+    "items": [
+      {
+        "id": 900000002,
+        "title": "title 900000002",
+        "description": "description 900000002",
+        "variants": [
+          {
+            "id": 900000002,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000002,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 1,
+            "sizeName": "XS",
+            "sku": "900000002-P20A2S1",
+            "deprecatedSku": "P900000002A2S1",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000002
+            ],
+            "stock": 48
+          },
+          {
+            "id": 900000003,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000002,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 2,
+            "sizeName": "S",
+            "sku": "900000002-P20A2S2",
+            "deprecatedSku": "P900000002A2S2",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000002
+            ],
+            "stock": 205
+          },
+          {
+            "id": 900000004,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000002,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 3,
+            "sizeName": "M",
+            "sku": "900000002-P20A2S3",
+            "deprecatedSku": "P900000002A2S3",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000002
+            ],
+            "stock": 2090
+          },
+          {
+            "id": 900000005,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000002,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 4,
+            "sizeName": "L",
+            "sku": "900000002-P20A2S4",
+            "deprecatedSku": "P900000002A2S4",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000002
+            ],
+            "stock": 2407
+          },
+          {
+            "id": 900000006,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000002,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 5,
+            "sizeName": "XL",
+            "sku": "900000002-P20A2S5",
+            "deprecatedSku": "P900000002A2S5",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000002
+            ],
+            "stock": 3413
+          },
+          {
+            "id": 900000007,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000002,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 6,
+            "sizeName": "XXL",
+            "sku": "900000002-P20A2S6",
+            "deprecatedSku": "P900000002A2S6",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000002
+            ],
+            "stock": 2613
+          },
+          {
+            "id": 900000008,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000002,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 38,
+            "sizeName": "3XL",
+            "sku": "900000002-P20A2S38",
+            "deprecatedSku": "P900000002A2S38",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000002
+            ],
+            "stock": 1953
+          },
+          {
+            "id": 900000009,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000002,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 94,
+            "sizeName": "4XL",
+            "sku": "900000002-P20A2S94",
+            "deprecatedSku": "P900000002A2S94",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000002
+            ],
+            "stock": 342
+          },
+          {
+            "id": 900000010,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000002,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 102,
+            "sizeName": "5XL",
+            "sku": "900000002-P20A2S102",
+            "deprecatedSku": "P900000002A2S102",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000002
+            ],
+            "stock": 709
+          }
+        ],
+        "images": [
+          {
+            "id": 900000002,
+            "productId": 900000002,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000002"
+          }
+        ]
+      },
+      {
+        "id": 900000003,
+        "title": "title 900000003",
+        "description": "description 900000002",
+        "variants": [
+          {
+            "id": 900000011,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000003,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 1,
+            "sizeName": "XS",
+            "sku": "900000003-P20A2S1",
+            "deprecatedSku": "P900000003A2S1",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000003
+            ],
+            "stock": 48
+          },
+          {
+            "id": 900000012,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000003,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 2,
+            "sizeName": "S",
+            "sku": "900000003-P20A2S2",
+            "deprecatedSku": "P900000003A2S2",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000003
+            ],
+            "stock": 205
+          },
+          {
+            "id": 900000013,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000003,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 3,
+            "sizeName": "M",
+            "sku": "900000003-P20A2S3",
+            "deprecatedSku": "P900000003A2S3",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000003
+            ],
+            "stock": 2090
+          },
+          {
+            "id": 900000014,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000003,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 4,
+            "sizeName": "L",
+            "sku": "900000003-P20A2S4",
+            "deprecatedSku": "P900000003A2S4",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000003
+            ],
+            "stock": 2407
+          },
+          {
+            "id": 900000015,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000003,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 5,
+            "sizeName": "XL",
+            "sku": "900000003-P20A2S5",
+            "deprecatedSku": "P900000003A2S5",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000003
+            ],
+            "stock": 3413
+          },
+          {
+            "id": 900000016,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000003,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 6,
+            "sizeName": "XXL",
+            "sku": "900000003-P20A2S6",
+            "deprecatedSku": "P900000003A2S6",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000003
+            ],
+            "stock": 2613
+          },
+          {
+            "id": 900000017,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000003,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 38,
+            "sizeName": "3XL",
+            "sku": "900000003-P20A2S38",
+            "deprecatedSku": "P900000003A2S38",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000003
+            ],
+            "stock": 1953
+          },
+          {
+            "id": 900000018,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000003,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 94,
+            "sizeName": "4XL",
+            "sku": "900000003-P20A2S94",
+            "deprecatedSku": "P900000003A2S94",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000003
+            ],
+            "stock": 342
+          },
+          {
+            "id": 900000019,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000003,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 102,
+            "sizeName": "5XL",
+            "sku": "900000003-P20A2S102",
+            "deprecatedSku": "P900000003A2S102",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000003
+            ],
+            "stock": 709
+          }
+        ],
+        "images": [
+          {
+            "id": 900000003,
+            "productId": 900000003,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000003"
+          }
+        ]
+      },
+      {
+        "id": 900000004,
+        "title": "title 900000004",
+        "description": "description 900000002",
+        "variants": [
+          {
+            "id": 900000020,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000004,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 1,
+            "sizeName": "XS",
+            "sku": "900000004-P20A2S1",
+            "deprecatedSku": "P900000004A2S1",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000004
+            ],
+            "stock": 48
+          },
+          {
+            "id": 900000021,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000004,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 2,
+            "sizeName": "S",
+            "sku": "900000004-P20A2S2",
+            "deprecatedSku": "P900000004A2S2",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000004
+            ],
+            "stock": 205
+          },
+          {
+            "id": 900000022,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000004,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 3,
+            "sizeName": "M",
+            "sku": "900000004-P20A2S3",
+            "deprecatedSku": "P900000004A2S3",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000004
+            ],
+            "stock": 2090
+          },
+          {
+            "id": 900000023,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000004,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 4,
+            "sizeName": "L",
+            "sku": "900000004-P20A2S4",
+            "deprecatedSku": "P900000004A2S4",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000004
+            ],
+            "stock": 2407
+          },
+          {
+            "id": 900000024,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000004,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 5,
+            "sizeName": "XL",
+            "sku": "900000004-P20A2S5",
+            "deprecatedSku": "P900000004A2S5",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000004
+            ],
+            "stock": 3413
+          },
+          {
+            "id": 900000025,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000004,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 6,
+            "sizeName": "XXL",
+            "sku": "900000004-P20A2S6",
+            "deprecatedSku": "P900000004A2S6",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000004
+            ],
+            "stock": 2613
+          },
+          {
+            "id": 900000026,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000004,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 38,
+            "sizeName": "3XL",
+            "sku": "900000004-P20A2S38",
+            "deprecatedSku": "P900000004A2S38",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000004
+            ],
+            "stock": 1953
+          },
+          {
+            "id": 900000027,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000004,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 94,
+            "sizeName": "4XL",
+            "sku": "900000004-P20A2S94",
+            "deprecatedSku": "P900000004A2S94",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000004
+            ],
+            "stock": 342
+          },
+          {
+            "id": 900000028,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000004,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 102,
+            "sizeName": "5XL",
+            "sku": "900000004-P20A2S102",
+            "deprecatedSku": "P900000004A2S102",
+            "d2cPrice": 25.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000004
+            ],
+            "stock": 709
+          }
+        ],
+        "images": [
+          {
+            "id": 900000004,
+            "productId": 900000004,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000004"
+          }
+        ]
+      },
+      {
+        "id": 900000005,
+        "title": "title 900000005",
+        "description": "description 900000003",
+        "variants": [
+          {
+            "id": 900000029,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 1,
+            "sizeName": "XS",
+            "sku": "900000005-P20A2S1",
+            "deprecatedSku": "P900000005A2S1",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000005,
+              900000006,
+              900000007
+            ],
+            "stock": 48
+          },
+          {
+            "id": 900000030,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 2,
+            "sizeName": "S",
+            "sku": "900000005-P20A2S2",
+            "deprecatedSku": "P900000005A2S2",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000005,
+              900000006,
+              900000007
+            ],
+            "stock": 205
+          },
+          {
+            "id": 900000031,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 3,
+            "sizeName": "M",
+            "sku": "900000005-P20A2S3",
+            "deprecatedSku": "P900000005A2S3",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000005,
+              900000006,
+              900000007
+            ],
+            "stock": 2090
+          },
+          {
+            "id": 900000032,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 4,
+            "sizeName": "L",
+            "sku": "900000005-P20A2S4",
+            "deprecatedSku": "P900000005A2S4",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000005,
+              900000006,
+              900000007
+            ],
+            "stock": 2407
+          },
+          {
+            "id": 900000033,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 5,
+            "sizeName": "XL",
+            "sku": "900000005-P20A2S5",
+            "deprecatedSku": "P900000005A2S5",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000005,
+              900000006,
+              900000007
+            ],
+            "stock": 3413
+          },
+          {
+            "id": 900000034,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 6,
+            "sizeName": "XXL",
+            "sku": "900000005-P20A2S6",
+            "deprecatedSku": "P900000005A2S6",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000005,
+              900000006,
+              900000007
+            ],
+            "stock": 2613
+          },
+          {
+            "id": 900000035,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 38,
+            "sizeName": "3XL",
+            "sku": "900000005-P20A2S38",
+            "deprecatedSku": "P900000005A2S38",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000005,
+              900000006,
+              900000007
+            ],
+            "stock": 1953
+          },
+          {
+            "id": 900000036,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 94,
+            "sizeName": "4XL",
+            "sku": "900000005-P20A2S94",
+            "deprecatedSku": "P900000005A2S94",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000005,
+              900000006,
+              900000007
+            ],
+            "stock": 342
+          },
+          {
+            "id": 900000037,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 102,
+            "sizeName": "5XL",
+            "sku": "900000005-P20A2S102",
+            "deprecatedSku": "P900000005A2S102",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000005,
+              900000006,
+              900000007
+            ],
+            "stock": 709
+          },
+          {
+            "id": 900000038,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1264,
+            "appearanceName": "Burgunderrot",
+            "appearanceColorValue": "#6A2A39",
+            "sizeId": 1,
+            "sizeName": "XS",
+            "sku": "900000005-P20A1264S1",
+            "deprecatedSku": "P900000005A1264S1",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000008,
+              900000009
+            ],
+            "stock": 41
+          },
+          {
+            "id": 900000039,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1264,
+            "appearanceName": "Burgunderrot",
+            "appearanceColorValue": "#6A2A39",
+            "sizeId": 2,
+            "sizeName": "S",
+            "sku": "900000005-P20A1264S2",
+            "deprecatedSku": "P900000005A1264S2",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000008,
+              900000009
+            ],
+            "stock": 120
+          },
+          {
+            "id": 900000040,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1264,
+            "appearanceName": "Burgunderrot",
+            "appearanceColorValue": "#6A2A39",
+            "sizeId": 3,
+            "sizeName": "M",
+            "sku": "900000005-P20A1264S3",
+            "deprecatedSku": "P900000005A1264S3",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000008,
+              900000009
+            ],
+            "stock": 100
+          },
+          {
+            "id": 900000041,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1264,
+            "appearanceName": "Burgunderrot",
+            "appearanceColorValue": "#6A2A39",
+            "sizeId": 4,
+            "sizeName": "L",
+            "sku": "900000005-P20A1264S4",
+            "deprecatedSku": "P900000005A1264S4",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000008,
+              900000009
+            ],
+            "stock": 443
+          },
+          {
+            "id": 900000042,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1264,
+            "appearanceName": "Burgunderrot",
+            "appearanceColorValue": "#6A2A39",
+            "sizeId": 5,
+            "sizeName": "XL",
+            "sku": "900000005-P20A1264S5",
+            "deprecatedSku": "P900000005A1264S5",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000008,
+              900000009
+            ],
+            "stock": 171
+          },
+          {
+            "id": 900000043,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1264,
+            "appearanceName": "Burgunderrot",
+            "appearanceColorValue": "#6A2A39",
+            "sizeId": 6,
+            "sizeName": "XXL",
+            "sku": "900000005-P20A1264S6",
+            "deprecatedSku": "P900000005A1264S6",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000008,
+              900000009
+            ],
+            "stock": 161
+          },
+          {
+            "id": 900000044,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1264,
+            "appearanceName": "Burgunderrot",
+            "appearanceColorValue": "#6A2A39",
+            "sizeId": 38,
+            "sizeName": "3XL",
+            "sku": "900000005-P20A1264S38",
+            "deprecatedSku": "P900000005A1264S38",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000008,
+              900000009
+            ],
+            "stock": 0
+          },
+          {
+            "id": 900000045,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1264,
+            "appearanceName": "Burgunderrot",
+            "appearanceColorValue": "#6A2A39",
+            "sizeId": 94,
+            "sizeName": "4XL",
+            "sku": "900000005-P20A1264S94",
+            "deprecatedSku": "P900000005A1264S94",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000008,
+              900000009
+            ],
+            "stock": 32
+          },
+          {
+            "id": 900000046,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1264,
+            "appearanceName": "Burgunderrot",
+            "appearanceColorValue": "#6A2A39",
+            "sizeId": 102,
+            "sizeName": "5XL",
+            "sku": "900000005-P20A1264S102",
+            "deprecatedSku": "P900000005A1264S102",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000008,
+              900000009
+            ],
+            "stock": 87
+          },
+          {
+            "id": 900000047,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1253,
+            "appearanceName": "Flaschengrün",
+            "appearanceColorValue": "#29573C",
+            "sizeId": 1,
+            "sizeName": "XS",
+            "sku": "900000005-P20A1253S1",
+            "deprecatedSku": "P900000005A1253S1",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000010,
+              900000011
+            ],
+            "stock": 5
+          },
+          {
+            "id": 900000048,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1253,
+            "appearanceName": "Flaschengrün",
+            "appearanceColorValue": "#29573C",
+            "sizeId": 2,
+            "sizeName": "S",
+            "sku": "900000005-P20A1253S2",
+            "deprecatedSku": "P900000005A1253S2",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000010,
+              900000011
+            ],
+            "stock": 95
+          },
+          {
+            "id": 900000049,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1253,
+            "appearanceName": "Flaschengrün",
+            "appearanceColorValue": "#29573C",
+            "sizeId": 3,
+            "sizeName": "M",
+            "sku": "900000005-P20A1253S3",
+            "deprecatedSku": "P900000005A1253S3",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000010,
+              900000011
+            ],
+            "stock": 250
+          },
+          {
+            "id": 900000050,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1253,
+            "appearanceName": "Flaschengrün",
+            "appearanceColorValue": "#29573C",
+            "sizeId": 4,
+            "sizeName": "L",
+            "sku": "900000005-P20A1253S4",
+            "deprecatedSku": "P900000005A1253S4",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000010,
+              900000011
+            ],
+            "stock": 172
+          },
+          {
+            "id": 900000051,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1253,
+            "appearanceName": "Flaschengrün",
+            "appearanceColorValue": "#29573C",
+            "sizeId": 5,
+            "sizeName": "XL",
+            "sku": "900000005-P20A1253S5",
+            "deprecatedSku": "P900000005A1253S5",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000010,
+              900000011
+            ],
+            "stock": 193
+          },
+          {
+            "id": 900000052,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1253,
+            "appearanceName": "Flaschengrün",
+            "appearanceColorValue": "#29573C",
+            "sizeId": 6,
+            "sizeName": "XXL",
+            "sku": "900000005-P20A1253S6",
+            "deprecatedSku": "P900000005A1253S6",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000010,
+              900000011
+            ],
+            "stock": 83
+          },
+          {
+            "id": 900000053,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1253,
+            "appearanceName": "Flaschengrün",
+            "appearanceColorValue": "#29573C",
+            "sizeId": 38,
+            "sizeName": "3XL",
+            "sku": "900000005-P20A1253S38",
+            "deprecatedSku": "P900000005A1253S38",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000010,
+              900000011
+            ],
+            "stock": 26
+          },
+          {
+            "id": 900000054,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1253,
+            "appearanceName": "Flaschengrün",
+            "appearanceColorValue": "#29573C",
+            "sizeId": 94,
+            "sizeName": "4XL",
+            "sku": "900000005-P20A1253S94",
+            "deprecatedSku": "P900000005A1253S94",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000010,
+              900000011
+            ],
+            "stock": 6
+          },
+          {
+            "id": 900000055,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1253,
+            "appearanceName": "Flaschengrün",
+            "appearanceColorValue": "#29573C",
+            "sizeId": 102,
+            "sizeName": "5XL",
+            "sku": "900000005-P20A1253S102",
+            "deprecatedSku": "P900000005A1253S102",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000010,
+              900000011
+            ],
+            "stock": 125
+          },
+          {
+            "id": 900000056,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1254,
+            "appearanceName": "Grau meliert",
+            "appearanceColorValue": "#BEBEBE",
+            "sizeId": 1,
+            "sizeName": "XS",
+            "sku": "900000005-P20A1254S1",
+            "deprecatedSku": "P900000005A1254S1",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000012,
+              900000013
+            ],
+            "stock": 32
+          },
+          {
+            "id": 900000057,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1254,
+            "appearanceName": "Grau meliert",
+            "appearanceColorValue": "#BEBEBE",
+            "sizeId": 2,
+            "sizeName": "S",
+            "sku": "900000005-P20A1254S2",
+            "deprecatedSku": "P900000005A1254S2",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000012,
+              900000013
+            ],
+            "stock": 261
+          },
+          {
+            "id": 900000058,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1254,
+            "appearanceName": "Grau meliert",
+            "appearanceColorValue": "#BEBEBE",
+            "sizeId": 3,
+            "sizeName": "M",
+            "sku": "900000005-P20A1254S3",
+            "deprecatedSku": "P900000005A1254S3",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000012,
+              900000013
+            ],
+            "stock": 875
+          },
+          {
+            "id": 900000059,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1254,
+            "appearanceName": "Grau meliert",
+            "appearanceColorValue": "#BEBEBE",
+            "sizeId": 4,
+            "sizeName": "L",
+            "sku": "900000005-P20A1254S4",
+            "deprecatedSku": "P900000005A1254S4",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000012,
+              900000013
+            ],
+            "stock": 3173
+          },
+          {
+            "id": 900000060,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1254,
+            "appearanceName": "Grau meliert",
+            "appearanceColorValue": "#BEBEBE",
+            "sizeId": 5,
+            "sizeName": "XL",
+            "sku": "900000005-P20A1254S5",
+            "deprecatedSku": "P900000005A1254S5",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000012,
+              900000013
+            ],
+            "stock": 1261
+          },
+          {
+            "id": 900000061,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1254,
+            "appearanceName": "Grau meliert",
+            "appearanceColorValue": "#BEBEBE",
+            "sizeId": 6,
+            "sizeName": "XXL",
+            "sku": "900000005-P20A1254S6",
+            "deprecatedSku": "P900000005A1254S6",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000012,
+              900000013
+            ],
+            "stock": 700
+          },
+          {
+            "id": 900000062,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1254,
+            "appearanceName": "Grau meliert",
+            "appearanceColorValue": "#BEBEBE",
+            "sizeId": 38,
+            "sizeName": "3XL",
+            "sku": "900000005-P20A1254S38",
+            "deprecatedSku": "P900000005A1254S38",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000012,
+              900000013
+            ],
+            "stock": 604
+          },
+          {
+            "id": 900000063,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1254,
+            "appearanceName": "Grau meliert",
+            "appearanceColorValue": "#BEBEBE",
+            "sizeId": 94,
+            "sizeName": "4XL",
+            "sku": "900000005-P20A1254S94",
+            "deprecatedSku": "P900000005A1254S94",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000012,
+              900000013
+            ],
+            "stock": 103
+          },
+          {
+            "id": 900000064,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1254,
+            "appearanceName": "Grau meliert",
+            "appearanceColorValue": "#BEBEBE",
+            "sizeId": 102,
+            "sizeName": "5XL",
+            "sku": "900000005-P20A1254S102",
+            "deprecatedSku": "P900000005A1254S102",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000012,
+              900000013
+            ],
+            "stock": 62
+          },
+          {
+            "id": 900000065,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1274,
+            "appearanceName": "Khaki",
+            "appearanceColorValue": "#5B5F38",
+            "sizeId": 1,
+            "sizeName": "XS",
+            "sku": "900000005-P20A1274S1",
+            "deprecatedSku": "P900000005A1274S1",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000014,
+              900000015
+            ],
+            "stock": 17
+          },
+          {
+            "id": 900000066,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1274,
+            "appearanceName": "Khaki",
+            "appearanceColorValue": "#5B5F38",
+            "sizeId": 2,
+            "sizeName": "S",
+            "sku": "900000005-P20A1274S2",
+            "deprecatedSku": "P900000005A1274S2",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000014,
+              900000015
+            ],
+            "stock": 146
+          },
+          {
+            "id": 900000067,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1274,
+            "appearanceName": "Khaki",
+            "appearanceColorValue": "#5B5F38",
+            "sizeId": 3,
+            "sizeName": "M",
+            "sku": "900000005-P20A1274S3",
+            "deprecatedSku": "P900000005A1274S3",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000014,
+              900000015
+            ],
+            "stock": 381
+          },
+          {
+            "id": 900000068,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1274,
+            "appearanceName": "Khaki",
+            "appearanceColorValue": "#5B5F38",
+            "sizeId": 4,
+            "sizeName": "L",
+            "sku": "900000005-P20A1274S4",
+            "deprecatedSku": "P900000005A1274S4",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000014,
+              900000015
+            ],
+            "stock": 1468
+          },
+          {
+            "id": 900000069,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1274,
+            "appearanceName": "Khaki",
+            "appearanceColorValue": "#5B5F38",
+            "sizeId": 5,
+            "sizeName": "XL",
+            "sku": "900000005-P20A1274S5",
+            "deprecatedSku": "P900000005A1274S5",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000014,
+              900000015
+            ],
+            "stock": 786
+          },
+          {
+            "id": 900000070,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1274,
+            "appearanceName": "Khaki",
+            "appearanceColorValue": "#5B5F38",
+            "sizeId": 6,
+            "sizeName": "XXL",
+            "sku": "900000005-P20A1274S6",
+            "deprecatedSku": "P900000005A1274S6",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000014,
+              900000015
+            ],
+            "stock": 611
+          },
+          {
+            "id": 900000071,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1274,
+            "appearanceName": "Khaki",
+            "appearanceColorValue": "#5B5F38",
+            "sizeId": 38,
+            "sizeName": "3XL",
+            "sku": "900000005-P20A1274S38",
+            "deprecatedSku": "P900000005A1274S38",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000014,
+              900000015
+            ],
+            "stock": 62
+          },
+          {
+            "id": 900000072,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1274,
+            "appearanceName": "Khaki",
+            "appearanceColorValue": "#5B5F38",
+            "sizeId": 94,
+            "sizeName": "4XL",
+            "sku": "900000005-P20A1274S94",
+            "deprecatedSku": "P900000005A1274S94",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000014,
+              900000015
+            ],
+            "stock": 0
+          },
+          {
+            "id": 900000073,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1274,
+            "appearanceName": "Khaki",
+            "appearanceColorValue": "#5B5F38",
+            "sizeId": 102,
+            "sizeName": "5XL",
+            "sku": "900000005-P20A1274S102",
+            "deprecatedSku": "P900000005A1274S102",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000014,
+              900000015
+            ],
+            "stock": 65
+          },
+          {
+            "id": 900000074,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1269,
+            "appearanceName": "Navy",
+            "appearanceColorValue": "#2E303B",
+            "sizeId": 1,
+            "sizeName": "XS",
+            "sku": "900000005-P20A1269S1",
+            "deprecatedSku": "P900000005A1269S1",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000016,
+              900000017
+            ],
+            "stock": 0
+          },
+          {
+            "id": 900000075,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1269,
+            "appearanceName": "Navy",
+            "appearanceColorValue": "#2E303B",
+            "sizeId": 2,
+            "sizeName": "S",
+            "sku": "900000005-P20A1269S2",
+            "deprecatedSku": "P900000005A1269S2",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000016,
+              900000017
+            ],
+            "stock": 694
+          },
+          {
+            "id": 900000076,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1269,
+            "appearanceName": "Navy",
+            "appearanceColorValue": "#2E303B",
+            "sizeId": 3,
+            "sizeName": "M",
+            "sku": "900000005-P20A1269S3",
+            "deprecatedSku": "P900000005A1269S3",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000016,
+              900000017
+            ],
+            "stock": 721
+          },
+          {
+            "id": 900000077,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1269,
+            "appearanceName": "Navy",
+            "appearanceColorValue": "#2E303B",
+            "sizeId": 4,
+            "sizeName": "L",
+            "sku": "900000005-P20A1269S4",
+            "deprecatedSku": "P900000005A1269S4",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000016,
+              900000017
+            ],
+            "stock": 1600
+          },
+          {
+            "id": 900000078,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1269,
+            "appearanceName": "Navy",
+            "appearanceColorValue": "#2E303B",
+            "sizeId": 5,
+            "sizeName": "XL",
+            "sku": "900000005-P20A1269S5",
+            "deprecatedSku": "P900000005A1269S5",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000016,
+              900000017
+            ],
+            "stock": 2011
+          },
+          {
+            "id": 900000079,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1269,
+            "appearanceName": "Navy",
+            "appearanceColorValue": "#2E303B",
+            "sizeId": 6,
+            "sizeName": "XXL",
+            "sku": "900000005-P20A1269S6",
+            "deprecatedSku": "P900000005A1269S6",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000016,
+              900000017
+            ],
+            "stock": 811
+          },
+          {
+            "id": 900000080,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1269,
+            "appearanceName": "Navy",
+            "appearanceColorValue": "#2E303B",
+            "sizeId": 38,
+            "sizeName": "3XL",
+            "sku": "900000005-P20A1269S38",
+            "deprecatedSku": "P900000005A1269S38",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000016,
+              900000017
+            ],
+            "stock": 471
+          },
+          {
+            "id": 900000081,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1269,
+            "appearanceName": "Navy",
+            "appearanceColorValue": "#2E303B",
+            "sizeId": 94,
+            "sizeName": "4XL",
+            "sku": "900000005-P20A1269S94",
+            "deprecatedSku": "P900000005A1269S94",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000016,
+              900000017
+            ],
+            "stock": 105
+          },
+          {
+            "id": 900000082,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1269,
+            "appearanceName": "Navy",
+            "appearanceColorValue": "#2E303B",
+            "sizeId": 102,
+            "sizeName": "5XL",
+            "sku": "900000005-P20A1269S102",
+            "deprecatedSku": "P900000005A1269S102",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000016,
+              900000017
+            ],
+            "stock": 549
+          },
+          {
+            "id": 900000083,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1265,
+            "appearanceName": "Rot",
+            "appearanceColorValue": "#BB1E1E",
+            "sizeId": 1,
+            "sizeName": "XS",
+            "sku": "900000005-P20A1265S1",
+            "deprecatedSku": "P900000005A1265S1",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000018,
+              900000019
+            ],
+            "stock": 23
+          },
+          {
+            "id": 900000084,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1265,
+            "appearanceName": "Rot",
+            "appearanceColorValue": "#BB1E1E",
+            "sizeId": 2,
+            "sizeName": "S",
+            "sku": "900000005-P20A1265S2",
+            "deprecatedSku": "P900000005A1265S2",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000018,
+              900000019
+            ],
+            "stock": 33
+          },
+          {
+            "id": 900000085,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1265,
+            "appearanceName": "Rot",
+            "appearanceColorValue": "#BB1E1E",
+            "sizeId": 3,
+            "sizeName": "M",
+            "sku": "900000005-P20A1265S3",
+            "deprecatedSku": "P900000005A1265S3",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000018,
+              900000019
+            ],
+            "stock": 57
+          },
+          {
+            "id": 900000086,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1265,
+            "appearanceName": "Rot",
+            "appearanceColorValue": "#BB1E1E",
+            "sizeId": 4,
+            "sizeName": "L",
+            "sku": "900000005-P20A1265S4",
+            "deprecatedSku": "P900000005A1265S4",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000018,
+              900000019
+            ],
+            "stock": 286
+          },
+          {
+            "id": 900000087,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1265,
+            "appearanceName": "Rot",
+            "appearanceColorValue": "#BB1E1E",
+            "sizeId": 5,
+            "sizeName": "XL",
+            "sku": "900000005-P20A1265S5",
+            "deprecatedSku": "P900000005A1265S5",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000018,
+              900000019
+            ],
+            "stock": 568
+          },
+          {
+            "id": 900000088,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1265,
+            "appearanceName": "Rot",
+            "appearanceColorValue": "#BB1E1E",
+            "sizeId": 6,
+            "sizeName": "XXL",
+            "sku": "900000005-P20A1265S6",
+            "deprecatedSku": "P900000005A1265S6",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000018,
+              900000019
+            ],
+            "stock": 243
+          },
+          {
+            "id": 900000089,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1265,
+            "appearanceName": "Rot",
+            "appearanceColorValue": "#BB1E1E",
+            "sizeId": 38,
+            "sizeName": "3XL",
+            "sku": "900000005-P20A1265S38",
+            "deprecatedSku": "P900000005A1265S38",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000018,
+              900000019
+            ],
+            "stock": 17
+          },
+          {
+            "id": 900000090,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1265,
+            "appearanceName": "Rot",
+            "appearanceColorValue": "#BB1E1E",
+            "sizeId": 94,
+            "sizeName": "4XL",
+            "sku": "900000005-P20A1265S94",
+            "deprecatedSku": "P900000005A1265S94",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000018,
+              900000019
+            ],
+            "stock": 91
+          },
+          {
+            "id": 900000091,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1265,
+            "appearanceName": "Rot",
+            "appearanceColorValue": "#BB1E1E",
+            "sizeId": 102,
+            "sizeName": "5XL",
+            "sku": "900000005-P20A1265S102",
+            "deprecatedSku": "P900000005A1265S102",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000018,
+              900000019
+            ],
+            "stock": 0
+          },
+          {
+            "id": 900000092,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1278,
+            "appearanceName": "Royalblau",
+            "appearanceColorValue": "#1F2E7F",
+            "sizeId": 1,
+            "sizeName": "XS",
+            "sku": "900000005-P20A1278S1",
+            "deprecatedSku": "P900000005A1278S1",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000020
+            ],
+            "stock": 27
+          },
+          {
+            "id": 900000093,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1278,
+            "appearanceName": "Royalblau",
+            "appearanceColorValue": "#1F2E7F",
+            "sizeId": 2,
+            "sizeName": "S",
+            "sku": "900000005-P20A1278S2",
+            "deprecatedSku": "P900000005A1278S2",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000020
+            ],
+            "stock": 344
+          },
+          {
+            "id": 900000094,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1278,
+            "appearanceName": "Royalblau",
+            "appearanceColorValue": "#1F2E7F",
+            "sizeId": 3,
+            "sizeName": "M",
+            "sku": "900000005-P20A1278S3",
+            "deprecatedSku": "P900000005A1278S3",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000020
+            ],
+            "stock": 603
+          },
+          {
+            "id": 900000095,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1278,
+            "appearanceName": "Royalblau",
+            "appearanceColorValue": "#1F2E7F",
+            "sizeId": 4,
+            "sizeName": "L",
+            "sku": "900000005-P20A1278S4",
+            "deprecatedSku": "P900000005A1278S4",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000020
+            ],
+            "stock": 531
+          },
+          {
+            "id": 900000096,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1278,
+            "appearanceName": "Royalblau",
+            "appearanceColorValue": "#1F2E7F",
+            "sizeId": 5,
+            "sizeName": "XL",
+            "sku": "900000005-P20A1278S5",
+            "deprecatedSku": "P900000005A1278S5",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000020
+            ],
+            "stock": 434
+          },
+          {
+            "id": 900000097,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1278,
+            "appearanceName": "Royalblau",
+            "appearanceColorValue": "#1F2E7F",
+            "sizeId": 6,
+            "sizeName": "XXL",
+            "sku": "900000005-P20A1278S6",
+            "deprecatedSku": "P900000005A1278S6",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000020
+            ],
+            "stock": 215
+          },
+          {
+            "id": 900000098,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1278,
+            "appearanceName": "Royalblau",
+            "appearanceColorValue": "#1F2E7F",
+            "sizeId": 38,
+            "sizeName": "3XL",
+            "sku": "900000005-P20A1278S38",
+            "deprecatedSku": "P900000005A1278S38",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000020
+            ],
+            "stock": 82
+          },
+          {
+            "id": 900000099,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1278,
+            "appearanceName": "Royalblau",
+            "appearanceColorValue": "#1F2E7F",
+            "sizeId": 94,
+            "sizeName": "4XL",
+            "sku": "900000005-P20A1278S94",
+            "deprecatedSku": "P900000005A1278S94",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000020
+            ],
+            "stock": 28
+          },
+          {
+            "id": 900000100,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1278,
+            "appearanceName": "Royalblau",
+            "appearanceColorValue": "#1F2E7F",
+            "sizeId": 102,
+            "sizeName": "5XL",
+            "sku": "900000005-P20A1278S102",
+            "deprecatedSku": "P900000005A1278S102",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000020
+            ],
+            "stock": 76
+          },
+          {
+            "id": 900000101,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1247,
+            "appearanceName": "Taupe",
+            "appearanceColorValue": "#B1A5A0",
+            "sizeId": 1,
+            "sizeName": "XS",
+            "sku": "900000005-P20A1247S1",
+            "deprecatedSku": "P900000005A1247S1",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000021,
+              900000022
+            ],
+            "stock": 27
+          },
+          {
+            "id": 900000102,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1247,
+            "appearanceName": "Taupe",
+            "appearanceColorValue": "#B1A5A0",
+            "sizeId": 2,
+            "sizeName": "S",
+            "sku": "900000005-P20A1247S2",
+            "deprecatedSku": "P900000005A1247S2",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000021,
+              900000022
+            ],
+            "stock": 68
+          },
+          {
+            "id": 900000103,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1247,
+            "appearanceName": "Taupe",
+            "appearanceColorValue": "#B1A5A0",
+            "sizeId": 3,
+            "sizeName": "M",
+            "sku": "900000005-P20A1247S3",
+            "deprecatedSku": "P900000005A1247S3",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000021,
+              900000022
+            ],
+            "stock": 130
+          },
+          {
+            "id": 900000104,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1247,
+            "appearanceName": "Taupe",
+            "appearanceColorValue": "#B1A5A0",
+            "sizeId": 4,
+            "sizeName": "L",
+            "sku": "900000005-P20A1247S4",
+            "deprecatedSku": "P900000005A1247S4",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000021,
+              900000022
+            ],
+            "stock": 49
+          },
+          {
+            "id": 900000105,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1247,
+            "appearanceName": "Taupe",
+            "appearanceColorValue": "#B1A5A0",
+            "sizeId": 5,
+            "sizeName": "XL",
+            "sku": "900000005-P20A1247S5",
+            "deprecatedSku": "P900000005A1247S5",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000021,
+              900000022
+            ],
+            "stock": 64
+          },
+          {
+            "id": 900000106,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1247,
+            "appearanceName": "Taupe",
+            "appearanceColorValue": "#B1A5A0",
+            "sizeId": 6,
+            "sizeName": "XXL",
+            "sku": "900000005-P20A1247S6",
+            "deprecatedSku": "P900000005A1247S6",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000021,
+              900000022
+            ],
+            "stock": 58
+          },
+          {
+            "id": 900000107,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1247,
+            "appearanceName": "Taupe",
+            "appearanceColorValue": "#B1A5A0",
+            "sizeId": 38,
+            "sizeName": "3XL",
+            "sku": "900000005-P20A1247S38",
+            "deprecatedSku": "P900000005A1247S38",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000021,
+              900000022
+            ],
+            "stock": 0
+          },
+          {
+            "id": 900000108,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1247,
+            "appearanceName": "Taupe",
+            "appearanceColorValue": "#B1A5A0",
+            "sizeId": 94,
+            "sizeName": "4XL",
+            "sku": "900000005-P20A1247S94",
+            "deprecatedSku": "P900000005A1247S94",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000021,
+              900000022
+            ],
+            "stock": 31
+          },
+          {
+            "id": 900000109,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1247,
+            "appearanceName": "Taupe",
+            "appearanceColorValue": "#B1A5A0",
+            "sizeId": 102,
+            "sizeName": "5XL",
+            "sku": "900000005-P20A1247S102",
+            "deprecatedSku": "P900000005A1247S102",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000021,
+              900000022
+            ],
+            "stock": 107
+          },
+          {
+            "id": 900000110,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "appearanceColorValue": "#FFFFFF",
+            "sizeId": 1,
+            "sizeName": "XS",
+            "sku": "900000005-P20A1S1",
+            "deprecatedSku": "P900000005A1S1",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000023,
+              900000024
+            ],
+            "stock": 63
+          },
+          {
+            "id": 900000111,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "appearanceColorValue": "#FFFFFF",
+            "sizeId": 2,
+            "sizeName": "S",
+            "sku": "900000005-P20A1S2",
+            "deprecatedSku": "P900000005A1S2",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000023,
+              900000024
+            ],
+            "stock": 488
+          },
+          {
+            "id": 900000112,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "appearanceColorValue": "#FFFFFF",
+            "sizeId": 3,
+            "sizeName": "M",
+            "sku": "900000005-P20A1S3",
+            "deprecatedSku": "P900000005A1S3",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000023,
+              900000024
+            ],
+            "stock": 293
+          },
+          {
+            "id": 900000113,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "appearanceColorValue": "#FFFFFF",
+            "sizeId": 4,
+            "sizeName": "L",
+            "sku": "900000005-P20A1S4",
+            "deprecatedSku": "P900000005A1S4",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000023,
+              900000024
+            ],
+            "stock": 531
+          },
+          {
+            "id": 900000114,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "appearanceColorValue": "#FFFFFF",
+            "sizeId": 5,
+            "sizeName": "XL",
+            "sku": "900000005-P20A1S5",
+            "deprecatedSku": "P900000005A1S5",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000023,
+              900000024
+            ],
+            "stock": 320
+          },
+          {
+            "id": 900000115,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "appearanceColorValue": "#FFFFFF",
+            "sizeId": 6,
+            "sizeName": "XXL",
+            "sku": "900000005-P20A1S6",
+            "deprecatedSku": "P900000005A1S6",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000023,
+              900000024
+            ],
+            "stock": 94
+          },
+          {
+            "id": 900000116,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "appearanceColorValue": "#FFFFFF",
+            "sizeId": 38,
+            "sizeName": "3XL",
+            "sku": "900000005-P20A1S38",
+            "deprecatedSku": "P900000005A1S38",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000023,
+              900000024
+            ],
+            "stock": 181
+          },
+          {
+            "id": 900000117,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "appearanceColorValue": "#FFFFFF",
+            "sizeId": 94,
+            "sizeName": "4XL",
+            "sku": "900000005-P20A1S94",
+            "deprecatedSku": "P900000005A1S94",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000023,
+              900000024
+            ],
+            "stock": 203
+          },
+          {
+            "id": 900000118,
+            "productTypeId": 20,
+            "productTypeName": "Männer Premium Hoodie",
+            "productId": 900000005,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "appearanceColorValue": "#FFFFFF",
+            "sizeId": 102,
+            "sizeName": "5XL",
+            "sku": "900000005-P20A1S102",
+            "deprecatedSku": "P900000005A1S102",
+            "d2cPrice": 124.6,
+            "b2bPrice": 25.6,
+            "imageIds": [
+              900000023,
+              900000024
+            ],
+            "stock": 141
+          }
+        ],
+        "images": [
+          {
+            "id": 900000005,
+            "productId": 900000005,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000005"
+          },
+          {
+            "id": 900000006,
+            "productId": 900000005,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000006"
+          },
+          {
+            "id": 900000007,
+            "productId": 900000005,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000007"
+          },
+          {
+            "id": 900000008,
+            "productId": 900000005,
+            "appearanceId": 1264,
+            "appearanceName": "Burgunderrot",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000008"
+          },
+          {
+            "id": 900000009,
+            "productId": 900000005,
+            "appearanceId": 1264,
+            "appearanceName": "Burgunderrot",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000009"
+          },
+          {
+            "id": 900000018,
+            "productId": 900000005,
+            "appearanceId": 1265,
+            "appearanceName": "Rot",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000010"
+          },
+          {
+            "id": 900000019,
+            "productId": 900000005,
+            "appearanceId": 1265,
+            "appearanceName": "Rot",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000011"
+          },
+          {
+            "id": 900000016,
+            "productId": 900000005,
+            "appearanceId": 1269,
+            "appearanceName": "Navy",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000012"
+          },
+          {
+            "id": 900000017,
+            "productId": 900000005,
+            "appearanceId": 1269,
+            "appearanceName": "Navy",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000013"
+          },
+          {
+            "id": 900000014,
+            "productId": 900000005,
+            "appearanceId": 1274,
+            "appearanceName": "Khaki",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000014"
+          },
+          {
+            "id": 900000015,
+            "productId": 900000005,
+            "appearanceId": 1274,
+            "appearanceName": "Khaki",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000015"
+          },
+          {
+            "id": 900000020,
+            "productId": 900000005,
+            "appearanceId": 1278,
+            "appearanceName": "Royalblau",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000016"
+          },
+          {
+            "id": 900000023,
+            "productId": 900000005,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000017"
+          },
+          {
+            "id": 900000024,
+            "productId": 900000005,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000018"
+          },
+          {
+            "id": 900000021,
+            "productId": 900000005,
+            "appearanceId": 1247,
+            "appearanceName": "Taupe",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000019"
+          },
+          {
+            "id": 900000022,
+            "productId": 900000005,
+            "appearanceId": 1247,
+            "appearanceName": "Taupe",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000020"
+          },
+          {
+            "id": 900000012,
+            "productId": 900000005,
+            "appearanceId": 1254,
+            "appearanceName": "Grau meliert",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000021"
+          },
+          {
+            "id": 900000013,
+            "productId": 900000005,
+            "appearanceId": 1254,
+            "appearanceName": "Grau meliert",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000022"
+          },
+          {
+            "id": 900000010,
+            "productId": 900000005,
+            "appearanceId": 1253,
+            "appearanceName": "Flaschengrün",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000023"
+          },
+          {
+            "id": 900000011,
+            "productId": 900000005,
+            "appearanceId": 1253,
+            "appearanceName": "Flaschengrün",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000024"
+          }
+        ]
+      },
+      {
+        "id": 900000006,
+        "title": "title 900000006",
+        "description": "description 900000004",
+        "variants": [
+          {
+            "id": 900000119,
+            "productTypeId": 141,
+            "productTypeName": "Kochschürze",
+            "productId": 900000006,
+            "appearanceId": 4,
+            "appearanceName": "Navy",
+            "appearanceColorValue": "#00224C",
+            "sizeId": 29,
+            "sizeName": "One size",
+            "sku": "900000006-P141A4S29",
+            "deprecatedSku": "P900000006A4S29",
+            "d2cPrice": 99,
+            "b2bPrice": 11.36,
+            "imageIds": [
+              900000025,
+              900000026,
+              900000027,
+              900000028
+            ],
+            "stock": 4110
+          },
+          {
+            "id": 900000120,
+            "productTypeId": 141,
+            "productTypeName": "Kochschürze",
+            "productId": 900000006,
+            "appearanceId": 22,
+            "appearanceName": "Bordeaux",
+            "appearanceColorValue": "#750033",
+            "sizeId": 29,
+            "sizeName": "One size",
+            "sku": "900000006-P141A22S29",
+            "deprecatedSku": "P900000006A22S29",
+            "d2cPrice": 99,
+            "b2bPrice": 11.36,
+            "imageIds": [
+              900000029,
+              900000030,
+              900000031,
+              900000032
+            ],
+            "stock": 4360
+          },
+          {
+            "id": 900000121,
+            "productTypeId": 141,
+            "productTypeName": "Kochschürze",
+            "productId": 900000006,
+            "appearanceId": 33,
+            "appearanceName": "Grau",
+            "appearanceColorValue": "#757575",
+            "sizeId": 29,
+            "sizeName": "One size",
+            "sku": "900000006-P141A33S29",
+            "deprecatedSku": "P900000006A33S29",
+            "d2cPrice": 99,
+            "b2bPrice": 11.36,
+            "imageIds": [
+              900000033,
+              900000034,
+              900000035,
+              900000036
+            ],
+            "stock": 3522
+          },
+          {
+            "id": 900000122,
+            "productTypeId": 141,
+            "productTypeName": "Kochschürze",
+            "productId": 900000006,
+            "appearanceId": 8,
+            "appearanceName": "Grün",
+            "appearanceColorValue": "#07462C",
+            "sizeId": 29,
+            "sizeName": "One size",
+            "sku": "900000006-P141A8S29",
+            "deprecatedSku": "P900000006A8S29",
+            "d2cPrice": 99,
+            "b2bPrice": 11.36,
+            "imageIds": [
+              900000037,
+              900000038,
+              900000039,
+              900000040
+            ],
+            "stock": 2704
+          },
+          {
+            "id": 900000123,
+            "productTypeId": 141,
+            "productTypeName": "Kochschürze",
+            "productId": 900000006,
+            "appearanceId": 5,
+            "appearanceName": "Rot",
+            "appearanceColorValue": "#F51E30",
+            "sizeId": 29,
+            "sizeName": "One size",
+            "sku": "900000006-P141A5S29",
+            "deprecatedSku": "P900000006A5S29",
+            "d2cPrice": 99,
+            "b2bPrice": 11.36,
+            "imageIds": [
+              900000041,
+              900000042,
+              900000043,
+              900000044
+            ],
+            "stock": 1458
+          },
+          {
+            "id": 900000124,
+            "productTypeId": 141,
+            "productTypeName": "Kochschürze",
+            "productId": 900000006,
+            "appearanceId": 17,
+            "appearanceName": "Royalblau",
+            "appearanceColorValue": "#3450B5",
+            "sizeId": 29,
+            "sizeName": "One size",
+            "sku": "900000006-P141A17S29",
+            "deprecatedSku": "P900000006A17S29",
+            "d2cPrice": 99,
+            "b2bPrice": 11.36,
+            "imageIds": [
+              900000045,
+              900000046,
+              900000047,
+              900000048
+            ],
+            "stock": 1360
+          },
+          {
+            "id": 900000125,
+            "productTypeId": 141,
+            "productTypeName": "Kochschürze",
+            "productId": 900000006,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "appearanceColorValue": "#000000",
+            "sizeId": 29,
+            "sizeName": "One size",
+            "sku": "900000006-P141A2S29",
+            "deprecatedSku": "P900000006A2S29",
+            "d2cPrice": 99,
+            "b2bPrice": 11.36,
+            "imageIds": [
+              900000049,
+              900000050,
+              900000051
+            ],
+            "stock": 3562
+          },
+          {
+            "id": 900000126,
+            "productTypeId": 141,
+            "productTypeName": "Kochschürze",
+            "productId": 900000006,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "appearanceColorValue": "#FFFFFF",
+            "sizeId": 29,
+            "sizeName": "One size",
+            "sku": "900000006-P141A1S29",
+            "deprecatedSku": "P900000006A1S29",
+            "d2cPrice": 99,
+            "b2bPrice": 11.36,
+            "imageIds": [
+              900000052,
+              900000053,
+              900000054,
+              900000055
+            ],
+            "stock": 1265
+          }
+        ],
+        "images": [
+          {
+            "id": 900000052,
+            "productId": 900000006,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000025"
+          },
+          {
+            "id": 900000053,
+            "productId": 900000006,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000026"
+          },
+          {
+            "id": 900000054,
+            "productId": 900000006,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000027"
+          },
+          {
+            "id": 900000055,
+            "productId": 900000006,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000028"
+          },
+          {
+            "id": 900000049,
+            "productId": 900000006,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000029"
+          },
+          {
+            "id": 900000050,
+            "productId": 900000006,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000030"
+          },
+          {
+            "id": 900000051,
+            "productId": 900000006,
+            "appearanceId": 2,
+            "appearanceName": "Schwarz",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000031"
+          },
+          {
+            "id": 900000041,
+            "productId": 900000006,
+            "appearanceId": 5,
+            "appearanceName": "Rot",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000032"
+          },
+          {
+            "id": 900000042,
+            "productId": 900000006,
+            "appearanceId": 5,
+            "appearanceName": "Rot",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000033"
+          },
+          {
+            "id": 900000043,
+            "productId": 900000006,
+            "appearanceId": 5,
+            "appearanceName": "Rot",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000034"
+          },
+          {
+            "id": 900000044,
+            "productId": 900000006,
+            "appearanceId": 5,
+            "appearanceName": "Rot",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000035"
+          },
+          {
+            "id": 900000025,
+            "productId": 900000006,
+            "appearanceId": 4,
+            "appearanceName": "Navy",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000036"
+          },
+          {
+            "id": 900000026,
+            "productId": 900000006,
+            "appearanceId": 4,
+            "appearanceName": "Navy",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000037"
+          },
+          {
+            "id": 900000027,
+            "productId": 900000006,
+            "appearanceId": 4,
+            "appearanceName": "Navy",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000038"
+          },
+          {
+            "id": 900000028,
+            "productId": 900000006,
+            "appearanceId": 4,
+            "appearanceName": "Navy",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000039"
+          },
+          {
+            "id": 900000045,
+            "productId": 900000006,
+            "appearanceId": 17,
+            "appearanceName": "Royalblau",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000040"
+          },
+          {
+            "id": 900000046,
+            "productId": 900000006,
+            "appearanceId": 17,
+            "appearanceName": "Royalblau",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000041"
+          },
+          {
+            "id": 900000047,
+            "productId": 900000006,
+            "appearanceId": 17,
+            "appearanceName": "Royalblau",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000042"
+          },
+          {
+            "id": 900000048,
+            "productId": 900000006,
+            "appearanceId": 17,
+            "appearanceName": "Royalblau",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000043"
+          },
+          {
+            "id": 900000037,
+            "productId": 900000006,
+            "appearanceId": 8,
+            "appearanceName": "Grün",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000044"
+          },
+          {
+            "id": 900000038,
+            "productId": 900000006,
+            "appearanceId": 8,
+            "appearanceName": "Grün",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000045"
+          },
+          {
+            "id": 900000039,
+            "productId": 900000006,
+            "appearanceId": 8,
+            "appearanceName": "Grün",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000046"
+          },
+          {
+            "id": 900000040,
+            "productId": 900000006,
+            "appearanceId": 8,
+            "appearanceName": "Grün",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000047"
+          },
+          {
+            "id": 900000029,
+            "productId": 900000006,
+            "appearanceId": 22,
+            "appearanceName": "Bordeaux",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000048"
+          },
+          {
+            "id": 900000030,
+            "productId": 900000006,
+            "appearanceId": 22,
+            "appearanceName": "Bordeaux",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000049"
+          },
+          {
+            "id": 900000031,
+            "productId": 900000006,
+            "appearanceId": 22,
+            "appearanceName": "Bordeaux",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000050"
+          },
+          {
+            "id": 900000032,
+            "productId": 900000006,
+            "appearanceId": 22,
+            "appearanceName": "Bordeaux",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000051"
+          },
+          {
+            "id": 900000033,
+            "productId": 900000006,
+            "appearanceId": 33,
+            "appearanceName": "Grau",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000052"
+          },
+          {
+            "id": 900000034,
+            "productId": 900000006,
+            "appearanceId": 33,
+            "appearanceName": "Grau",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000053"
+          },
+          {
+            "id": 900000035,
+            "productId": 900000006,
+            "appearanceId": 33,
+            "appearanceName": "Grau",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000054"
+          },
+          {
+            "id": 900000036,
+            "productId": 900000006,
+            "appearanceId": 33,
+            "appearanceName": "Grau",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000055"
+          }
+        ]
+      },
+      {
+        "id": 900000007,
+        "title": "title 900000007",
+        "description": "description 900000004",
+        "variants": [
+          {
+            "id": 900000127,
+            "productTypeId": 141,
+            "productTypeName": "Kochschürze",
+            "productId": 900000007,
+            "appearanceId": 4,
+            "appearanceName": "Navy",
+            "appearanceColorValue": "#00224C",
+            "sizeId": 29,
+            "sizeName": "One size",
+            "sku": "900000007-P141A4S29",
+            "deprecatedSku": "P900000007A4S29",
+            "d2cPrice": 11.36,
+            "b2bPrice": 11.36,
+            "imageIds": [
+              900000056
+            ],
+            "stock": 4110
+          }
+        ],
+        "images": [
+          {
+            "id": 900000056,
+            "productId": 900000007,
+            "appearanceId": 4,
+            "appearanceName": "Navy",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000056"
+          }
+        ]
+      },
+      {
+        "id": 900000008,
+        "title": "title 900000008",
+        "description": "description 900000005",
+        "variants": [
+          {
+            "id": 900000128,
+            "productTypeId": 2429,
+            "productTypeName": "MiniFeet® Frosch Torge",
+            "productId": 900000008,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "appearanceColorValue": "#FFFFFF",
+            "sizeId": 29,
+            "sizeName": "One size",
+            "sku": "900000008-P2429A1S29",
+            "deprecatedSku": "P900000008A1S29",
+            "d2cPrice": 15.67,
+            "b2bPrice": 15.67,
+            "imageIds": [
+              900000057,
+              900000058,
+              900000059
+            ],
+            "stock": 140
+          },
+          {
+            "id": 900000129,
+            "productTypeId": 2429,
+            "productTypeName": "MiniFeet® Frosch Torge",
+            "productId": 900000008,
+            "appearanceId": 305,
+            "appearanceName": "",
+            "appearanceColorValue": "",
+            "sizeId": 29,
+            "sizeName": "One size",
+            "sku": "900000008-P2429A305S29",
+            "deprecatedSku": "P900000008A305S29",
+            "d2cPrice": 15.67,
+            "b2bPrice": 15.67,
+            "imageIds": [
+              900000060,
+              900000061,
+              900000062
+            ],
+            "stock": 0
+          },
+          {
+            "id": 900000130,
+            "productTypeId": 2429,
+            "productTypeName": "MiniFeet® Frosch Torge",
+            "productId": 900000008,
+            "appearanceId": 349,
+            "appearanceName": "Pink",
+            "appearanceColorValue": "#FB4E81",
+            "sizeId": 29,
+            "sizeName": "One size",
+            "sku": "900000008-P2429A349S29",
+            "deprecatedSku": "P900000008A349S29",
+            "d2cPrice": 15.67,
+            "b2bPrice": 15.67,
+            "imageIds": [
+              900000063,
+              900000064,
+              900000065
+            ],
+            "stock": 52
+          }
+        ],
+        "images": [
+          {
+            "id": 900000057,
+            "productId": 900000008,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000057"
+          },
+          {
+            "id": 900000058,
+            "productId": 900000008,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000058"
+          },
+          {
+            "id": 900000059,
+            "productId": 900000008,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000059"
+          },
+          {
+            "id": 900000063,
+            "productId": 900000008,
+            "appearanceId": 349,
+            "appearanceName": "Pink",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000060"
+          },
+          {
+            "id": 900000064,
+            "productId": 900000008,
+            "appearanceId": 349,
+            "appearanceName": "Pink",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000061"
+          },
+          {
+            "id": 900000065,
+            "productId": 900000008,
+            "appearanceId": 349,
+            "appearanceName": "Pink",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000062"
+          },
+          {
+            "id": 900000060,
+            "productId": 900000008,
+            "appearanceId": 305,
+            "appearanceName": "",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000063"
+          },
+          {
+            "id": 900000061,
+            "productId": 900000008,
+            "appearanceId": 305,
+            "appearanceName": "",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000064"
+          },
+          {
+            "id": 900000062,
+            "productId": 900000008,
+            "appearanceId": 305,
+            "appearanceName": "",
+            "perspective": "front",
+            "imageUrl": "https://example.invalid/fixture/900000065"
+          }
+        ]
+      },
+      {
+        "id": 900000009,
+        "title": "title 900000009",
+        "description": "description 900000006",
+        "variants": [
+          {
+            "id": 900000131,
+            "productTypeId": 3001,
+            "productTypeName": "Tennissocken",
+            "productId": 900000009,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "appearanceColorValue": "#FFFFFF",
+            "sizeId": 442,
+            "sizeName": "37-41",
+            "sku": "900000009-P3001A1S442",
+            "deprecatedSku": "P900000009A1S442",
+            "d2cPrice": 13,
+            "b2bPrice": 12.43,
+            "imageIds": [
+              900000066,
+              900000067
+            ],
+            "stock": 2158
+          },
+          {
+            "id": 900000132,
+            "productTypeId": 3001,
+            "productTypeName": "Tennissocken",
+            "productId": 900000009,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "appearanceColorValue": "#FFFFFF",
+            "sizeId": 443,
+            "sizeName": "42-46",
+            "sku": "900000009-P3001A1S443",
+            "deprecatedSku": "P900000009A1S443",
+            "d2cPrice": 13,
+            "b2bPrice": 12.43,
+            "imageIds": [
+              900000066,
+              900000067
+            ],
+            "stock": 2368
+          }
+        ],
+        "images": [
+          {
+            "id": 900000066,
+            "productId": 900000009,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "perspective": "right",
+            "imageUrl": "https://example.invalid/fixture/900000066"
+          },
+          {
+            "id": 900000067,
+            "productId": 900000009,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "perspective": "right",
+            "imageUrl": "https://example.invalid/fixture/900000067"
+          }
+        ]
+      },
+      {
+        "id": 900000010,
+        "title": "title 900000010",
+        "description": "description 900000006",
+        "variants": [
+          {
+            "id": 900000133,
+            "productTypeId": 3001,
+            "productTypeName": "Tennissocken",
+            "productId": 900000010,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "appearanceColorValue": "#FFFFFF",
+            "sizeId": 442,
+            "sizeName": "37-41",
+            "sku": "900000010-P3001A1S442",
+            "deprecatedSku": "P900000010A1S442",
+            "d2cPrice": 13,
+            "b2bPrice": 12.43,
+            "imageIds": [
+              900000068,
+              900000069
+            ],
+            "stock": 2158
+          },
+          {
+            "id": 900000134,
+            "productTypeId": 3001,
+            "productTypeName": "Tennissocken",
+            "productId": 900000010,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "appearanceColorValue": "#FFFFFF",
+            "sizeId": 443,
+            "sizeName": "42-46",
+            "sku": "900000010-P3001A1S443",
+            "deprecatedSku": "P900000010A1S443",
+            "d2cPrice": 13,
+            "b2bPrice": 12.43,
+            "imageIds": [
+              900000068,
+              900000069
+            ],
+            "stock": 2368
+          }
+        ],
+        "images": [
+          {
+            "id": 900000068,
+            "productId": 900000010,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "perspective": "right",
+            "imageUrl": "https://example.invalid/fixture/900000068"
+          },
+          {
+            "id": 900000069,
+            "productId": 900000010,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "perspective": "right",
+            "imageUrl": "https://example.invalid/fixture/900000069"
+          }
+        ]
+      },
+      {
+        "id": 900000011,
+        "title": "title 900000011",
+        "description": "description 900000006",
+        "variants": [
+          {
+            "id": 900000135,
+            "productTypeId": 3001,
+            "productTypeName": "Tennissocken",
+            "productId": 900000011,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "appearanceColorValue": "#FFFFFF",
+            "sizeId": 442,
+            "sizeName": "37-41",
+            "sku": "900000011-P3001A1S442",
+            "deprecatedSku": "P900000011A1S442",
+            "d2cPrice": 13.99,
+            "b2bPrice": 12.43,
+            "imageIds": [
+              900000070,
+              900000071
+            ],
+            "stock": 2158
+          },
+          {
+            "id": 900000136,
+            "productTypeId": 3001,
+            "productTypeName": "Tennissocken",
+            "productId": 900000011,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "appearanceColorValue": "#FFFFFF",
+            "sizeId": 443,
+            "sizeName": "42-46",
+            "sku": "900000011-P3001A1S443",
+            "deprecatedSku": "P900000011A1S443",
+            "d2cPrice": 13.99,
+            "b2bPrice": 12.43,
+            "imageIds": [
+              900000070,
+              900000071
+            ],
+            "stock": 2368
+          }
+        ],
+        "images": [
+          {
+            "id": 900000070,
+            "productId": 900000011,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "perspective": "right",
+            "imageUrl": "https://example.invalid/fixture/900000070"
+          },
+          {
+            "id": 900000071,
+            "productId": 900000011,
+            "appearanceId": 1,
+            "appearanceName": "Weiß",
+            "perspective": "right",
+            "imageUrl": "https://example.invalid/fixture/900000071"
+          }
+        ]
+      }
+    ],
+    "count": 23,
+    "limit": 10,
+    "offset": 0
+  },
+  "rawBody": "{\"items\":[{\"id\":900000002,\"title\":\"title 900000002\",\"description\":\"description 900000002\",\"variants\":[{\"id\":900000002,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000002,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":1,\"sizeName\":\"XS\",\"sku\":\"900000002-P20A2S1\",\"deprecatedSku\":\"P900000002A2S1\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000002],\"stock\":48},{\"id\":900000003,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000002,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":2,\"sizeName\":\"S\",\"sku\":\"900000002-P20A2S2\",\"deprecatedSku\":\"P900000002A2S2\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000002],\"stock\":205},{\"id\":900000004,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000002,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":3,\"sizeName\":\"M\",\"sku\":\"900000002-P20A2S3\",\"deprecatedSku\":\"P900000002A2S3\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000002],\"stock\":2090},{\"id\":900000005,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000002,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":4,\"sizeName\":\"L\",\"sku\":\"900000002-P20A2S4\",\"deprecatedSku\":\"P900000002A2S4\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000002],\"stock\":2407},{\"id\":900000006,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000002,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":5,\"sizeName\":\"XL\",\"sku\":\"900000002-P20A2S5\",\"deprecatedSku\":\"P900000002A2S5\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000002],\"stock\":3413},{\"id\":900000007,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000002,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":6,\"sizeName\":\"XXL\",\"sku\":\"900000002-P20A2S6\",\"deprecatedSku\":\"P900000002A2S6\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000002],\"stock\":2613},{\"id\":900000008,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000002,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":38,\"sizeName\":\"3XL\",\"sku\":\"900000002-P20A2S38\",\"deprecatedSku\":\"P900000002A2S38\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000002],\"stock\":1953},{\"id\":900000009,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000002,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":94,\"sizeName\":\"4XL\",\"sku\":\"900000002-P20A2S94\",\"deprecatedSku\":\"P900000002A2S94\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000002],\"stock\":342},{\"id\":900000010,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000002,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":102,\"sizeName\":\"5XL\",\"sku\":\"900000002-P20A2S102\",\"deprecatedSku\":\"P900000002A2S102\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000002],\"stock\":709}],\"images\":[{\"id\":900000002,\"productId\":900000002,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000002\"}]},{\"id\":900000003,\"title\":\"title 900000003\",\"description\":\"description 900000002\",\"variants\":[{\"id\":900000011,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000003,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":1,\"sizeName\":\"XS\",\"sku\":\"900000003-P20A2S1\",\"deprecatedSku\":\"P900000003A2S1\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000003],\"stock\":48},{\"id\":900000012,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000003,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":2,\"sizeName\":\"S\",\"sku\":\"900000003-P20A2S2\",\"deprecatedSku\":\"P900000003A2S2\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000003],\"stock\":205},{\"id\":900000013,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000003,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":3,\"sizeName\":\"M\",\"sku\":\"900000003-P20A2S3\",\"deprecatedSku\":\"P900000003A2S3\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000003],\"stock\":2090},{\"id\":900000014,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000003,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":4,\"sizeName\":\"L\",\"sku\":\"900000003-P20A2S4\",\"deprecatedSku\":\"P900000003A2S4\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000003],\"stock\":2407},{\"id\":900000015,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000003,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":5,\"sizeName\":\"XL\",\"sku\":\"900000003-P20A2S5\",\"deprecatedSku\":\"P900000003A2S5\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000003],\"stock\":3413},{\"id\":900000016,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000003,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":6,\"sizeName\":\"XXL\",\"sku\":\"900000003-P20A2S6\",\"deprecatedSku\":\"P900000003A2S6\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000003],\"stock\":2613},{\"id\":900000017,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000003,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":38,\"sizeName\":\"3XL\",\"sku\":\"900000003-P20A2S38\",\"deprecatedSku\":\"P900000003A2S38\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000003],\"stock\":1953},{\"id\":900000018,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000003,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":94,\"sizeName\":\"4XL\",\"sku\":\"900000003-P20A2S94\",\"deprecatedSku\":\"P900000003A2S94\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000003],\"stock\":342},{\"id\":900000019,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000003,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":102,\"sizeName\":\"5XL\",\"sku\":\"900000003-P20A2S102\",\"deprecatedSku\":\"P900000003A2S102\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000003],\"stock\":709}],\"images\":[{\"id\":900000003,\"productId\":900000003,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000003\"}]},{\"id\":900000004,\"title\":\"title 900000004\",\"description\":\"description 900000002\",\"variants\":[{\"id\":900000020,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000004,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":1,\"sizeName\":\"XS\",\"sku\":\"900000004-P20A2S1\",\"deprecatedSku\":\"P900000004A2S1\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000004],\"stock\":48},{\"id\":900000021,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000004,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":2,\"sizeName\":\"S\",\"sku\":\"900000004-P20A2S2\",\"deprecatedSku\":\"P900000004A2S2\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000004],\"stock\":205},{\"id\":900000022,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000004,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":3,\"sizeName\":\"M\",\"sku\":\"900000004-P20A2S3\",\"deprecatedSku\":\"P900000004A2S3\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000004],\"stock\":2090},{\"id\":900000023,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000004,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":4,\"sizeName\":\"L\",\"sku\":\"900000004-P20A2S4\",\"deprecatedSku\":\"P900000004A2S4\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000004],\"stock\":2407},{\"id\":900000024,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000004,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":5,\"sizeName\":\"XL\",\"sku\":\"900000004-P20A2S5\",\"deprecatedSku\":\"P900000004A2S5\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000004],\"stock\":3413},{\"id\":900000025,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000004,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":6,\"sizeName\":\"XXL\",\"sku\":\"900000004-P20A2S6\",\"deprecatedSku\":\"P900000004A2S6\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000004],\"stock\":2613},{\"id\":900000026,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000004,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":38,\"sizeName\":\"3XL\",\"sku\":\"900000004-P20A2S38\",\"deprecatedSku\":\"P900000004A2S38\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000004],\"stock\":1953},{\"id\":900000027,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000004,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":94,\"sizeName\":\"4XL\",\"sku\":\"900000004-P20A2S94\",\"deprecatedSku\":\"P900000004A2S94\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000004],\"stock\":342},{\"id\":900000028,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000004,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":102,\"sizeName\":\"5XL\",\"sku\":\"900000004-P20A2S102\",\"deprecatedSku\":\"P900000004A2S102\",\"d2cPrice\":25.6,\"b2bPrice\":25.6,\"imageIds\":[900000004],\"stock\":709}],\"images\":[{\"id\":900000004,\"productId\":900000004,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000004\"}]},{\"id\":900000005,\"title\":\"title 900000005\",\"description\":\"description 900000003\",\"variants\":[{\"id\":900000029,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":1,\"sizeName\":\"XS\",\"sku\":\"900000005-P20A2S1\",\"deprecatedSku\":\"P900000005A2S1\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000005,900000006,900000007],\"stock\":48},{\"id\":900000030,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":2,\"sizeName\":\"S\",\"sku\":\"900000005-P20A2S2\",\"deprecatedSku\":\"P900000005A2S2\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000005,900000006,900000007],\"stock\":205},{\"id\":900000031,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":3,\"sizeName\":\"M\",\"sku\":\"900000005-P20A2S3\",\"deprecatedSku\":\"P900000005A2S3\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000005,900000006,900000007],\"stock\":2090},{\"id\":900000032,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":4,\"sizeName\":\"L\",\"sku\":\"900000005-P20A2S4\",\"deprecatedSku\":\"P900000005A2S4\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000005,900000006,900000007],\"stock\":2407},{\"id\":900000033,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":5,\"sizeName\":\"XL\",\"sku\":\"900000005-P20A2S5\",\"deprecatedSku\":\"P900000005A2S5\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000005,900000006,900000007],\"stock\":3413},{\"id\":900000034,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":6,\"sizeName\":\"XXL\",\"sku\":\"900000005-P20A2S6\",\"deprecatedSku\":\"P900000005A2S6\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000005,900000006,900000007],\"stock\":2613},{\"id\":900000035,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":38,\"sizeName\":\"3XL\",\"sku\":\"900000005-P20A2S38\",\"deprecatedSku\":\"P900000005A2S38\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000005,900000006,900000007],\"stock\":1953},{\"id\":900000036,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":94,\"sizeName\":\"4XL\",\"sku\":\"900000005-P20A2S94\",\"deprecatedSku\":\"P900000005A2S94\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000005,900000006,900000007],\"stock\":342},{\"id\":900000037,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":102,\"sizeName\":\"5XL\",\"sku\":\"900000005-P20A2S102\",\"deprecatedSku\":\"P900000005A2S102\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000005,900000006,900000007],\"stock\":709},{\"id\":900000038,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1264,\"appearanceName\":\"Burgunderrot\",\"appearanceColorValue\":\"#6A2A39\",\"sizeId\":1,\"sizeName\":\"XS\",\"sku\":\"900000005-P20A1264S1\",\"deprecatedSku\":\"P900000005A1264S1\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000008,900000009],\"stock\":41},{\"id\":900000039,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1264,\"appearanceName\":\"Burgunderrot\",\"appearanceColorValue\":\"#6A2A39\",\"sizeId\":2,\"sizeName\":\"S\",\"sku\":\"900000005-P20A1264S2\",\"deprecatedSku\":\"P900000005A1264S2\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000008,900000009],\"stock\":120},{\"id\":900000040,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1264,\"appearanceName\":\"Burgunderrot\",\"appearanceColorValue\":\"#6A2A39\",\"sizeId\":3,\"sizeName\":\"M\",\"sku\":\"900000005-P20A1264S3\",\"deprecatedSku\":\"P900000005A1264S3\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000008,900000009],\"stock\":100},{\"id\":900000041,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1264,\"appearanceName\":\"Burgunderrot\",\"appearanceColorValue\":\"#6A2A39\",\"sizeId\":4,\"sizeName\":\"L\",\"sku\":\"900000005-P20A1264S4\",\"deprecatedSku\":\"P900000005A1264S4\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000008,900000009],\"stock\":443},{\"id\":900000042,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1264,\"appearanceName\":\"Burgunderrot\",\"appearanceColorValue\":\"#6A2A39\",\"sizeId\":5,\"sizeName\":\"XL\",\"sku\":\"900000005-P20A1264S5\",\"deprecatedSku\":\"P900000005A1264S5\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000008,900000009],\"stock\":171},{\"id\":900000043,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1264,\"appearanceName\":\"Burgunderrot\",\"appearanceColorValue\":\"#6A2A39\",\"sizeId\":6,\"sizeName\":\"XXL\",\"sku\":\"900000005-P20A1264S6\",\"deprecatedSku\":\"P900000005A1264S6\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000008,900000009],\"stock\":161},{\"id\":900000044,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1264,\"appearanceName\":\"Burgunderrot\",\"appearanceColorValue\":\"#6A2A39\",\"sizeId\":38,\"sizeName\":\"3XL\",\"sku\":\"900000005-P20A1264S38\",\"deprecatedSku\":\"P900000005A1264S38\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000008,900000009],\"stock\":0},{\"id\":900000045,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1264,\"appearanceName\":\"Burgunderrot\",\"appearanceColorValue\":\"#6A2A39\",\"sizeId\":94,\"sizeName\":\"4XL\",\"sku\":\"900000005-P20A1264S94\",\"deprecatedSku\":\"P900000005A1264S94\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000008,900000009],\"stock\":32},{\"id\":900000046,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1264,\"appearanceName\":\"Burgunderrot\",\"appearanceColorValue\":\"#6A2A39\",\"sizeId\":102,\"sizeName\":\"5XL\",\"sku\":\"900000005-P20A1264S102\",\"deprecatedSku\":\"P900000005A1264S102\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000008,900000009],\"stock\":87},{\"id\":900000047,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1253,\"appearanceName\":\"Flaschengrün\",\"appearanceColorValue\":\"#29573C\",\"sizeId\":1,\"sizeName\":\"XS\",\"sku\":\"900000005-P20A1253S1\",\"deprecatedSku\":\"P900000005A1253S1\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000010,900000011],\"stock\":5},{\"id\":900000048,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1253,\"appearanceName\":\"Flaschengrün\",\"appearanceColorValue\":\"#29573C\",\"sizeId\":2,\"sizeName\":\"S\",\"sku\":\"900000005-P20A1253S2\",\"deprecatedSku\":\"P900000005A1253S2\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000010,900000011],\"stock\":95},{\"id\":900000049,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1253,\"appearanceName\":\"Flaschengrün\",\"appearanceColorValue\":\"#29573C\",\"sizeId\":3,\"sizeName\":\"M\",\"sku\":\"900000005-P20A1253S3\",\"deprecatedSku\":\"P900000005A1253S3\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000010,900000011],\"stock\":250},{\"id\":900000050,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1253,\"appearanceName\":\"Flaschengrün\",\"appearanceColorValue\":\"#29573C\",\"sizeId\":4,\"sizeName\":\"L\",\"sku\":\"900000005-P20A1253S4\",\"deprecatedSku\":\"P900000005A1253S4\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000010,900000011],\"stock\":172},{\"id\":900000051,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1253,\"appearanceName\":\"Flaschengrün\",\"appearanceColorValue\":\"#29573C\",\"sizeId\":5,\"sizeName\":\"XL\",\"sku\":\"900000005-P20A1253S5\",\"deprecatedSku\":\"P900000005A1253S5\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000010,900000011],\"stock\":193},{\"id\":900000052,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1253,\"appearanceName\":\"Flaschengrün\",\"appearanceColorValue\":\"#29573C\",\"sizeId\":6,\"sizeName\":\"XXL\",\"sku\":\"900000005-P20A1253S6\",\"deprecatedSku\":\"P900000005A1253S6\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000010,900000011],\"stock\":83},{\"id\":900000053,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1253,\"appearanceName\":\"Flaschengrün\",\"appearanceColorValue\":\"#29573C\",\"sizeId\":38,\"sizeName\":\"3XL\",\"sku\":\"900000005-P20A1253S38\",\"deprecatedSku\":\"P900000005A1253S38\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000010,900000011],\"stock\":26},{\"id\":900000054,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1253,\"appearanceName\":\"Flaschengrün\",\"appearanceColorValue\":\"#29573C\",\"sizeId\":94,\"sizeName\":\"4XL\",\"sku\":\"900000005-P20A1253S94\",\"deprecatedSku\":\"P900000005A1253S94\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000010,900000011],\"stock\":6},{\"id\":900000055,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1253,\"appearanceName\":\"Flaschengrün\",\"appearanceColorValue\":\"#29573C\",\"sizeId\":102,\"sizeName\":\"5XL\",\"sku\":\"900000005-P20A1253S102\",\"deprecatedSku\":\"P900000005A1253S102\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000010,900000011],\"stock\":125},{\"id\":900000056,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1254,\"appearanceName\":\"Grau meliert\",\"appearanceColorValue\":\"#BEBEBE\",\"sizeId\":1,\"sizeName\":\"XS\",\"sku\":\"900000005-P20A1254S1\",\"deprecatedSku\":\"P900000005A1254S1\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000012,900000013],\"stock\":32},{\"id\":900000057,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1254,\"appearanceName\":\"Grau meliert\",\"appearanceColorValue\":\"#BEBEBE\",\"sizeId\":2,\"sizeName\":\"S\",\"sku\":\"900000005-P20A1254S2\",\"deprecatedSku\":\"P900000005A1254S2\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000012,900000013],\"stock\":261},{\"id\":900000058,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1254,\"appearanceName\":\"Grau meliert\",\"appearanceColorValue\":\"#BEBEBE\",\"sizeId\":3,\"sizeName\":\"M\",\"sku\":\"900000005-P20A1254S3\",\"deprecatedSku\":\"P900000005A1254S3\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000012,900000013],\"stock\":875},{\"id\":900000059,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1254,\"appearanceName\":\"Grau meliert\",\"appearanceColorValue\":\"#BEBEBE\",\"sizeId\":4,\"sizeName\":\"L\",\"sku\":\"900000005-P20A1254S4\",\"deprecatedSku\":\"P900000005A1254S4\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000012,900000013],\"stock\":3173},{\"id\":900000060,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1254,\"appearanceName\":\"Grau meliert\",\"appearanceColorValue\":\"#BEBEBE\",\"sizeId\":5,\"sizeName\":\"XL\",\"sku\":\"900000005-P20A1254S5\",\"deprecatedSku\":\"P900000005A1254S5\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000012,900000013],\"stock\":1261},{\"id\":900000061,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1254,\"appearanceName\":\"Grau meliert\",\"appearanceColorValue\":\"#BEBEBE\",\"sizeId\":6,\"sizeName\":\"XXL\",\"sku\":\"900000005-P20A1254S6\",\"deprecatedSku\":\"P900000005A1254S6\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000012,900000013],\"stock\":700},{\"id\":900000062,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1254,\"appearanceName\":\"Grau meliert\",\"appearanceColorValue\":\"#BEBEBE\",\"sizeId\":38,\"sizeName\":\"3XL\",\"sku\":\"900000005-P20A1254S38\",\"deprecatedSku\":\"P900000005A1254S38\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000012,900000013],\"stock\":604},{\"id\":900000063,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1254,\"appearanceName\":\"Grau meliert\",\"appearanceColorValue\":\"#BEBEBE\",\"sizeId\":94,\"sizeName\":\"4XL\",\"sku\":\"900000005-P20A1254S94\",\"deprecatedSku\":\"P900000005A1254S94\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000012,900000013],\"stock\":103},{\"id\":900000064,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1254,\"appearanceName\":\"Grau meliert\",\"appearanceColorValue\":\"#BEBEBE\",\"sizeId\":102,\"sizeName\":\"5XL\",\"sku\":\"900000005-P20A1254S102\",\"deprecatedSku\":\"P900000005A1254S102\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000012,900000013],\"stock\":62},{\"id\":900000065,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1274,\"appearanceName\":\"Khaki\",\"appearanceColorValue\":\"#5B5F38\",\"sizeId\":1,\"sizeName\":\"XS\",\"sku\":\"900000005-P20A1274S1\",\"deprecatedSku\":\"P900000005A1274S1\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000014,900000015],\"stock\":17},{\"id\":900000066,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1274,\"appearanceName\":\"Khaki\",\"appearanceColorValue\":\"#5B5F38\",\"sizeId\":2,\"sizeName\":\"S\",\"sku\":\"900000005-P20A1274S2\",\"deprecatedSku\":\"P900000005A1274S2\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000014,900000015],\"stock\":146},{\"id\":900000067,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1274,\"appearanceName\":\"Khaki\",\"appearanceColorValue\":\"#5B5F38\",\"sizeId\":3,\"sizeName\":\"M\",\"sku\":\"900000005-P20A1274S3\",\"deprecatedSku\":\"P900000005A1274S3\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000014,900000015],\"stock\":381},{\"id\":900000068,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1274,\"appearanceName\":\"Khaki\",\"appearanceColorValue\":\"#5B5F38\",\"sizeId\":4,\"sizeName\":\"L\",\"sku\":\"900000005-P20A1274S4\",\"deprecatedSku\":\"P900000005A1274S4\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000014,900000015],\"stock\":1468},{\"id\":900000069,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1274,\"appearanceName\":\"Khaki\",\"appearanceColorValue\":\"#5B5F38\",\"sizeId\":5,\"sizeName\":\"XL\",\"sku\":\"900000005-P20A1274S5\",\"deprecatedSku\":\"P900000005A1274S5\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000014,900000015],\"stock\":786},{\"id\":900000070,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1274,\"appearanceName\":\"Khaki\",\"appearanceColorValue\":\"#5B5F38\",\"sizeId\":6,\"sizeName\":\"XXL\",\"sku\":\"900000005-P20A1274S6\",\"deprecatedSku\":\"P900000005A1274S6\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000014,900000015],\"stock\":611},{\"id\":900000071,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1274,\"appearanceName\":\"Khaki\",\"appearanceColorValue\":\"#5B5F38\",\"sizeId\":38,\"sizeName\":\"3XL\",\"sku\":\"900000005-P20A1274S38\",\"deprecatedSku\":\"P900000005A1274S38\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000014,900000015],\"stock\":62},{\"id\":900000072,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1274,\"appearanceName\":\"Khaki\",\"appearanceColorValue\":\"#5B5F38\",\"sizeId\":94,\"sizeName\":\"4XL\",\"sku\":\"900000005-P20A1274S94\",\"deprecatedSku\":\"P900000005A1274S94\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000014,900000015],\"stock\":0},{\"id\":900000073,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1274,\"appearanceName\":\"Khaki\",\"appearanceColorValue\":\"#5B5F38\",\"sizeId\":102,\"sizeName\":\"5XL\",\"sku\":\"900000005-P20A1274S102\",\"deprecatedSku\":\"P900000005A1274S102\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000014,900000015],\"stock\":65},{\"id\":900000074,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1269,\"appearanceName\":\"Navy\",\"appearanceColorValue\":\"#2E303B\",\"sizeId\":1,\"sizeName\":\"XS\",\"sku\":\"900000005-P20A1269S1\",\"deprecatedSku\":\"P900000005A1269S1\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000016,900000017],\"stock\":0},{\"id\":900000075,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1269,\"appearanceName\":\"Navy\",\"appearanceColorValue\":\"#2E303B\",\"sizeId\":2,\"sizeName\":\"S\",\"sku\":\"900000005-P20A1269S2\",\"deprecatedSku\":\"P900000005A1269S2\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000016,900000017],\"stock\":694},{\"id\":900000076,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1269,\"appearanceName\":\"Navy\",\"appearanceColorValue\":\"#2E303B\",\"sizeId\":3,\"sizeName\":\"M\",\"sku\":\"900000005-P20A1269S3\",\"deprecatedSku\":\"P900000005A1269S3\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000016,900000017],\"stock\":721},{\"id\":900000077,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1269,\"appearanceName\":\"Navy\",\"appearanceColorValue\":\"#2E303B\",\"sizeId\":4,\"sizeName\":\"L\",\"sku\":\"900000005-P20A1269S4\",\"deprecatedSku\":\"P900000005A1269S4\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000016,900000017],\"stock\":1600},{\"id\":900000078,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1269,\"appearanceName\":\"Navy\",\"appearanceColorValue\":\"#2E303B\",\"sizeId\":5,\"sizeName\":\"XL\",\"sku\":\"900000005-P20A1269S5\",\"deprecatedSku\":\"P900000005A1269S5\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000016,900000017],\"stock\":2011},{\"id\":900000079,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1269,\"appearanceName\":\"Navy\",\"appearanceColorValue\":\"#2E303B\",\"sizeId\":6,\"sizeName\":\"XXL\",\"sku\":\"900000005-P20A1269S6\",\"deprecatedSku\":\"P900000005A1269S6\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000016,900000017],\"stock\":811},{\"id\":900000080,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1269,\"appearanceName\":\"Navy\",\"appearanceColorValue\":\"#2E303B\",\"sizeId\":38,\"sizeName\":\"3XL\",\"sku\":\"900000005-P20A1269S38\",\"deprecatedSku\":\"P900000005A1269S38\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000016,900000017],\"stock\":471},{\"id\":900000081,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1269,\"appearanceName\":\"Navy\",\"appearanceColorValue\":\"#2E303B\",\"sizeId\":94,\"sizeName\":\"4XL\",\"sku\":\"900000005-P20A1269S94\",\"deprecatedSku\":\"P900000005A1269S94\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000016,900000017],\"stock\":105},{\"id\":900000082,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1269,\"appearanceName\":\"Navy\",\"appearanceColorValue\":\"#2E303B\",\"sizeId\":102,\"sizeName\":\"5XL\",\"sku\":\"900000005-P20A1269S102\",\"deprecatedSku\":\"P900000005A1269S102\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000016,900000017],\"stock\":549},{\"id\":900000083,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1265,\"appearanceName\":\"Rot\",\"appearanceColorValue\":\"#BB1E1E\",\"sizeId\":1,\"sizeName\":\"XS\",\"sku\":\"900000005-P20A1265S1\",\"deprecatedSku\":\"P900000005A1265S1\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000018,900000019],\"stock\":23},{\"id\":900000084,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1265,\"appearanceName\":\"Rot\",\"appearanceColorValue\":\"#BB1E1E\",\"sizeId\":2,\"sizeName\":\"S\",\"sku\":\"900000005-P20A1265S2\",\"deprecatedSku\":\"P900000005A1265S2\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000018,900000019],\"stock\":33},{\"id\":900000085,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1265,\"appearanceName\":\"Rot\",\"appearanceColorValue\":\"#BB1E1E\",\"sizeId\":3,\"sizeName\":\"M\",\"sku\":\"900000005-P20A1265S3\",\"deprecatedSku\":\"P900000005A1265S3\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000018,900000019],\"stock\":57},{\"id\":900000086,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1265,\"appearanceName\":\"Rot\",\"appearanceColorValue\":\"#BB1E1E\",\"sizeId\":4,\"sizeName\":\"L\",\"sku\":\"900000005-P20A1265S4\",\"deprecatedSku\":\"P900000005A1265S4\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000018,900000019],\"stock\":286},{\"id\":900000087,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1265,\"appearanceName\":\"Rot\",\"appearanceColorValue\":\"#BB1E1E\",\"sizeId\":5,\"sizeName\":\"XL\",\"sku\":\"900000005-P20A1265S5\",\"deprecatedSku\":\"P900000005A1265S5\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000018,900000019],\"stock\":568},{\"id\":900000088,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1265,\"appearanceName\":\"Rot\",\"appearanceColorValue\":\"#BB1E1E\",\"sizeId\":6,\"sizeName\":\"XXL\",\"sku\":\"900000005-P20A1265S6\",\"deprecatedSku\":\"P900000005A1265S6\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000018,900000019],\"stock\":243},{\"id\":900000089,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1265,\"appearanceName\":\"Rot\",\"appearanceColorValue\":\"#BB1E1E\",\"sizeId\":38,\"sizeName\":\"3XL\",\"sku\":\"900000005-P20A1265S38\",\"deprecatedSku\":\"P900000005A1265S38\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000018,900000019],\"stock\":17},{\"id\":900000090,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1265,\"appearanceName\":\"Rot\",\"appearanceColorValue\":\"#BB1E1E\",\"sizeId\":94,\"sizeName\":\"4XL\",\"sku\":\"900000005-P20A1265S94\",\"deprecatedSku\":\"P900000005A1265S94\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000018,900000019],\"stock\":91},{\"id\":900000091,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1265,\"appearanceName\":\"Rot\",\"appearanceColorValue\":\"#BB1E1E\",\"sizeId\":102,\"sizeName\":\"5XL\",\"sku\":\"900000005-P20A1265S102\",\"deprecatedSku\":\"P900000005A1265S102\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000018,900000019],\"stock\":0},{\"id\":900000092,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1278,\"appearanceName\":\"Royalblau\",\"appearanceColorValue\":\"#1F2E7F\",\"sizeId\":1,\"sizeName\":\"XS\",\"sku\":\"900000005-P20A1278S1\",\"deprecatedSku\":\"P900000005A1278S1\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000020],\"stock\":27},{\"id\":900000093,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1278,\"appearanceName\":\"Royalblau\",\"appearanceColorValue\":\"#1F2E7F\",\"sizeId\":2,\"sizeName\":\"S\",\"sku\":\"900000005-P20A1278S2\",\"deprecatedSku\":\"P900000005A1278S2\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000020],\"stock\":344},{\"id\":900000094,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1278,\"appearanceName\":\"Royalblau\",\"appearanceColorValue\":\"#1F2E7F\",\"sizeId\":3,\"sizeName\":\"M\",\"sku\":\"900000005-P20A1278S3\",\"deprecatedSku\":\"P900000005A1278S3\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000020],\"stock\":603},{\"id\":900000095,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1278,\"appearanceName\":\"Royalblau\",\"appearanceColorValue\":\"#1F2E7F\",\"sizeId\":4,\"sizeName\":\"L\",\"sku\":\"900000005-P20A1278S4\",\"deprecatedSku\":\"P900000005A1278S4\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000020],\"stock\":531},{\"id\":900000096,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1278,\"appearanceName\":\"Royalblau\",\"appearanceColorValue\":\"#1F2E7F\",\"sizeId\":5,\"sizeName\":\"XL\",\"sku\":\"900000005-P20A1278S5\",\"deprecatedSku\":\"P900000005A1278S5\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000020],\"stock\":434},{\"id\":900000097,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1278,\"appearanceName\":\"Royalblau\",\"appearanceColorValue\":\"#1F2E7F\",\"sizeId\":6,\"sizeName\":\"XXL\",\"sku\":\"900000005-P20A1278S6\",\"deprecatedSku\":\"P900000005A1278S6\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000020],\"stock\":215},{\"id\":900000098,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1278,\"appearanceName\":\"Royalblau\",\"appearanceColorValue\":\"#1F2E7F\",\"sizeId\":38,\"sizeName\":\"3XL\",\"sku\":\"900000005-P20A1278S38\",\"deprecatedSku\":\"P900000005A1278S38\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000020],\"stock\":82},{\"id\":900000099,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1278,\"appearanceName\":\"Royalblau\",\"appearanceColorValue\":\"#1F2E7F\",\"sizeId\":94,\"sizeName\":\"4XL\",\"sku\":\"900000005-P20A1278S94\",\"deprecatedSku\":\"P900000005A1278S94\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000020],\"stock\":28},{\"id\":900000100,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1278,\"appearanceName\":\"Royalblau\",\"appearanceColorValue\":\"#1F2E7F\",\"sizeId\":102,\"sizeName\":\"5XL\",\"sku\":\"900000005-P20A1278S102\",\"deprecatedSku\":\"P900000005A1278S102\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000020],\"stock\":76},{\"id\":900000101,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1247,\"appearanceName\":\"Taupe\",\"appearanceColorValue\":\"#B1A5A0\",\"sizeId\":1,\"sizeName\":\"XS\",\"sku\":\"900000005-P20A1247S1\",\"deprecatedSku\":\"P900000005A1247S1\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000021,900000022],\"stock\":27},{\"id\":900000102,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1247,\"appearanceName\":\"Taupe\",\"appearanceColorValue\":\"#B1A5A0\",\"sizeId\":2,\"sizeName\":\"S\",\"sku\":\"900000005-P20A1247S2\",\"deprecatedSku\":\"P900000005A1247S2\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000021,900000022],\"stock\":68},{\"id\":900000103,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1247,\"appearanceName\":\"Taupe\",\"appearanceColorValue\":\"#B1A5A0\",\"sizeId\":3,\"sizeName\":\"M\",\"sku\":\"900000005-P20A1247S3\",\"deprecatedSku\":\"P900000005A1247S3\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000021,900000022],\"stock\":130},{\"id\":900000104,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1247,\"appearanceName\":\"Taupe\",\"appearanceColorValue\":\"#B1A5A0\",\"sizeId\":4,\"sizeName\":\"L\",\"sku\":\"900000005-P20A1247S4\",\"deprecatedSku\":\"P900000005A1247S4\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000021,900000022],\"stock\":49},{\"id\":900000105,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1247,\"appearanceName\":\"Taupe\",\"appearanceColorValue\":\"#B1A5A0\",\"sizeId\":5,\"sizeName\":\"XL\",\"sku\":\"900000005-P20A1247S5\",\"deprecatedSku\":\"P900000005A1247S5\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000021,900000022],\"stock\":64},{\"id\":900000106,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1247,\"appearanceName\":\"Taupe\",\"appearanceColorValue\":\"#B1A5A0\",\"sizeId\":6,\"sizeName\":\"XXL\",\"sku\":\"900000005-P20A1247S6\",\"deprecatedSku\":\"P900000005A1247S6\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000021,900000022],\"stock\":58},{\"id\":900000107,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1247,\"appearanceName\":\"Taupe\",\"appearanceColorValue\":\"#B1A5A0\",\"sizeId\":38,\"sizeName\":\"3XL\",\"sku\":\"900000005-P20A1247S38\",\"deprecatedSku\":\"P900000005A1247S38\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000021,900000022],\"stock\":0},{\"id\":900000108,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1247,\"appearanceName\":\"Taupe\",\"appearanceColorValue\":\"#B1A5A0\",\"sizeId\":94,\"sizeName\":\"4XL\",\"sku\":\"900000005-P20A1247S94\",\"deprecatedSku\":\"P900000005A1247S94\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000021,900000022],\"stock\":31},{\"id\":900000109,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1247,\"appearanceName\":\"Taupe\",\"appearanceColorValue\":\"#B1A5A0\",\"sizeId\":102,\"sizeName\":\"5XL\",\"sku\":\"900000005-P20A1247S102\",\"deprecatedSku\":\"P900000005A1247S102\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000021,900000022],\"stock\":107},{\"id\":900000110,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"appearanceColorValue\":\"#FFFFFF\",\"sizeId\":1,\"sizeName\":\"XS\",\"sku\":\"900000005-P20A1S1\",\"deprecatedSku\":\"P900000005A1S1\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000023,900000024],\"stock\":63},{\"id\":900000111,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"appearanceColorValue\":\"#FFFFFF\",\"sizeId\":2,\"sizeName\":\"S\",\"sku\":\"900000005-P20A1S2\",\"deprecatedSku\":\"P900000005A1S2\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000023,900000024],\"stock\":488},{\"id\":900000112,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"appearanceColorValue\":\"#FFFFFF\",\"sizeId\":3,\"sizeName\":\"M\",\"sku\":\"900000005-P20A1S3\",\"deprecatedSku\":\"P900000005A1S3\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000023,900000024],\"stock\":293},{\"id\":900000113,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"appearanceColorValue\":\"#FFFFFF\",\"sizeId\":4,\"sizeName\":\"L\",\"sku\":\"900000005-P20A1S4\",\"deprecatedSku\":\"P900000005A1S4\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000023,900000024],\"stock\":531},{\"id\":900000114,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"appearanceColorValue\":\"#FFFFFF\",\"sizeId\":5,\"sizeName\":\"XL\",\"sku\":\"900000005-P20A1S5\",\"deprecatedSku\":\"P900000005A1S5\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000023,900000024],\"stock\":320},{\"id\":900000115,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"appearanceColorValue\":\"#FFFFFF\",\"sizeId\":6,\"sizeName\":\"XXL\",\"sku\":\"900000005-P20A1S6\",\"deprecatedSku\":\"P900000005A1S6\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000023,900000024],\"stock\":94},{\"id\":900000116,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"appearanceColorValue\":\"#FFFFFF\",\"sizeId\":38,\"sizeName\":\"3XL\",\"sku\":\"900000005-P20A1S38\",\"deprecatedSku\":\"P900000005A1S38\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000023,900000024],\"stock\":181},{\"id\":900000117,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"appearanceColorValue\":\"#FFFFFF\",\"sizeId\":94,\"sizeName\":\"4XL\",\"sku\":\"900000005-P20A1S94\",\"deprecatedSku\":\"P900000005A1S94\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000023,900000024],\"stock\":203},{\"id\":900000118,\"productTypeId\":20,\"productTypeName\":\"Männer Premium Hoodie\",\"productId\":900000005,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"appearanceColorValue\":\"#FFFFFF\",\"sizeId\":102,\"sizeName\":\"5XL\",\"sku\":\"900000005-P20A1S102\",\"deprecatedSku\":\"P900000005A1S102\",\"d2cPrice\":124.6,\"b2bPrice\":25.6,\"imageIds\":[900000023,900000024],\"stock\":141}],\"images\":[{\"id\":900000005,\"productId\":900000005,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000005\"},{\"id\":900000006,\"productId\":900000005,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000006\"},{\"id\":900000007,\"productId\":900000005,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000007\"},{\"id\":900000008,\"productId\":900000005,\"appearanceId\":1264,\"appearanceName\":\"Burgunderrot\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000008\"},{\"id\":900000009,\"productId\":900000005,\"appearanceId\":1264,\"appearanceName\":\"Burgunderrot\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000009\"},{\"id\":900000018,\"productId\":900000005,\"appearanceId\":1265,\"appearanceName\":\"Rot\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000010\"},{\"id\":900000019,\"productId\":900000005,\"appearanceId\":1265,\"appearanceName\":\"Rot\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000011\"},{\"id\":900000016,\"productId\":900000005,\"appearanceId\":1269,\"appearanceName\":\"Navy\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000012\"},{\"id\":900000017,\"productId\":900000005,\"appearanceId\":1269,\"appearanceName\":\"Navy\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000013\"},{\"id\":900000014,\"productId\":900000005,\"appearanceId\":1274,\"appearanceName\":\"Khaki\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000014\"},{\"id\":900000015,\"productId\":900000005,\"appearanceId\":1274,\"appearanceName\":\"Khaki\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000015\"},{\"id\":900000020,\"productId\":900000005,\"appearanceId\":1278,\"appearanceName\":\"Royalblau\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000016\"},{\"id\":900000023,\"productId\":900000005,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000017\"},{\"id\":900000024,\"productId\":900000005,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000018\"},{\"id\":900000021,\"productId\":900000005,\"appearanceId\":1247,\"appearanceName\":\"Taupe\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000019\"},{\"id\":900000022,\"productId\":900000005,\"appearanceId\":1247,\"appearanceName\":\"Taupe\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000020\"},{\"id\":900000012,\"productId\":900000005,\"appearanceId\":1254,\"appearanceName\":\"Grau meliert\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000021\"},{\"id\":900000013,\"productId\":900000005,\"appearanceId\":1254,\"appearanceName\":\"Grau meliert\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000022\"},{\"id\":900000010,\"productId\":900000005,\"appearanceId\":1253,\"appearanceName\":\"Flaschengrün\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000023\"},{\"id\":900000011,\"productId\":900000005,\"appearanceId\":1253,\"appearanceName\":\"Flaschengrün\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000024\"}]},{\"id\":900000006,\"title\":\"title 900000006\",\"description\":\"description 900000004\",\"variants\":[{\"id\":900000119,\"productTypeId\":141,\"productTypeName\":\"Kochschürze\",\"productId\":900000006,\"appearanceId\":4,\"appearanceName\":\"Navy\",\"appearanceColorValue\":\"#00224C\",\"sizeId\":29,\"sizeName\":\"One size\",\"sku\":\"900000006-P141A4S29\",\"deprecatedSku\":\"P900000006A4S29\",\"d2cPrice\":99,\"b2bPrice\":11.36,\"imageIds\":[900000025,900000026,900000027,900000028],\"stock\":4110},{\"id\":900000120,\"productTypeId\":141,\"productTypeName\":\"Kochschürze\",\"productId\":900000006,\"appearanceId\":22,\"appearanceName\":\"Bordeaux\",\"appearanceColorValue\":\"#750033\",\"sizeId\":29,\"sizeName\":\"One size\",\"sku\":\"900000006-P141A22S29\",\"deprecatedSku\":\"P900000006A22S29\",\"d2cPrice\":99,\"b2bPrice\":11.36,\"imageIds\":[900000029,900000030,900000031,900000032],\"stock\":4360},{\"id\":900000121,\"productTypeId\":141,\"productTypeName\":\"Kochschürze\",\"productId\":900000006,\"appearanceId\":33,\"appearanceName\":\"Grau\",\"appearanceColorValue\":\"#757575\",\"sizeId\":29,\"sizeName\":\"One size\",\"sku\":\"900000006-P141A33S29\",\"deprecatedSku\":\"P900000006A33S29\",\"d2cPrice\":99,\"b2bPrice\":11.36,\"imageIds\":[900000033,900000034,900000035,900000036],\"stock\":3522},{\"id\":900000122,\"productTypeId\":141,\"productTypeName\":\"Kochschürze\",\"productId\":900000006,\"appearanceId\":8,\"appearanceName\":\"Grün\",\"appearanceColorValue\":\"#07462C\",\"sizeId\":29,\"sizeName\":\"One size\",\"sku\":\"900000006-P141A8S29\",\"deprecatedSku\":\"P900000006A8S29\",\"d2cPrice\":99,\"b2bPrice\":11.36,\"imageIds\":[900000037,900000038,900000039,900000040],\"stock\":2704},{\"id\":900000123,\"productTypeId\":141,\"productTypeName\":\"Kochschürze\",\"productId\":900000006,\"appearanceId\":5,\"appearanceName\":\"Rot\",\"appearanceColorValue\":\"#F51E30\",\"sizeId\":29,\"sizeName\":\"One size\",\"sku\":\"900000006-P141A5S29\",\"deprecatedSku\":\"P900000006A5S29\",\"d2cPrice\":99,\"b2bPrice\":11.36,\"imageIds\":[900000041,900000042,900000043,900000044],\"stock\":1458},{\"id\":900000124,\"productTypeId\":141,\"productTypeName\":\"Kochschürze\",\"productId\":900000006,\"appearanceId\":17,\"appearanceName\":\"Royalblau\",\"appearanceColorValue\":\"#3450B5\",\"sizeId\":29,\"sizeName\":\"One size\",\"sku\":\"900000006-P141A17S29\",\"deprecatedSku\":\"P900000006A17S29\",\"d2cPrice\":99,\"b2bPrice\":11.36,\"imageIds\":[900000045,900000046,900000047,900000048],\"stock\":1360},{\"id\":900000125,\"productTypeId\":141,\"productTypeName\":\"Kochschürze\",\"productId\":900000006,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"appearanceColorValue\":\"#000000\",\"sizeId\":29,\"sizeName\":\"One size\",\"sku\":\"900000006-P141A2S29\",\"deprecatedSku\":\"P900000006A2S29\",\"d2cPrice\":99,\"b2bPrice\":11.36,\"imageIds\":[900000049,900000050,900000051],\"stock\":3562},{\"id\":900000126,\"productTypeId\":141,\"productTypeName\":\"Kochschürze\",\"productId\":900000006,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"appearanceColorValue\":\"#FFFFFF\",\"sizeId\":29,\"sizeName\":\"One size\",\"sku\":\"900000006-P141A1S29\",\"deprecatedSku\":\"P900000006A1S29\",\"d2cPrice\":99,\"b2bPrice\":11.36,\"imageIds\":[900000052,900000053,900000054,900000055],\"stock\":1265}],\"images\":[{\"id\":900000052,\"productId\":900000006,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000025\"},{\"id\":900000053,\"productId\":900000006,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000026\"},{\"id\":900000054,\"productId\":900000006,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000027\"},{\"id\":900000055,\"productId\":900000006,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000028\"},{\"id\":900000049,\"productId\":900000006,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000029\"},{\"id\":900000050,\"productId\":900000006,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000030\"},{\"id\":900000051,\"productId\":900000006,\"appearanceId\":2,\"appearanceName\":\"Schwarz\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000031\"},{\"id\":900000041,\"productId\":900000006,\"appearanceId\":5,\"appearanceName\":\"Rot\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000032\"},{\"id\":900000042,\"productId\":900000006,\"appearanceId\":5,\"appearanceName\":\"Rot\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000033\"},{\"id\":900000043,\"productId\":900000006,\"appearanceId\":5,\"appearanceName\":\"Rot\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000034\"},{\"id\":900000044,\"productId\":900000006,\"appearanceId\":5,\"appearanceName\":\"Rot\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000035\"},{\"id\":900000025,\"productId\":900000006,\"appearanceId\":4,\"appearanceName\":\"Navy\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000036\"},{\"id\":900000026,\"productId\":900000006,\"appearanceId\":4,\"appearanceName\":\"Navy\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000037\"},{\"id\":900000027,\"productId\":900000006,\"appearanceId\":4,\"appearanceName\":\"Navy\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000038\"},{\"id\":900000028,\"productId\":900000006,\"appearanceId\":4,\"appearanceName\":\"Navy\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000039\"},{\"id\":900000045,\"productId\":900000006,\"appearanceId\":17,\"appearanceName\":\"Royalblau\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000040\"},{\"id\":900000046,\"productId\":900000006,\"appearanceId\":17,\"appearanceName\":\"Royalblau\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000041\"},{\"id\":900000047,\"productId\":900000006,\"appearanceId\":17,\"appearanceName\":\"Royalblau\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000042\"},{\"id\":900000048,\"productId\":900000006,\"appearanceId\":17,\"appearanceName\":\"Royalblau\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000043\"},{\"id\":900000037,\"productId\":900000006,\"appearanceId\":8,\"appearanceName\":\"Grün\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000044\"},{\"id\":900000038,\"productId\":900000006,\"appearanceId\":8,\"appearanceName\":\"Grün\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000045\"},{\"id\":900000039,\"productId\":900000006,\"appearanceId\":8,\"appearanceName\":\"Grün\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000046\"},{\"id\":900000040,\"productId\":900000006,\"appearanceId\":8,\"appearanceName\":\"Grün\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000047\"},{\"id\":900000029,\"productId\":900000006,\"appearanceId\":22,\"appearanceName\":\"Bordeaux\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000048\"},{\"id\":900000030,\"productId\":900000006,\"appearanceId\":22,\"appearanceName\":\"Bordeaux\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000049\"},{\"id\":900000031,\"productId\":900000006,\"appearanceId\":22,\"appearanceName\":\"Bordeaux\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000050\"},{\"id\":900000032,\"productId\":900000006,\"appearanceId\":22,\"appearanceName\":\"Bordeaux\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000051\"},{\"id\":900000033,\"productId\":900000006,\"appearanceId\":33,\"appearanceName\":\"Grau\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000052\"},{\"id\":900000034,\"productId\":900000006,\"appearanceId\":33,\"appearanceName\":\"Grau\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000053\"},{\"id\":900000035,\"productId\":900000006,\"appearanceId\":33,\"appearanceName\":\"Grau\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000054\"},{\"id\":900000036,\"productId\":900000006,\"appearanceId\":33,\"appearanceName\":\"Grau\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000055\"}]},{\"id\":900000007,\"title\":\"title 900000007\",\"description\":\"description 900000004\",\"variants\":[{\"id\":900000127,\"productTypeId\":141,\"productTypeName\":\"Kochschürze\",\"productId\":900000007,\"appearanceId\":4,\"appearanceName\":\"Navy\",\"appearanceColorValue\":\"#00224C\",\"sizeId\":29,\"sizeName\":\"One size\",\"sku\":\"900000007-P141A4S29\",\"deprecatedSku\":\"P900000007A4S29\",\"d2cPrice\":11.36,\"b2bPrice\":11.36,\"imageIds\":[900000056],\"stock\":4110}],\"images\":[{\"id\":900000056,\"productId\":900000007,\"appearanceId\":4,\"appearanceName\":\"Navy\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000056\"}]},{\"id\":900000008,\"title\":\"title 900000008\",\"description\":\"description 900000005\",\"variants\":[{\"id\":900000128,\"productTypeId\":2429,\"productTypeName\":\"MiniFeet® Frosch Torge\",\"productId\":900000008,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"appearanceColorValue\":\"#FFFFFF\",\"sizeId\":29,\"sizeName\":\"One size\",\"sku\":\"900000008-P2429A1S29\",\"deprecatedSku\":\"P900000008A1S29\",\"d2cPrice\":15.67,\"b2bPrice\":15.67,\"imageIds\":[900000057,900000058,900000059],\"stock\":140},{\"id\":900000129,\"productTypeId\":2429,\"productTypeName\":\"MiniFeet® Frosch Torge\",\"productId\":900000008,\"appearanceId\":305,\"appearanceName\":\"\",\"appearanceColorValue\":\"\",\"sizeId\":29,\"sizeName\":\"One size\",\"sku\":\"900000008-P2429A305S29\",\"deprecatedSku\":\"P900000008A305S29\",\"d2cPrice\":15.67,\"b2bPrice\":15.67,\"imageIds\":[900000060,900000061,900000062],\"stock\":0},{\"id\":900000130,\"productTypeId\":2429,\"productTypeName\":\"MiniFeet® Frosch Torge\",\"productId\":900000008,\"appearanceId\":349,\"appearanceName\":\"Pink\",\"appearanceColorValue\":\"#FB4E81\",\"sizeId\":29,\"sizeName\":\"One size\",\"sku\":\"900000008-P2429A349S29\",\"deprecatedSku\":\"P900000008A349S29\",\"d2cPrice\":15.67,\"b2bPrice\":15.67,\"imageIds\":[900000063,900000064,900000065],\"stock\":52}],\"images\":[{\"id\":900000057,\"productId\":900000008,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000057\"},{\"id\":900000058,\"productId\":900000008,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000058\"},{\"id\":900000059,\"productId\":900000008,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000059\"},{\"id\":900000063,\"productId\":900000008,\"appearanceId\":349,\"appearanceName\":\"Pink\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000060\"},{\"id\":900000064,\"productId\":900000008,\"appearanceId\":349,\"appearanceName\":\"Pink\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000061\"},{\"id\":900000065,\"productId\":900000008,\"appearanceId\":349,\"appearanceName\":\"Pink\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000062\"},{\"id\":900000060,\"productId\":900000008,\"appearanceId\":305,\"appearanceName\":\"\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000063\"},{\"id\":900000061,\"productId\":900000008,\"appearanceId\":305,\"appearanceName\":\"\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000064\"},{\"id\":900000062,\"productId\":900000008,\"appearanceId\":305,\"appearanceName\":\"\",\"perspective\":\"front\",\"imageUrl\":\"https://example.invalid/fixture/900000065\"}]},{\"id\":900000009,\"title\":\"title 900000009\",\"description\":\"description 900000006\",\"variants\":[{\"id\":900000131,\"productTypeId\":3001,\"productTypeName\":\"Tennissocken\",\"productId\":900000009,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"appearanceColorValue\":\"#FFFFFF\",\"sizeId\":442,\"sizeName\":\"37-41\",\"sku\":\"900000009-P3001A1S442\",\"deprecatedSku\":\"P900000009A1S442\",\"d2cPrice\":13,\"b2bPrice\":12.43,\"imageIds\":[900000066,900000067],\"stock\":2158},{\"id\":900000132,\"productTypeId\":3001,\"productTypeName\":\"Tennissocken\",\"productId\":900000009,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"appearanceColorValue\":\"#FFFFFF\",\"sizeId\":443,\"sizeName\":\"42-46\",\"sku\":\"900000009-P3001A1S443\",\"deprecatedSku\":\"P900000009A1S443\",\"d2cPrice\":13,\"b2bPrice\":12.43,\"imageIds\":[900000066,900000067],\"stock\":2368}],\"images\":[{\"id\":900000066,\"productId\":900000009,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"perspective\":\"right\",\"imageUrl\":\"https://example.invalid/fixture/900000066\"},{\"id\":900000067,\"productId\":900000009,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"perspective\":\"right\",\"imageUrl\":\"https://example.invalid/fixture/900000067\"}]},{\"id\":900000010,\"title\":\"title 900000010\",\"description\":\"description 900000006\",\"variants\":[{\"id\":900000133,\"productTypeId\":3001,\"productTypeName\":\"Tennissocken\",\"productId\":900000010,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"appearanceColorValue\":\"#FFFFFF\",\"sizeId\":442,\"sizeName\":\"37-41\",\"sku\":\"900000010-P3001A1S442\",\"deprecatedSku\":\"P900000010A1S442\",\"d2cPrice\":13,\"b2bPrice\":12.43,\"imageIds\":[900000068,900000069],\"stock\":2158},{\"id\":900000134,\"productTypeId\":3001,\"productTypeName\":\"Tennissocken\",\"productId\":900000010,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"appearanceColorValue\":\"#FFFFFF\",\"sizeId\":443,\"sizeName\":\"42-46\",\"sku\":\"900000010-P3001A1S443\",\"deprecatedSku\":\"P900000010A1S443\",\"d2cPrice\":13,\"b2bPrice\":12.43,\"imageIds\":[900000068,900000069],\"stock\":2368}],\"images\":[{\"id\":900000068,\"productId\":900000010,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"perspective\":\"right\",\"imageUrl\":\"https://example.invalid/fixture/900000068\"},{\"id\":900000069,\"productId\":900000010,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"perspective\":\"right\",\"imageUrl\":\"https://example.invalid/fixture/900000069\"}]},{\"id\":900000011,\"title\":\"title 900000011\",\"description\":\"description 900000006\",\"variants\":[{\"id\":900000135,\"productTypeId\":3001,\"productTypeName\":\"Tennissocken\",\"productId\":900000011,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"appearanceColorValue\":\"#FFFFFF\",\"sizeId\":442,\"sizeName\":\"37-41\",\"sku\":\"900000011-P3001A1S442\",\"deprecatedSku\":\"P900000011A1S442\",\"d2cPrice\":13.99,\"b2bPrice\":12.43,\"imageIds\":[900000070,900000071],\"stock\":2158},{\"id\":900000136,\"productTypeId\":3001,\"productTypeName\":\"Tennissocken\",\"productId\":900000011,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"appearanceColorValue\":\"#FFFFFF\",\"sizeId\":443,\"sizeName\":\"42-46\",\"sku\":\"900000011-P3001A1S443\",\"deprecatedSku\":\"P900000011A1S443\",\"d2cPrice\":13.99,\"b2bPrice\":12.43,\"imageIds\":[900000070,900000071],\"stock\":2368}],\"images\":[{\"id\":900000070,\"productId\":900000011,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"perspective\":\"right\",\"imageUrl\":\"https://example.invalid/fixture/900000070\"},{\"id\":900000071,\"productId\":900000011,\"appearanceId\":1,\"appearanceName\":\"Weiß\",\"perspective\":\"right\",\"imageUrl\":\"https://example.invalid/fixture/900000071\"}]}],\"count\":23,\"limit\":10,\"offset\":0}"
+}

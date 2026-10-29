@@ -32,10 +32,10 @@
   "scripts": {
     "build": "medusa plugin:build",
     "dev": "medusa plugin:develop",
-    "test": "npm run build && node --test tests/provider.test.cjs tests/reconciliation.test.cjs tests/spreadconnect-product-import-global-options.test.cjs tests/stock-sync.test.cjs",
+    "test": "npm run build && node --test tests/*.test.cjs",
     "test:staging": "npm run build && node --test tests/spreadconnect-staging.contract.cjs",
     "prepublishOnly": "medusa plugin:build",
-    "test:integration": "npm run build && node --test tests/webhook-receipts.integration.cjs"
+    "test:coverage": "npm run build && node --test --experimental-test-coverage --test-coverage-include=\".medusa/server/src/**/*.js\" --test-coverage-include=\"src/admin/**/*.tsx\" tests/*.test.cjs"
   },
   "devDependencies": {
     "@medusajs/admin-sdk": "2.18.0",
@@ -53,6 +53,7 @@
     "prop-types": "^15.8.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
+    "react-test-renderer": "18.3.1",
     "spreadconnect-js-sdk": "^1.1.3",
     "ts-node": "^10.9.2",
     "typescript": "^5.6.2",

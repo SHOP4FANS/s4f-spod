@@ -24,8 +24,12 @@ export const reconcileSpreadconnectOrderPaymentWorkflow = createWorkflow(
   "reconcile-spreadconnect-order-payment",
   function (input: ReconcileSpreadconnectOrderInput) {
     const target = resolveReconciliationTargetStep(input);
-    const lock = transform({ target }, ({ target }) => ({
-      key: target.resolved ? spreadconnectOrderLockKey(target.order_id) : [],
+    const lockKey = transform({ target }, ({ target }) =>
+      target.resolved ? `spreadconnect:order-fulfillment:${target.order_id}` : [],
+    );
+
+    acquireLockStep({
+      key: lockKey,
       timeout: 30,
       ttl: 300,
       executeOnSubWorkflow: true,
@@ -40,9 +44,8 @@ export const reconcileSpreadconnectOrderPaymentWorkflow = createWorkflow(
       ({ prepared }) => prepared.eligible,
     ).then(() => submitPaidSpreadconnectOrderStep(prepared));
 
-    const storedSubmission = storeSpreadconnectSubmissionOnShippingMethodStep({
-      prepared,
-      submission,
+    releaseLockStep({
+      key: lockKey,
     });
 
     const releaseLockInput = transform({ target, storedSubmission }, ({ target }) => ({

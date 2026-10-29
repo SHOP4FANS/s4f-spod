@@ -1,0 +1,247 @@
+{
+  "sdk": {
+    "name": "spreadconnect-js-sdk",
+    "version": "1.1.3"
+  },
+  "baseUrl": "https://rest.spod-staging.com",
+  "capturedAt": "2026-10-27T11:47:16.094Z",
+  "documentation": "https://rest.spod-staging.com/docs/",
+  "anonymized": true,
+  "entries": [
+    {
+      "name": "articles.create",
+      "method": "POST",
+      "path": "/articles",
+      "status": 202,
+      "file": "articles.create.json"
+    },
+    {
+      "name": "articles.delete",
+      "method": "DELETE",
+      "path": "/articles/{articleId}",
+      "status": 200,
+      "file": "articles.delete.json"
+    },
+    {
+      "name": "articles.get",
+      "method": "GET",
+      "path": "/articles/{articleId}",
+      "status": 200,
+      "file": "articles.get.json"
+    },
+    {
+      "name": "articles.list",
+      "method": "GET",
+      "path": "/articles",
+      "status": 200,
+      "file": "articles.list.json",
+      "query": {
+        "limit": 10
+      }
+    },
+    {
+      "name": "authentication",
+      "method": "GET",
+      "path": "/authentication",
+      "sdk": "HttpClient.request (no public SDK wrapper)",
+      "status": 200,
+      "file": "authentication.json"
+    },
+    {
+      "name": "designs.upload",
+      "method": "POST",
+      "path": "/designs/upload",
+      "status": 200,
+      "file": "designs.upload.json"
+    },
+    {
+      "name": "orders.cancel",
+      "method": "POST",
+      "path": "/orders/{orderId}/cancel",
+      "status": 202,
+      "file": "orders.cancel.json"
+    },
+    {
+      "name": "orders.confirm",
+      "method": "POST",
+      "path": "/orders/{orderId}/confirm",
+      "status": 202,
+      "file": "orders.confirm.json"
+    },
+    {
+      "name": "orders.create",
+      "method": "POST",
+      "path": "/orders",
+      "status": 201,
+      "file": "orders.create.json"
+    },
+    {
+      "name": "orders.get",
+      "method": "GET",
+      "path": "/orders/{orderId}",
+      "status": 200,
+      "file": "orders.get.json"
+    },
+    {
+      "name": "orders.get_available_shipping_types",
+      "method": "GET",
+      "path": "/orders/{orderId}/shippingTypes",
+      "status": 200,
+      "file": "orders.get_available_shipping_types.json"
+    },
+    {
+      "name": "orders.get_shipments",
+      "method": "GET",
+      "path": "/orders/{orderId}/shipments",
+      "status": 200,
+      "file": "orders.get_shipments.json"
+    },
+    {
+      "name": "orders.set_shipping_type",
+      "method": "POST",
+      "path": "/orders/{orderId}/shippingType",
+      "status": 202,
+      "file": "orders.set_shipping_type.json"
+    },
+    {
+      "name": "orders.update",
+      "method": "PUT",
+      "path": "/orders/{orderId}",
+      "status": 201,
+      "file": "orders.update.json"
+    },
+    {
+      "name": "productTypes.get",
+      "method": "GET",
+      "path": "/productTypes/{productTypeId}",
+      "status": 200,
+      "file": "productTypes.get.json"
+    },
+    {
+      "name": "productTypes.get_categories_by_product_type",
+      "method": "GET",
+      "path": "/productTypes/{productTypeId}/categories",
+      "status": 200,
+      "file": "productTypes.get_categories_by_product_type.json"
+    },
+    {
+      "name": "productTypes.get_category_tree",
+      "method": "GET",
+      "path": "/productTypes/categories",
+      "status": 200,
+      "file": "productTypes.get_category_tree.json"
+    },
+    {
+      "name": "productTypes.get_design_hotspots",
+      "method": "GET",
+      "path": "/productTypes/{productTypeId}/hotspots/design/{designId}",
+      "status": 200,
+      "file": "productTypes.get_design_hotspots.json"
+    },
+    {
+      "name": "productTypes.get_previews",
+      "method": "POST",
+      "path": "/productTypes/{productTypeId}/previews",
+      "status": 200,
+      "file": "productTypes.get_previews.json"
+    },
+    {
+      "name": "productTypes.get_size_chart",
+      "method": "GET",
+      "path": "/productTypes/{productTypeId}/size-chart",
+      "status": 200,
+      "file": "productTypes.get_size_chart.json"
+    },
+    {
+      "name": "productTypes.get_views",
+      "method": "GET",
+      "path": "/productTypes/{productTypeId}/views",
+      "status": 200,
+      "file": "productTypes.get_views.json"
+    },
+    {
+      "name": "productTypes.list",
+      "method": "GET",
+      "path": "/productTypes",
+      "status": 200,
+      "file": "productTypes.list.json"
+    },
+    {
+      "name": "stocks.get",
+      "method": "GET",
+      "path": "/stock/{sku}",
+      "status": 200,
+      "file": "stocks.get.json"
+    },
+    {
+      "name": "stocks.get_by_productType",
+      "method": "GET",
+      "path": "/stock/productType/{productTypeId}",
+      "status": 200,
+      "file": "stocks.get_by_productType.json"
+    },
+    {
+      "name": "stocks.list",
+      "method": "GET",
+      "path": "/stock",
+      "status": 200,
+      "file": "stocks.list.json",
+      "query": {
+        "limit": 10
+      }
+    },
+    {
+      "name": "subscriptions.create",
+      "method": "POST",
+      "path": "/subscriptions",
+      "status": 201,
+      "file": "subscriptions.create.json"
+    },
+    {
+      "name": "subscriptions.delete",
+      "method": "DELETE",
+      "path": "/subscriptions/{subscriptionId}",
+      "status": 200,
+      "file": "subscriptions.delete.json"
+    },
+    {
+      "name": "subscriptions.list",
+      "method": "GET",
+      "path": "/subscriptions",
+      "status": 200,
+      "file": "subscriptions.list.json"
+    }
+  ],
+  "skipped": [
+    {
+      "method": "POST",
+      "path": "/orders/{orderId}/simulate/order-cancelled",
+      "operationId": "simulateOrderCancelledEvent",
+      "skip": "Webhook simulation excluded by request"
+    },
+    {
+      "method": "POST",
+      "path": "/orders/{orderId}/simulate/order-processed",
+      "operationId": "simulateOrderProcessedEvent",
+      "skip": "Webhook simulation excluded by request"
+    },
+    {
+      "method": "POST",
+      "path": "/orders/{orderId}/simulate/shipment-sent",
+      "operationId": "simulateShipmentSentEvent",
+      "skip": "Webhook simulation excluded by request"
+    }
+  ],
+  "cleanup": {
+    "order": "CANCELLED (verified)",
+    "article": "deleted",
+    "subscription": "deleted",
+    "design": "Retained; no design delete operation exists"
+  },
+  "notes": [
+    "GET /authentication uses the SDK HttpClient because the public Spreadconnect class has no wrapper.",
+    "stocks.list data.items keys are SKUs; these identifiers are mapped along with SKU values.",
+    "Public catalog IDs, product details, prices, counts, enum values and empty bodies remain unchanged.",
+    "GET shipments returned an empty array; no synthetic shipment was added."
+  ]
+}
