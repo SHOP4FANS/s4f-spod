@@ -8,26 +8,20 @@
     "experimentalDecorators": true,
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
-    "declaration": false,
+    "declaration": true,
     "sourceMap": false,
-    "inlineSourceMap": true,
+    "inlineSourceMap": false,
     "outDir": "./.medusa/server",
     "rootDir": "./",
     "jsx": "react-jsx",
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
     "checkJs": false,
-    "strictNullChecks": true,
+    "strictNullChecks": true
   },
   "ts-node": {
-    "swc": true,
+    "swc": true
   },
   "include": ["**/*", ".medusa/types/*"],
-  "exclude": [
-    "node_modules",
-    ".medusa/server",
-    ".medusa/admin",
-    "src/admin",
-    ".cache",
-  ],
+  "exclude": ["node_modules", ".medusa/server", ".medusa/admin", "src/admin", ".cache"]
 }

@@ -3,7 +3,7 @@ const { describe, it } = require("node:test");
 
 const Provider =
   require("../.medusa/server/src/providers/spreadconnect-fulfillment/service.js").default;
-const { SpreadconnectClient } = require("../.medusa/server/src/lib/spreadconnect-client.js");
+const { SpreadconnectApiService } = require("../.medusa/server/src/services/spreadconnect-api.js");
 
 const logger = {
   panic() {},
@@ -56,6 +56,8 @@ const option = (preferredType = "STANDARD") => ({
 });
 
 const context = {
+  email: "buyer@example.com",
+  currency_code: "eur",
   id: "cart_1",
   shipping_address: {
     first_name: "Ada",
@@ -130,7 +132,7 @@ describe("Spreadconnect fulfillment provider", () => {
         preferred_type: "EXPRESS",
         token: "must-not-be-stored",
       },
-      {},
+      context,
     );
 
     assert.deepEqual(result, {
@@ -211,7 +213,7 @@ describe("Spreadconnect fulfillment provider", () => {
     });
   }
 
-  it("calculates from persisted method data when Medusa refresh omits cart email", async () => {
+  it("uses saved cart data instead of stale shipping method data", async () => {
     let payload;
     const client = {
       async createOrder(input) {
@@ -227,11 +229,12 @@ describe("Spreadconnect fulfillment provider", () => {
       {
         integration: "spreadconnect",
         preferred_type: "STANDARD",
-        email: "cart-buyer@example.com",
-        currency_code: "eur",
+        email: "stale@example.com",
+        currency_code: "USD",
       },
       {
         ...context,
+        email: "cart-buyer@example.com",
         currency_code: "eur",
       },
     );
@@ -281,15 +284,11 @@ describe("Spreadconnect fulfillment provider", () => {
     });
 
     await assert.rejects(
-      provider.calculatePrice(option("STANDARD"), { email: "", currency_code: "EUR" }, context),
+      provider.calculatePrice(option("STANDARD"), {}, { ...context, email: "" }),
       /valid email/,
     );
     await assert.rejects(
-      provider.calculatePrice(
-        option("STANDARD"),
-        { email: "buyer@example.com", currency_code: "EU" },
-        context,
-      ),
+      provider.calculatePrice(option("STANDARD"), {}, { ...context, currency_code: "EU" }),
       /three-letter currency/,
     );
     await assert.rejects(
@@ -346,25 +345,24 @@ describe("Spreadconnect fulfillment provider", () => {
     );
   });
 
-  it("creates a confirmed order from only the fulfillment items", async () => {
-    let payload;
+  it("creates fulfillment metadata from a pre-submitted Spreadconnect order", async () => {
+    let creates = 0;
     const provider = createProvider({
-      async createOrder(input) {
-        payload = input;
-        return {
-          id: 9001,
-          orderReference: 321,
-          externalOrderReference: input.externalOrderReference,
-          state: "CONFIRMED",
-          shipping: {
-            type: { id: "shipping-standard", name: "Standard" },
-            price: { amount: 5.5, currency: "EUR" },
-          },
-        };
+      async createOrder() {
+        creates += 1;
+        throw new Error("createOrder should not be called");
       },
     });
     const result = await provider.createFulfillment(
-      { integration: "spreadconnect", preferred_type: "STANDARD" },
+      {
+        integration: "spreadconnect",
+        preferred_type: "STANDARD",
+        spreadconnect_order_id: "9001",
+        spreadconnect_order_reference: "321",
+        external_order_reference: "medusa:order_1",
+        shipping_type: { id: "shipping-standard", name: "Standard" },
+        shipping_price: { amount: 5.5, currency: "EUR" },
+      },
       [
         {
           id: "fulitem_2",
@@ -396,38 +394,28 @@ describe("Spreadconnect fulfillment provider", () => {
       {},
     );
 
-    assert.equal(payload.state, "CONFIRMED");
-    assert.equal(payload.shipping.preferredType, "STANDARD");
-    assert.deepEqual(
-      payload.orderItems.map((item) => item.externalOrderItemReference),
-      ["item_2"],
-    );
-    assert.equal(payload.orderItems[0].customerPrice.amount, 25);
+    assert.equal(creates, 0);
     assert.equal(result.data.medusa_order_id, "order_1");
     assert.equal(result.data.spreadconnect_order_id, "9001");
+    assert.equal(result.data.spreadconnect_order_reference, "321");
+    assert.equal(result.data.external_order_reference, "medusa:order_1");
+    assert.equal(result.data.preferred_type, "STANDARD");
     assert.equal(result.data.shipping_type.id, "shipping-standard");
   });
 
-  it("creates a confirmed order when Medusa omits order email from fulfillment context", async () => {
-    let payload;
+  it("defaults fulfillment external reference from the Medusa order ID", async () => {
     const provider = createProvider({
-      async createOrder(input) {
-        payload = input;
-        return {
-          id: 9002,
-          orderReference: 322,
-          externalOrderReference: input.externalOrderReference,
-          state: "CONFIRMED",
-          shipping: {
-            type: { id: "shipping-express", name: "Express" },
-            price: { amount: 12.5, currency: "EUR" },
-          },
-        };
+      async createOrder() {
+        throw new Error("createOrder should not be called");
       },
     });
 
     const result = await provider.createFulfillment(
-      { integration: "spreadconnect", preferred_type: "EXPRESS" },
+      {
+        integration: "spreadconnect",
+        preferred_type: "EXPRESS",
+        spreadconnect_order_id: 9002,
+      },
       [
         {
           id: "fulitem_2",
@@ -457,23 +445,15 @@ describe("Spreadconnect fulfillment provider", () => {
       {},
     );
 
-    assert.equal(payload.email, "buyer@example.com");
-    assert.equal(payload.shipping.customerPrice.currency, "EUR");
-    assert.equal(payload.shipping.preferredType, "EXPRESS");
     assert.equal(result.data.spreadconnect_order_id, "9002");
+    assert.equal(result.data.external_order_reference, "medusa:order_1");
+    assert.equal(result.data.preferred_type, "EXPRESS");
   });
 
-  it("rejects a fulfillment response without an external order ID", async () => {
+  it("rejects fulfillment creation before the Spreadconnect order is submitted", async () => {
     const provider = createProvider({
-      async createOrder(input) {
-        return {
-          state: "CONFIRMED",
-          shipping: {
-            type: { id: "standard" },
-            price: { amount: 5, currency: "EUR" },
-          },
-          externalOrderReference: input.externalOrderReference,
-        };
+      async createOrder() {
+        throw new Error("createOrder should not be called");
       },
     });
 
@@ -496,38 +476,7 @@ describe("Spreadconnect fulfillment provider", () => {
         },
         {},
       ),
-      /did not return an order ID/,
-    );
-  });
-
-  it("rejects a confirmed response without a shipping type", async () => {
-    const provider = createProvider({
-      async createOrder(input) {
-        return {
-          id: 42,
-          state: "CONFIRMED",
-          shipping: {
-            price: { amount: 5, currency: "EUR" },
-          },
-          externalOrderReference: input.externalOrderReference,
-        };
-      },
-    });
-
-    await assert.rejects(
-      provider.createFulfillment(
-        { integration: "spreadconnect", preferred_type: "STANDARD" },
-        [{ line_item_id: "item_1", quantity: 1, sku: "SKU-1" }],
-        {
-          id: "order_1",
-          email: "buyer@example.com",
-          currency_code: "eur",
-          shipping_address: context.shipping_address,
-          items: [{ id: "item_1", unit_price: 10, variant_sku: "SKU-1" }],
-        },
-        {},
-      ),
-      /confirmed shipping type/,
+      /must be submitted before fulfillment/,
     );
   });
 
@@ -572,7 +521,7 @@ describe("Spreadconnect client cancellation retry", () => {
         },
       },
     };
-    const client = new SpreadconnectClient(
+    const client = new SpreadconnectApiService(
       {
         baseUrl: "https://api.example.test",
         token: "secret",
@@ -601,7 +550,7 @@ describe("Spreadconnect client cancellation retry", () => {
         },
       },
     };
-    const client = new SpreadconnectClient(
+    const client = new SpreadconnectApiService(
       {
         baseUrl: "https://api.example.test",
         token: "secret",

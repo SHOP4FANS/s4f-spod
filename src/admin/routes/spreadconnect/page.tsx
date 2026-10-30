@@ -1,204 +1,130 @@
 import { defineRouteConfig } from "@medusajs/admin-sdk";
-import { ChatBubbleLeftRight, Trash, Spinner } from "@medusajs/icons";
-import {
-  Button,
-  Container,
-  Heading,
-  Text,
-  toast,
-  Badge,
-  Table,
-  IconButton,
-} from "@medusajs/ui";
-import { useState, useEffect, useCallback } from "react";
+import { ChatBubbleLeftRight, Spinner, Trash } from "@medusajs/icons";
+import { Badge, Button, Container, Heading, IconButton, Table, Text, toast } from "@medusajs/ui";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { Subscription } from "spreadconnect-js-sdk";
+import type { WebhookRegistrationResult } from "../../../workflows/webhooks/register-webhooks";
+import { sdk } from "../../lib/client";
 
-type Subscription = {
-  id: string;
-  eventType: string;
-  url: string;
-};
+const queryKey = ["spreadconnect", "webhooks"];
 
 const SpreadconnectPage = () => {
-  const [isRegistering, setIsRegistering] = useState(false);
-  const [isFetching, setIsFetching] = useState(true);
-
-  const [deletingId, setDeletingId] = useState<string | null>(null);
-
-  const [subscriptions, setSubscriptions] = useState<Subscription[]>([]);
-
-  const fetchSubscriptions = useCallback(async () => {
-    if (!deletingId) setIsFetching(true);
-
-    try {
-      const response = await fetch("/admin/spreadconnect/hooks");
-
-      if (!response.ok) {
-        throw new Error("Failed to fetch subscriptions");
+  const queryClient = useQueryClient();
+  const refresh = () => queryClient.invalidateQueries({ queryKey });
+  const subscriptions = useQuery({
+    queryKey,
+    queryFn: () =>
+      sdk.client.fetch<{ subscriptions: Subscription[] }>("/admin/spreadconnect/hooks"),
+  });
+  const register = useMutation({
+    mutationFn: () =>
+      sdk.client.fetch<{ data: WebhookRegistrationResult[] }>(
+        "/admin/spreadconnect/hooks/register",
+        { method: "POST" },
+      ),
+    onSuccess: async ({ data }) => {
+      const failures = data.filter((entry) => entry.status === "failed");
+      if (failures.length) {
+        toast.error("Some webhooks could not be registered", {
+          description: failures.map((entry) => entry.event).join(", "),
+        });
+      } else {
+        toast.success("Webhooks are registered");
       }
-
-      const data = await response.json();
-      setSubscriptions(data.subscriptions || []);
-    } catch (e) {
-      toast.error("Error", {
-        description: "Could not load active webhooks.",
-      });
-      console.error(e);
-    } finally {
-      setIsFetching(false);
-    }
-  }, [deletingId]);
-
-  useEffect(() => {
-    fetchSubscriptions();
-  }, []);
-
-  const handleRegister = async () => {
-    setIsRegistering(true);
-    try {
-      const response = await fetch("/admin/spreadconnect/hooks/register", {
-        method: "POST",
-      });
-
-      if (!response.ok) {
-        throw new Error("Network response was not ok");
-      }
-
-      toast.success("Success", {
-        description: "Webhooks successfully registered!",
-      });
-
-      await fetchSubscriptions();
-    } catch (e) {
-      toast.error("Error", {
-        description: "Failed to register webhooks. Check console.",
-      });
-      console.error(e);
-    } finally {
-      setIsRegistering(false);
-    }
-  };
-
-  const handleDelete = async (id: string) => {
-    setDeletingId(id);
-    try {
-      const response = await fetch(`/admin/spreadconnect/hooks/${id}`, {
-        method: "DELETE",
-      });
-
-      if (!response.ok) {
-        throw new Error("Failed to delete webhook");
-      }
-
-      toast.success("Deleted", {
-        description: "Webhook successfully removed.",
-      });
-
-      await fetchSubscriptions();
-    } catch (e) {
-      toast.error("Error", {
-        description: "Could not delete webhook. Check console.",
-      });
-      console.error(e);
-    } finally {
-      setDeletingId(null);
-    }
-  };
+      await refresh();
+    },
+    onError: (error: Error) =>
+      toast.error("Webhook registration failed", { description: error.message }),
+  });
+  const remove = useMutation({
+    mutationFn: (id: number) =>
+      sdk.client.fetch(`/admin/spreadconnect/hooks/${id}`, { method: "DELETE" }),
+    onSuccess: async () => {
+      toast.success("Webhook removed");
+      await refresh();
+    },
+    onError: (error: Error) =>
+      toast.error("Webhook deletion failed", { description: error.message }),
+  });
+  const busy = register.isPending || remove.isPending;
+  const failures = register.data?.data.filter((entry) => entry.status === "failed") ?? [];
 
   return (
-    <Container className="p-8 gap-y-6 flex flex-col max-w-[1000px] h-fit">
-      {/* HEADER */}
-      <div className="flex items-center justify-between border-b pb-6">
+    <Container className="flex flex-col gap-6 px-6 py-4">
+      <div className="flex items-center justify-between">
         <div>
-          <Heading level="h1">SHOP4FANS Spreadconnect Plugin</Heading>
-          <Text className="text-ui-fg-subtle mt-2">
-            Manage connection to spreadconnect print-on-demand integration.
-          </Text>
+          <Heading level="h1">Spreadconnect</Heading>
+          <Text className="text-ui-fg-subtle">Manage product, order, and shipment webhooks.</Text>
         </div>
-        <Badge color="blue">v1.0.0</Badge>
+        <Button
+          size="small"
+          onClick={() => register.mutate()}
+          disabled={busy}
+          isLoading={register.isPending}
+        >
+          Register webhooks
+        </Button>
       </div>
-
-      {/* CONFIG BOX */}
-      <div className="flex flex-col gap-4 bg-ui-bg-subtle p-6 rounded-lg border border-ui-border-base">
-        <div className="flex justify-between items-center">
-          <div>
-            <Heading level="h2">Webhook Configuration</Heading>
-            <Text className="text-ui-fg-muted text-small">
-              Register the needed webhooks to sync products and orders.
-            </Text>
-          </div>
-          <Button
-            variant="primary"
-            onClick={handleRegister}
-            isLoading={isRegistering}
-          >
-            Register Webhooks
+      {failures.length > 0 && (
+        <Text className="text-ui-fg-error">
+          Registration failed for {failures.map((entry) => entry.event).join(", ")}. Select Register
+          webhooks to retry.
+        </Text>
+      )}
+      {subscriptions.isPending ? (
+        <div className="flex items-center gap-2">
+          <Spinner className="animate-spin" />
+          <Text>Loading webhooks…</Text>
+        </div>
+      ) : subscriptions.isError ? (
+        <div className="flex items-center gap-3">
+          <Text className="text-ui-fg-error">Could not load webhooks.</Text>
+          <Button size="small" variant="secondary" onClick={() => subscriptions.refetch()}>
+            Retry
           </Button>
         </div>
-      </div>
-
-      {/* TABLE SECTION */}
-      <div className="flex flex-col gap-4">
-        <Heading level="h2">Active Subscriptions</Heading>
-
-        {isFetching && !deletingId ? (
-          <div className="flex items-center justify-center p-8 text-ui-fg-muted">
-            <Spinner className="animate-spin mr-2" /> Loading webhooks...
-          </div>
-        ) : subscriptions.length === 0 ? (
-          <Container className="flex items-center justify-center p-8 text-ui-fg-muted bg-ui-bg-subtle border-dashed">
-            No active webhooks found. Please register them above.
-          </Container>
-        ) : (
-          <Table>
-            <Table.Header>
-              <Table.Row>
-                <Table.HeaderCell>Event Type</Table.HeaderCell>
-                <Table.HeaderCell>Target URL</Table.HeaderCell>
-                <Table.HeaderCell>ID</Table.HeaderCell>
-                <Table.HeaderCell className="text-right">
-                  Actions
-                </Table.HeaderCell>
-              </Table.Row>
-            </Table.Header>
-            <Table.Body>
-              {subscriptions.map((sub) => (
-                <Table.Row key={sub.id}>
-                  <Table.Cell>
-                    <Badge size="small">{sub.eventType}</Badge>
-                  </Table.Cell>
-                  <Table.Cell
-                    className="text-ui-fg-subtle max-w-[300px] truncate"
-                    title={sub.url}
+      ) : subscriptions.data.subscriptions.length === 0 ? (
+        <Text>No webhooks are registered.</Text>
+      ) : (
+        <Table>
+          <Table.Header>
+            <Table.Row>
+              <Table.HeaderCell>Event</Table.HeaderCell>
+              <Table.HeaderCell>URL</Table.HeaderCell>
+              <Table.HeaderCell>ID</Table.HeaderCell>
+              <Table.HeaderCell>Actions</Table.HeaderCell>
+            </Table.Row>
+          </Table.Header>
+          <Table.Body>
+            {subscriptions.data.subscriptions.map((subscription) => (
+              <Table.Row key={subscription.id ?? `${subscription.eventType}:${subscription.url}`}>
+                <Table.Cell>
+                  <Badge size="small">{subscription.eventType}</Badge>
+                </Table.Cell>
+                <Table.Cell>{subscription.url}</Table.Cell>
+                <Table.Cell>{subscription.id}</Table.Cell>
+                <Table.Cell>
+                  <IconButton
+                    size="small"
+                    variant="transparent"
+                    aria-label={`Delete ${subscription.eventType} webhook`}
+                    disabled={busy || subscription.id === undefined}
+                    isLoading={remove.isPending && remove.variables === subscription.id}
+                    onClick={() => {
+                      if (subscription.id !== undefined) remove.mutate(subscription.id);
+                    }}
                   >
-                    {sub.url}
-                  </Table.Cell>
-                  <Table.Cell className="text-ui-fg-muted font-mono text-small">
-                    {sub.id}
-                  </Table.Cell>
-                  <Table.Cell className="text-right">
-                    <IconButton
-                      variant="transparent"
-                      className="text-ui-fg-muted hover:text-ui-fg-error"
-                      onClick={() => handleDelete(sub.id)}
-                      isLoading={deletingId === sub.id}
-                      disabled={deletingId !== null}
-                    >
-                      <Trash />
-                    </IconButton>
-                  </Table.Cell>
-                </Table.Row>
-              ))}
-            </Table.Body>
-          </Table>
-        )}
-      </div>
+                    <Trash />
+                  </IconButton>
+                </Table.Cell>
+              </Table.Row>
+            ))}
+          </Table.Body>
+        </Table>
+      )}
     </Container>
   );
 };
 
-export const config = defineRouteConfig({
-  label: "Spreadconnect",
-  icon: ChatBubbleLeftRight,
-});
-
+export const config = defineRouteConfig({ label: "Spreadconnect", icon: ChatBubbleLeftRight });
 export default SpreadconnectPage;

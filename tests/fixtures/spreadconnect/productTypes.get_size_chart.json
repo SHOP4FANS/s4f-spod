@@ -1,0 +1,198 @@
+{
+  "status": 200,
+  "data": {
+    "sizeImageUrl": "https://image.spreadshirtmedia.net/image-server/v1/productTypes/20/variants/size",
+    "sizes": [
+      {
+        "sizeId": "1",
+        "name": "XS",
+        "measurements": [
+          {
+            "name": "A",
+            "valueMm": 690,
+            "valueInch": 17526
+          },
+          {
+            "name": "B",
+            "valueMm": 515,
+            "valueInch": 13081
+          },
+          {
+            "name": "C",
+            "valueMm": 670,
+            "valueInch": 17018
+          }
+        ]
+      },
+      {
+        "sizeId": "2",
+        "name": "S",
+        "measurements": [
+          {
+            "name": "A",
+            "valueMm": 700,
+            "valueInch": 17780
+          },
+          {
+            "name": "B",
+            "valueMm": 535,
+            "valueInch": 13589
+          },
+          {
+            "name": "C",
+            "valueMm": 674,
+            "valueInch": 17119.59
+          }
+        ]
+      },
+      {
+        "sizeId": "3",
+        "name": "M",
+        "measurements": [
+          {
+            "name": "A",
+            "valueMm": 720,
+            "valueInch": 18288
+          },
+          {
+            "name": "B",
+            "valueMm": 560,
+            "valueInch": 14224
+          },
+          {
+            "name": "C",
+            "valueMm": 680,
+            "valueInch": 17272
+          }
+        ]
+      },
+      {
+        "sizeId": "4",
+        "name": "L",
+        "measurements": [
+          {
+            "name": "A",
+            "valueMm": 740,
+            "valueInch": 18796
+          },
+          {
+            "name": "B",
+            "valueMm": 585,
+            "valueInch": 14859
+          },
+          {
+            "name": "C",
+            "valueMm": 686,
+            "valueInch": 17424.39
+          }
+        ]
+      },
+      {
+        "sizeId": "5",
+        "name": "XL",
+        "measurements": [
+          {
+            "name": "A",
+            "valueMm": 760,
+            "valueInch": 19304
+          },
+          {
+            "name": "B",
+            "valueMm": 610,
+            "valueInch": 15494
+          },
+          {
+            "name": "C",
+            "valueMm": 692,
+            "valueInch": 17576.79
+          }
+        ]
+      },
+      {
+        "sizeId": "6",
+        "name": "XXL",
+        "measurements": [
+          {
+            "name": "A",
+            "valueMm": 780,
+            "valueInch": 19812
+          },
+          {
+            "name": "B",
+            "valueMm": 640,
+            "valueInch": 16256
+          },
+          {
+            "name": "C",
+            "valueMm": 700,
+            "valueInch": 17780
+          }
+        ]
+      },
+      {
+        "sizeId": "38",
+        "name": "3XL",
+        "measurements": [
+          {
+            "name": "A",
+            "valueMm": 800,
+            "valueInch": 20320
+          },
+          {
+            "name": "B",
+            "valueMm": 670,
+            "valueInch": 17018
+          },
+          {
+            "name": "C",
+            "valueMm": 708,
+            "valueInch": 17983.2
+          }
+        ]
+      },
+      {
+        "sizeId": "94",
+        "name": "4XL",
+        "measurements": [
+          {
+            "name": "A",
+            "valueMm": 820,
+            "valueInch": 20828
+          },
+          {
+            "name": "B",
+            "valueMm": 705,
+            "valueInch": 17907
+          },
+          {
+            "name": "C",
+            "valueMm": 718,
+            "valueInch": 18237.2
+          }
+        ]
+      },
+      {
+        "sizeId": "102",
+        "name": "5XL",
+        "measurements": [
+          {
+            "name": "A",
+            "valueMm": 840,
+            "valueInch": 21336
+          },
+          {
+            "name": "B",
+            "valueMm": 740,
+            "valueInch": 18796
+          },
+          {
+            "name": "C",
+            "valueMm": 728,
+            "valueInch": 18491.2
+          }
+        ]
+      }
+    ]
+  },
+  "rawBody": "{\"sizeImageUrl\":\"https://image.spreadshirtmedia.net/image-server/v1/productTypes/20/variants/size\",\"sizes\":[{\"sizeId\":\"1\",\"name\":\"XS\",\"measurements\":[{\"name\":\"A\",\"valueMm\":690,\"valueInch\":17526},{\"name\":\"B\",\"valueMm\":515,\"valueInch\":13081},{\"name\":\"C\",\"valueMm\":670,\"valueInch\":17018}]},{\"sizeId\":\"2\",\"name\":\"S\",\"measurements\":[{\"name\":\"A\",\"valueMm\":700,\"valueInch\":17780},{\"name\":\"B\",\"valueMm\":535,\"valueInch\":13589},{\"name\":\"C\",\"valueMm\":674,\"valueInch\":17119.59}]},{\"sizeId\":\"3\",\"name\":\"M\",\"measurements\":[{\"name\":\"A\",\"valueMm\":720,\"valueInch\":18288},{\"name\":\"B\",\"valueMm\":560,\"valueInch\":14224},{\"name\":\"C\",\"valueMm\":680,\"valueInch\":17272}]},{\"sizeId\":\"4\",\"name\":\"L\",\"measurements\":[{\"name\":\"A\",\"valueMm\":740,\"valueInch\":18796},{\"name\":\"B\",\"valueMm\":585,\"valueInch\":14859},{\"name\":\"C\",\"valueMm\":686,\"valueInch\":17424.39}]},{\"sizeId\":\"5\",\"name\":\"XL\",\"measurements\":[{\"name\":\"A\",\"valueMm\":760,\"valueInch\":19304},{\"name\":\"B\",\"valueMm\":610,\"valueInch\":15494},{\"name\":\"C\",\"valueMm\":692,\"valueInch\":17576.79}]},{\"sizeId\":\"6\",\"name\":\"XXL\",\"measurements\":[{\"name\":\"A\",\"valueMm\":780,\"valueInch\":19812},{\"name\":\"B\",\"valueMm\":640,\"valueInch\":16256},{\"name\":\"C\",\"valueMm\":700,\"valueInch\":17780}]},{\"sizeId\":\"38\",\"name\":\"3XL\",\"measurements\":[{\"name\":\"A\",\"valueMm\":800,\"valueInch\":20320},{\"name\":\"B\",\"valueMm\":670,\"valueInch\":17018},{\"name\":\"C\",\"valueMm\":708,\"valueInch\":17983.2}]},{\"sizeId\":\"94\",\"name\":\"4XL\",\"measurements\":[{\"name\":\"A\",\"valueMm\":820,\"valueInch\":20828},{\"name\":\"B\",\"valueMm\":705,\"valueInch\":17907},{\"name\":\"C\",\"valueMm\":718,\"valueInch\":18237.2}]},{\"sizeId\":\"102\",\"name\":\"5XL\",\"measurements\":[{\"name\":\"A\",\"valueMm\":840,\"valueInch\":21336},{\"name\":\"B\",\"valueMm\":740,\"valueInch\":18796},{\"name\":\"C\",\"valueMm\":728,\"valueInch\":18491.2}]}]}"
+}

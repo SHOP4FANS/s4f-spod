@@ -1,5 +1,5 @@
 import { Module } from "@medusajs/framework/utils";
-import SpreadconnectService from "./service.js";
+import SpreadconnectService from "./service";
 
 export const SPREADCONNECT_MODULE = "spreadconnect";
 

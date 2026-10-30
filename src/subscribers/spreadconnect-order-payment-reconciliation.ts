@@ -1,8 +1,8 @@
 import { type SubscriberArgs, type SubscriberConfig } from "@medusajs/framework";
 import { OrderWorkflowEvents, PaymentEvents } from "@medusajs/framework/utils";
 
-import { reconcileSpreadconnectOrderPaymentWorkflow } from "../workflows/spreadconnect-fulfillment/reconcile-order-payment.js";
-import type { ReconcileSpreadconnectOrderInput } from "../workflows/spreadconnect-fulfillment/steps/resolve-reconciliation-target.js";
+import { reconcileSpreadconnectOrderPaymentWorkflow } from "../workflows/fulfillment/reconcile-order-payment";
+import type { ReconcileSpreadconnectOrderInput } from "../workflows/fulfillment/steps/resolve-reconciliation-target";
 
 type ReconciliationEventData = {
   id: string;
