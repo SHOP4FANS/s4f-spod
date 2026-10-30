@@ -30,7 +30,7 @@ for (const file of files) {
   assert.ok(!/^(node_modules|tests|src)\//.test(file), `Unexpected package file: ${file}`);
   if (/\.(js|mjs|json|ts)$/.test(file)) {
     assert.ok(
-      !/\/Users\/konradholzenbein\//.test(readFileSync(file, "utf8")),
+      !/\/(?:Users|home)\/[^/\s]+\//.test(readFileSync(file, "utf8")),
       `Local path in ${file}`,
     );
   }
