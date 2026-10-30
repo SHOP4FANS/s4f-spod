@@ -1,13 +1,17 @@
 # Spreadconnect for Medusa
 
-`s4f-spreadconnect` connects Medusa to Spreadconnect. It imports products, calculates shipping, submits paid orders, and records fulfillment and tracking updates.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+`s4f-spreadconnect` is a Medusa plugin developed by [SHOP4FANS](https://shop4fans.io). It connects Medusa to Spreadconnect. It imports products, calculates shipping, submits paid orders, and records fulfillment and tracking updates.
+
+> **Unofficial integration:** This plugin is not affiliated with, endorsed by, or an official product of Spreadconnect. Spreadconnect is a third-party service.
 
 This release requires Medusa **2.22.1** and Node.js **22.22.0 or later**. Use the same Medusa version in the host application.
 
 ## Install
 
 ```bash
-npm install s4f-spreadconnect
+npm install s4f-spreadconnect@0.9.0
 ```
 
 Create a stock location and a shipping profile in Medusa Admin. Use their IDs in the configuration below.
@@ -15,7 +19,9 @@ Create a stock location and a shipping profile in Medusa Admin. Use their IDs in
 Register the plugin and fulfillment provider in `medusa-config.ts`. Merge these entries with your existing configuration and providers.
 
 ```ts
-import { defineConfig } from "@medusajs/framework/utils";
+import { defineConfig, loadEnv } from "@medusajs/framework/utils";
+
+loadEnv(process.env.NODE_ENV || "development", process.cwd());
 
 export default defineConfig({
   plugins: [
@@ -235,11 +241,12 @@ Receipts retain webhook payloads, which can contain customer information. Set a 
 npm test
 npm run test:coverage
 npm run release:check
+npm run test:install
 ```
 
-Tests use the anonymized Spreadconnect responses from commit `95654b6` in `tests/fixtures/spreadconnect`. SDK replay tests pass the captured raw bodies through the installed SDK without network requests. Generated failure and pagination cases remain test doubles. The capture manifest describes the original capture set. This repository includes the response subset used by the plugin tests.
+Tests use anonymized Spreadconnect responses in `tests/fixtures/spreadconnect`. SDK replay tests pass captured response bodies through the installed SDK without remote API calls.
 
-The daily sync and live checks restore commits `a363e2a` and `2f5906e`. Both commits follow the base of the cleanup branch. The features were absent from this branch rather than deleted by the cleanup. The restored workflows now use the `inventory` directory, the shared API service, and a separate stock mapper.
+`npm run test:install` installs the built tarball and its dependencies in a temporary project. It checks Medusa plugin discovery and loads the packaged backend entry points. This command requires access to the npm registry.
 
 Run database tests against an isolated local database whose name contains `test`:
 
@@ -248,3 +255,15 @@ SPREADCONNECT_TEST_DATABASE_URL=postgres://localhost/spreadconnect_test npm run 
 ```
 
 The optional `npm run test:staging` requires `SPREADCONNECT_RUN_STAGING_CONTRACT=true`, `SPREADCONNECT_STAGING_BASE_URL`, `SPREADCONNECT_STAGING_TOKEN`, and `SPREADCONNECT_STAGING_ORDER_FIXTURE`. The fixture must be a valid SDK `CreateOrder` JSON payload. This test creates and cancels quotes and creates a confirmed staging order. Use a staging account only.
+
+## Links and support
+
+- [Spreadconnect API documentation](https://api.spreadconnect.app/docs/)
+- [Spreadconnect website](https://www.spreadshop.com/spreadconnect)
+- [SHOP4FANS](https://shop4fans.io)
+- [Plugin issues](https://github.com/SHOP4FANS/s4f-spod/issues)
+- Plugin author: [Konrad](mailto:konrad@shop4fans.io)
+
+## License
+
+This plugin uses the [MIT License](LICENSE). Its dependencies retain their own licenses.

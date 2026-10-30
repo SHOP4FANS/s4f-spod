@@ -1,8 +1,12 @@
 {
   "name": "s4f-spreadconnect",
-  "version": "0.0.1",
+  "version": "0.9.0",
   "description": "Spreadconnect product, shipping, order, and shipment integration for Medusa.",
-  "author": "SHOP4FANS",
+  "author": {
+    "name": "Konrad",
+    "email": "konrad@shop4fans.io",
+    "url": "https://shop4fans.io"
+  },
   "license": "MIT",
   "files": [
     ".medusa/server",
@@ -36,7 +40,8 @@
     "medusa-plugin-integration",
     "medusa-v2",
     "spreadconnect",
-    "print-on-demand"
+    "print-on-demand",
+    "medusa-plugin-shipping"
   ],
   "scripts": {
     "build": "medusa plugin:build",
@@ -50,7 +55,8 @@
     "format": "prettier --write src tests scripts package.json tsconfig.json README.md",
     "format:check": "prettier --check src tests scripts package.json tsconfig.json README.md",
     "release:check": "npm test && npm run typecheck && npm run format:check && npm run test:package",
-    "test:coverage": "npm run build && node --test --experimental-test-coverage --test-coverage-include=\".medusa/server/src/**/*.js\" --test-coverage-include=\"src/admin/**/*.tsx\" tests/*.test.cjs"
+    "test:coverage": "npm run build && node --test --experimental-test-coverage --test-coverage-include=\".medusa/server/src/**/*.js\" --test-coverage-include=\"src/admin/**/*.tsx\" tests/*.test.cjs",
+    "test:install": "npm run build && node scripts/check-install.cjs"
   },
   "devDependencies": {
     "@medusajs/admin-sdk": "2.22.1",
@@ -64,7 +70,6 @@
     "@types/react": "^18.3.2",
     "@types/react-dom": "^18.2.25",
     "prettier": "^3.8.4",
-    "prop-types": "^15.8.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-test-renderer": "^18.3.1",
@@ -97,5 +102,9 @@
   "bugs": {
     "url": "https://github.com/SHOP4FANS/s4f-spod/issues"
   },
-  "homepage": "https://github.com/SHOP4FANS/s4f-spod#readme"
+  "homepage": "https://shop4fans.io",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
 }
