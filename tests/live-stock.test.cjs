@@ -3,8 +3,8 @@ const { it } = require("node:test");
 const Module = require("node:module");
 const {
   validateLiveStock,
-} = require("../.medusa/server/src/workflows/spreadconnect/validate-live-stock.js");
-const { SpreadconnectClient } = require("../.medusa/server/src/lib/spreadconnect-client.js");
+} = require("../.medusa/server/src/workflows/inventory/validate-live-stock.js");
+const { SpreadconnectApiService } = require("../.medusa/server/src/services/spreadconnect-api.js");
 
 const hooks = {};
 const load = Module._load;
@@ -63,7 +63,7 @@ const unavailable = (error) => error.code === "spreadconnect_stock_check_failed"
 
 it("uses the SDK stocks.get method", async () => {
   const calls = [];
-  const client = new SpreadconnectClient(
+  const client = new SpreadconnectApiService(
     { baseUrl: "https://example.test", token: "test" },
     { error() {} },
     async () => ({
@@ -177,4 +177,15 @@ it("rechecks stock at completion and preserves completed-cart retries", async ()
     context,
   );
   assert.deepEqual(context.calls, []);
+});
+
+it("rejects fractional supplier stock and unsafe aggregate quantities", async () => {
+  await assert.rejects(validateLiveStock([line(1)], setup(1.5).container), unavailable);
+  await assert.rejects(
+    validateLiveStock(
+      [line(Number.MAX_SAFE_INTEGER), line(1)],
+      setup(Number.MAX_SAFE_INTEGER).container,
+    ),
+    unavailable,
+  );
 });

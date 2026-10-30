@@ -1,5 +1,5 @@
 import type { MedusaNextFunction, MedusaRequest, MedusaResponse } from "@medusajs/framework/http";
-import { validatePaymentCollectionStockWorkflow } from "../workflows/spreadconnect/validate-live-stock.js";
+import { validatePaymentCollectionStockWorkflow } from "../workflows/inventory/validate-live-stock";
 
 export async function validateSpreadconnectPaymentStock(
   req: MedusaRequest,

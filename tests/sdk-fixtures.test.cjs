@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const { it } = require("node:test");
 const { fixture, makeLogger } = require("./helpers/plugin.cjs");
-const { SpreadconnectClient } = require("../.medusa/server/src/lib/spreadconnect-client.js");
+const { SpreadconnectApiService } = require("../.medusa/server/src/services/spreadconnect-api.js");
 // Replay raw captured bodies through the installed SDK. No network requests leave the test process.
 const payload = { state: "NEW", orderItems: [{ sku: "900000001-P20A1247S1", quantity: 1 }] };
 const subscription = {
@@ -11,23 +11,7 @@ const subscription = {
 };
 for (const [method, args, httpMethod, endpoint, name, body, expected] of [
   ["createOrder", [payload], "POST", "/orders", "orders.create", payload],
-  ["updateOrder", ["42", payload], "PUT", "/orders/42", "orders.update", payload],
-  [
-    "getShippingTypes",
-    ["42"],
-    "GET",
-    "/orders/42/shippingTypes",
-    "orders.get_available_shipping_types",
-  ],
-  [
-    "setShippingType",
-    ["42", "type"],
-    "POST",
-    "/orders/42/shippingType",
-    "orders.set_shipping_type",
-    { id: "type" },
-  ],
-  ["confirmOrder", ["42"], "POST", "/orders/42/confirm", "orders.confirm"],
+
   [
     "cancelOrder",
     ["42"],
@@ -59,7 +43,7 @@ for (const [method, args, httpMethod, endpoint, name, body, expected] of [
       assert.equal(options.body, body === undefined ? undefined : JSON.stringify(body));
       return new Response(response.rawBody, { status: response.status });
     });
-    const client = new SpreadconnectClient(
+    const client = new SpreadconnectApiService(
       { baseUrl: " https://example.invalid ", token: " fixture-token " },
       makeLogger(),
     );

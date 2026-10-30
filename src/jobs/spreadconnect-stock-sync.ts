@@ -1,5 +1,5 @@
 import type { MedusaContainer } from "@medusajs/framework/types";
-import { syncSpreadconnectStock } from "../workflows/spreadconnect/sync-stock.js";
+import { syncSpreadconnectStock } from "../workflows/inventory/sync-stock";
 
 export default async function spreadconnectStockSyncJob(container: MedusaContainer) {
   const logger = container.resolve("logger");

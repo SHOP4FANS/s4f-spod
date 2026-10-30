@@ -6,9 +6,10 @@ const fs = require("node:fs");
 const ts = require("typescript");
 const React = require("react");
 const { create, act } = require("react-test-renderer");
+const { QueryClient, QueryClientProvider } = require("@tanstack/react-query");
 const { fixture } = require("./helpers/plugin.cjs");
 // React runs real hooks and updates. Medusa visual components become simple host nodes.
-function page() {
+function page(fetch) {
   const toastCalls = [];
   const ui = Object.fromEntries(
     ["Button", "Container", "Heading", "Text", "Badge", "IconButton"].map((name) => [
@@ -29,13 +30,15 @@ function page() {
   mod.paths = Module._nodeModulePaths(path.dirname(filename));
   const normalRequire = mod.require.bind(mod);
   mod.require = (id) =>
-    id === "@medusajs/ui"
-      ? ui
-      : id === "@medusajs/admin-sdk"
-        ? { defineRouteConfig: (x) => x }
-        : id === "@medusajs/icons"
-          ? { ChatBubbleLeftRight: "ChatIcon", Trash: "Trash", Spinner: "Spinner" }
-          : normalRequire(id);
+    id === "../../lib/client"
+      ? { sdk: { client: { fetch } } }
+      : id === "@medusajs/ui"
+        ? ui
+        : id === "@medusajs/admin-sdk"
+          ? { defineRouteConfig: (x) => x }
+          : id === "@medusajs/icons"
+            ? { ChatBubbleLeftRight: "ChatIcon", Trash: "Trash", Spinner: "Spinner" }
+            : normalRequire(id);
   mod._compile(
     ts.transpileModule(fs.readFileSync(filename, "utf8"), {
       compilerOptions: {
@@ -48,115 +51,74 @@ function page() {
   );
   return { Page: mod.exports.default, config: mod.exports.config, toastCalls };
 }
-const response = (data, ok = true) => ({ ok, json: async () => data });
+async function settle() {
+  await act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  });
+}
 async function mount(t, fetch) {
-  t.mock.method(globalThis, "fetch", fetch);
-  t.mock.method(console, "error", () => {});
-  const p = page();
+  const p = page(fetch);
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+  });
   let renderer;
   await act(async () => {
-    renderer = create(React.createElement(p.Page));
+    renderer = create(
+      React.createElement(QueryClientProvider, { client }, React.createElement(p.Page)),
+    );
   });
-  t.after(() => act(() => renderer.unmount()));
+  await settle();
+  t.after(() => {
+    act(() => renderer.unmount());
+    client.clear();
+  });
   return { ...p, renderer };
 }
-it("admin page shows loading before the request resolves and renders captured subscription rows", async (t) => {
-  let finish;
-  const promise = new Promise((resolve) => {
-    finish = resolve;
-  });
+it("Admin renders captured subscription rows through the SDK", async (t) => {
   const h = await mount(t, async (url) => {
     assert.equal(url, "/admin/spreadconnect/hooks");
-    return promise;
+    return { subscriptions: fixture("subscriptions.list").data };
   });
-  assert.match(JSON.stringify(h.renderer.toJSON()), /Loading webhooks/);
-  await act(async () => finish(response({ subscriptions: fixture("subscriptions.list").data })));
   assert.equal(
     h.renderer.root.findAllByType("IconButton").length,
     fixture("subscriptions.list").data.length,
   );
-  assert.match(JSON.stringify(h.renderer.toJSON()), /Article.added/);
   assert.equal(h.config.label, "Spreadconnect");
 });
-it("admin page shows an empty state when the response has no subscriptions", async (t) => {
-  const h = await mount(t, async () => response({}));
-  assert.match(JSON.stringify(h.renderer.toJSON()), /No active webhooks/);
-});
-for (const mode of ["http", "network", "json"])
-  it(`admin page reports ${mode} loading errors and ends the loading state`, async (t) => {
-    const h = await mount(t, async () => {
-      if (mode === "network") throw new Error("offline");
-      return mode === "json"
-        ? {
-            ok: true,
-            json: async () => {
-              throw new Error("invalid JSON");
-            },
-          }
-        : response({}, false);
-    });
-    assert.equal(h.toastCalls[0][0], "error");
-    assert.doesNotMatch(JSON.stringify(h.renderer.toJSON()), /Loading webhooks/);
+it("Admin reports query errors with a retry action", async (t) => {
+  const h = await mount(t, async () => {
+    throw new Error("offline");
   });
-it("admin registration sends POST, disables its loading state afterward, and refreshes subscriptions", async (t) => {
+  assert.match(JSON.stringify(h.renderer.toJSON()), /Could not load webhooks/);
+  assert.equal(h.renderer.root.findAllByType("Button").length, 2);
+});
+it("Admin reports partial registration failures and refreshes subscriptions", async (t) => {
   const calls = [];
   const h = await mount(t, async (url, options) => {
     calls.push([url, options]);
-    return response({ subscriptions: [] });
+    return options
+      ? { data: [{ event: "Article.added", status: "failed" }] }
+      : { subscriptions: [] };
   });
   await act(async () => h.renderer.root.findByType("Button").props.onClick());
-  assert.deepEqual(calls, [
-    ["/admin/spreadconnect/hooks", undefined],
-    ["/admin/spreadconnect/hooks/register", { method: "POST" }],
-    ["/admin/spreadconnect/hooks", undefined],
-  ]);
-  assert.equal(h.toastCalls[0][0], "success");
-  assert.equal(h.renderer.root.findByType("Button").props.isLoading, false);
-});
-it("admin registration reports request failures and clears its loading state", async (t) => {
-  const h = await mount(t, async (url, options) => response({ subscriptions: [] }, !options));
-  await act(async () => h.renderer.root.findByType("Button").props.onClick());
+  await settle();
+  assert.deepEqual(calls[1], ["/admin/spreadconnect/hooks/register", { method: "POST" }]);
   assert.equal(h.toastCalls[0][0], "error");
-  assert.equal(h.renderer.root.findByType("Button").props.isLoading, false);
-});
-it("admin deletion disables all delete buttons until completion and refreshes the table", async (t) => {
-  const subscriptions = fixture("subscriptions.list").data.slice(0, 2),
-    calls = [];
-  let finish;
-  const pending = new Promise((resolve) => {
-    finish = resolve;
-  });
-  const h = await mount(t, async (url, options) => {
-    calls.push([url, options]);
-    return options ? pending : response({ subscriptions: calls.length > 1 ? [] : subscriptions });
-  });
-  let action;
-  await act(async () => {
-    action = h.renderer.root.findAllByType("IconButton")[0].props.onClick();
-  });
-  assert.ok(h.renderer.root.findAllByType("IconButton").every((x) => x.props.disabled));
-  assert.equal(h.renderer.root.findAllByType("IconButton")[0].props.isLoading, true);
-  await act(async () => {
-    finish(response({ status: 200 }));
-    await action;
-  });
-  assert.deepEqual(calls[1], [
-    `/admin/spreadconnect/hooks/${subscriptions[0].id}`,
-    { method: "DELETE" },
-  ]);
+  assert.match(JSON.stringify(h.renderer.toJSON()), /Registration failed for/);
   assert.equal(calls.length, 3);
-  assert.equal(h.toastCalls[0][0], "success");
-  assert.match(JSON.stringify(h.renderer.toJSON()), /No active webhooks/);
 });
-it("admin deletion reports failure, retains rows, and enables delete buttons again", async (t) => {
-  const h = await mount(t, async (url, options) =>
-    response({ subscriptions: fixture("subscriptions.list").data.slice(0, 2) }, !options),
-  );
-  await act(async () => h.renderer.root.findAllByType("IconButton")[0].props.onClick());
-  assert.equal(h.toastCalls[0][0], "error");
-  assert.ok(
-    h.renderer.root
-      .findAllByType("IconButton")
-      .every((x) => !x.props.disabled && !x.props.isLoading),
-  );
+it("Admin deletion uses the SDK and refreshes the table", async (t) => {
+  let deleted = false;
+  const h = await mount(t, async (url, options) => {
+    if (options) {
+      assert.equal(options.method, "DELETE");
+      deleted = true;
+      return { status: 200 };
+    }
+    return { subscriptions: deleted ? [] : fixture("subscriptions.list").data.slice(0, 1) };
+  });
+  await act(async () => h.renderer.root.findByType("IconButton").props.onClick());
+  await settle();
+  assert.equal(h.toastCalls[0][0], "success");
+  assert.match(JSON.stringify(h.renderer.toJSON()), /No webhooks are registered/);
 });

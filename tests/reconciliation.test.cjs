@@ -3,7 +3,7 @@ const { describe, it } = require("node:test");
 
 const {
   preparePaidSpreadconnectFulfillmentState,
-} = require("../.medusa/server/src/workflows/spreadconnect-fulfillment/steps/prepare-paid-spreadconnect-fulfillment.js");
+} = require("../.medusa/server/src/workflows/fulfillment/steps/prepare-paid-spreadconnect-fulfillment.js");
 const subscriber = require("../.medusa/server/src/subscribers/spreadconnect-order-payment-reconciliation.js");
 
 const providerId = "spreadconnect_spreadconnect";

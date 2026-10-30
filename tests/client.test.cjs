@@ -2,9 +2,9 @@ const assert = require("node:assert/strict");
 const { it } = require("node:test");
 const { fixture, makeLogger } = require("./helpers/plugin.cjs");
 const {
-  SpreadconnectClient: Client,
-} = require("../.medusa/server/src/lib/spreadconnect-client.js");
-const errors = require("../.medusa/server/src/lib/spreadconnect-errors.js");
+  SpreadconnectApiService: Client,
+} = require("../.medusa/server/src/services/spreadconnect-api.js");
+const errors = require("../.medusa/server/src/lib/errors.js");
 const options = {
   baseUrl: " https://example.invalid ",
   token: " fixture-token ",
@@ -12,16 +12,7 @@ const options = {
 };
 const cases = [
   ["createOrder", "orders", "create", [{}], "orders.create"],
-  ["updateOrder", "orders", "update", ["42", {}], "orders.update"],
-  [
-    "getShippingTypes",
-    "orders",
-    "get_available_shipping_types",
-    ["42"],
-    "orders.get_available_shipping_types",
-  ],
-  ["setShippingType", "orders", "set_shipping_type", ["42", "type"], "orders.set_shipping_type"],
-  ["confirmOrder", "orders", "confirm", ["42"], "orders.confirm"],
+
   ["listWebhooks", "subscriptions", "list", [], "subscriptions.list"],
   ["createWebhook", "subscriptions", "create", [{}], "subscriptions.create"],
   ["deleteWebhook", "subscriptions", "delete", ["sub"], "subscriptions.delete"],
@@ -35,7 +26,7 @@ const cases = [
   ],
   ["deleteArticle", "articles", "delete", [42], "articles.delete"],
 ];
-const voidMethods = new Set(["setShippingType", "confirmOrder", "createWebhook", "deleteWebhook"]);
+const voidMethods = new Set(["createWebhook", "deleteWebhook"]);
 for (const [method, group, endpoint, args, name] of cases) {
   it(`client ${method}: captured response and exact SDK arguments`, async () => {
     const response = fixture(name);
@@ -127,7 +118,6 @@ it("client handles absent optional response data and invalid stock", async () =>
     stocks: { get: async () => ({ status: 200, data: "27" }) },
   }));
   assert.deepEqual(await client.listWebhooks(), []);
-  assert.deepEqual(await client.getShippingTypes("42"), []);
   assert.equal(await client.getProductTypeSizeChart("20"), null);
   assert.equal(await client.getStockBySku("sku"), undefined);
 });

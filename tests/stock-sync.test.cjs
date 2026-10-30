@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const { it } = require("node:test");
 const Module = require("node:module");
-const { SpreadconnectClient } = require("../.medusa/server/src/lib/spreadconnect-client.js");
+const { SpreadconnectApiService } = require("../.medusa/server/src/services/spreadconnect-api.js");
 
 // Replace only the core workflow boundary. Test the real selection and pagination code.
 const originalLoad = Module._load;
@@ -18,7 +18,7 @@ Module._load = function (id, ...args) {
 const {
   prepareStockUpdates,
   syncSpreadconnectStock,
-} = require("../.medusa/server/src/workflows/spreadconnect/sync-stock.js");
+} = require("../.medusa/server/src/workflows/inventory/sync-stock.js");
 Module._load = originalLoad;
 
 const variant = (sku, stock = 10, overrides = {}) => ({
@@ -170,7 +170,7 @@ it("paginates Medusa results and stops after an empty stock page", async () => {
 
 it("calls the SDK list method and rejects API errors or malformed pages", async () => {
   let response = { status: 200, data: { items: { a: 0 }, count: 1, limit: 100, offset: 0 } };
-  const client = new SpreadconnectClient(
+  const client = new SpreadconnectApiService(
     { baseUrl: "https://example.test", token: "test" },
     {},
     async () => ({
@@ -192,4 +192,24 @@ it("calls the SDK list method and rejects API errors or malformed pages", async 
     response = invalid;
     await assert.rejects(client.listStocks({ limit: 100, offset: 0 }));
   }
+});
+
+it("daily job keeps the original cron schedule and calls the stock workflow", async () => {
+  const { load, container, makeLogger } = require("./helpers/plugin.cjs");
+  const logger = makeLogger();
+  const scope = container({ logger });
+  let calls = 0;
+  const job = load("jobs/spreadconnect-stock-sync.js", {
+    "../workflows/inventory/sync-stock": {
+      syncSpreadconnectStock: async (received) => {
+        assert.equal(received, scope);
+        calls++;
+        return { updated: 2 };
+      },
+    },
+  });
+  assert.equal(job.config.schedule, "0 3 * * *");
+  await job.default(scope);
+  assert.equal(calls, 1);
+  assert.match(logger.calls.at(-1)[1], /completed/);
 });

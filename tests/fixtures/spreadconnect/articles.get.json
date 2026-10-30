@@ -19,9 +19,7 @@
         "deprecatedSku": "P900000001A1247S1",
         "d2cPrice": 39.99,
         "b2bPrice": 25.6,
-        "imageIds": [
-          900000001
-        ],
+        "imageIds": [900000001],
         "stock": 27
       }
     ],

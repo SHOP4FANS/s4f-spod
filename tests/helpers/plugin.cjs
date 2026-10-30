@@ -41,6 +41,7 @@ function load(relative, overrides = {}) {
     const normalRequire = mod.require.bind(mod);
     mod.require = (id) => {
       if (Object.hasOwn(overrides, id)) return overrides[id];
+      if (Object.hasOwn(overrides, id + ".js")) return overrides[id + ".js"];
       const resolved = Module._resolveFilename(id, mod);
       if (Object.hasOwn(overrides, resolved)) return overrides[resolved];
       return resolved.startsWith(root + path.sep) ? visit(resolved) : normalRequire(id);

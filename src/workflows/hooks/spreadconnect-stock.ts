@@ -4,7 +4,7 @@ import {
   createCartWorkflow,
   updateLineItemInCartWorkflow,
 } from "@medusajs/medusa/core-flows";
-import { validateLiveStock } from "../spreadconnect/validate-live-stock.js";
+import { validateLiveStock } from "../inventory/validate-live-stock";
 
 createCartWorkflow.hooks.validate(async ({ cart }, { container }) => {
   await validateLiveStock(cart.items ?? [], container);

@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const { it } = require("node:test");
 const { fixture, makeLogger } = require("./helpers/plugin.cjs");
-const m = require("../.medusa/server/src/providers/spreadconnect-fulfillment/mapper.js");
+const m = require("../.medusa/server/src/mappers/fulfillment.js");
 const Provider =
   require("../.medusa/server/src/providers/spreadconnect-fulfillment/service.js").default;
 const address = {
@@ -15,6 +15,8 @@ const address = {
 };
 const context = () => ({
   id: "cart",
+  email: "alex@example.invalid",
+  currency_code: "eur",
   shipping_address: { ...address },
   items: [
     {
@@ -48,27 +50,16 @@ it("numeric conversion supports Medusa raw values and rejects non-finite data", 
     assert.throws(() => m.toFiniteNumber(value, "price"), /finite number/);
   assert.equal(m.toFiniteNumber("39.99", "price"), 39.99);
 });
-it("rate data respects explicit, nested cart, and top-level precedence", () => {
+it("rate data uses saved cart fields and ignores client overrides", () => {
   assert.deepEqual(
-    m.validateRateData(
-      { email: " explicit@example.invalid ", currency_code: " eur " },
-      {
-        email: "top@example.invalid",
-        currency_code: "usd",
-        cart: { email: "cart@example.invalid", currency_code: "gbp" },
-      },
-    ),
-    { email: "explicit@example.invalid", currency_code: "EUR" },
+    m.validateRateData({ email: "override@example.invalid", currency_code: "USD" }, context()),
+    { email: "alex@example.invalid", currency_code: "EUR" },
   );
-  assert.deepEqual(
-    m.validateRateData(null, { cart: { email: "cart@example.invalid", currency_code: "gbp" } }),
-    { email: "cart@example.invalid", currency_code: "GBP" },
+  assert.throws(() =>
+    m.validateRateData({ email: "override@example.invalid", currency_code: "USD" }, {}),
   );
-  assert.throws(() => m.validateRateData({}, []), /email/);
-  for (const type of ["STANDARD", "EXPRESS"]) assert.equal(m.validatePreferredType(type), type);
-  for (const type of ["standard", "PREMIUM", "", undefined])
-    assert.throws(() => m.validatePreferredType(type), /STANDARD or EXPRESS/);
 });
+
 it("quote mapping retains decimal prices, address fields, SKU precedence, and NEW state", () => {
   const c = context();
   Object.assign(c.shipping_address, {

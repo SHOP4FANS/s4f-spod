@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const { randomUUID } = require("node:crypto");
 const { test } = require("node:test");
 
-const { SpreadconnectClient } = require("../.medusa/server/src/lib/spreadconnect-client.js");
+const { SpreadconnectApiService } = require("../.medusa/server/src/services/spreadconnect-api.js");
 
 const enabled = process.env.SPREADCONNECT_RUN_STAGING_CONTRACT === "true";
 
@@ -47,7 +47,7 @@ test(
       warn() {},
       log() {},
     };
-    const client = new SpreadconnectClient(
+    const client = new SpreadconnectApiService(
       {
         baseUrl,
         token,
@@ -103,20 +103,30 @@ test(
 
 const shipmentOrderId = process.env.SPREADCONNECT_STAGING_SHIPPED_ORDER_ID?.trim();
 
-test('Spreadconnect staging shipment read contract', { skip: !enabled || !shipmentOrderId }, async () => {
-  const baseUrl = process.env.SPREADCONNECT_STAGING_BASE_URL?.trim() ?? '';
-  assert.match(new URL(baseUrl).hostname, /(staging|sandbox|test)/i);
-  const client = new SpreadconnectClient({ baseUrl, token: process.env.SPREADCONNECT_STAGING_TOKEN }, console);
-  const order = await client.getOrder(shipmentOrderId);
-  const shipments = await client.getShipments(shipmentOrderId);
-  assert.equal(String(order.id), shipmentOrderId);
-  assert.ok(shipments.length, 'Use an existing shipped staging order.');
-  const { isShipmentSentWebhookPayload } = require('../.medusa/server/src/modules/spreadconnect/types/webhook.js');
-  for (const shipment of shipments) {
-    assert.equal(isShipmentSentWebhookPayload({ eventType: 'Shipment.sent', data: { shipment } }), true);
-    assert.equal(String(shipment.orderId), shipmentOrderId);
-    for (const reference of shipment.externalOrderItemReferences ?? []) {
-      assert.ok(order.orderItems.some((item) => item.externalOrderItemReference === reference));
+test(
+  "Spreadconnect staging shipment read contract",
+  { skip: !enabled || !shipmentOrderId },
+  async () => {
+    const baseUrl = process.env.SPREADCONNECT_STAGING_BASE_URL?.trim() ?? "";
+    assert.match(new URL(baseUrl).hostname, /(staging|sandbox|test)/i);
+    const client = new SpreadconnectApiService(
+      { baseUrl, token: process.env.SPREADCONNECT_STAGING_TOKEN },
+      console,
+    );
+    const order = await client.getOrder(shipmentOrderId);
+    const shipments = await client.getShipments(shipmentOrderId);
+    assert.equal(String(order.id), shipmentOrderId);
+    assert.ok(shipments.length, "Use an existing shipped staging order.");
+    const { isShipmentSentWebhookPayload } = require("../.medusa/server/src/types/webhook.js");
+    for (const shipment of shipments) {
+      assert.equal(
+        isShipmentSentWebhookPayload({ eventType: "Shipment.sent", data: { shipment } }),
+        true,
+      );
+      assert.equal(String(shipment.orderId), shipmentOrderId);
+      for (const reference of shipment.externalOrderItemReferences ?? []) {
+        assert.ok(order.orderItems.some((item) => item.externalOrderItemReference === reference));
+      }
     }
-  }
-});
+  },
+);

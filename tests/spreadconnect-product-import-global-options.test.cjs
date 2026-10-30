@@ -7,13 +7,11 @@ const {
   syncProductGlobalOptionValueLinks,
   toCreateProductOptionLinks,
   toProductOptionIds,
-} = require("../.medusa/server/src/workflows/spreadconnect/resolve-global-product-options.js");
-const {
-  mapArticleWebhookToProductOptions,
-} = require("../.medusa/server/src/modules/spreadconnect/mappers/article-added-to-medusa-product.js");
+} = require("../.medusa/server/src/workflows/products/resolve-global-product-options.js");
+const { mapArticleWebhookToProductOptions } = require("../.medusa/server/src/mappers/product.js");
 const {
   syncSpreadconnectProductPresentation,
-} = require("../.medusa/server/src/workflows/spreadconnect/sync-article-presentation.js");
+} = require("../.medusa/server/src/workflows/products/sync-article-presentation.js");
 
 const optionValues = (optionId, values) =>
   values.map((value) => ({
@@ -21,13 +19,7 @@ const optionValues = (optionId, values) =>
     value,
   }));
 
-const option = ({
-  id,
-  title,
-  values,
-  is_exclusive = false,
-  metadata = {},
-}) => ({
+const option = ({ id, title, values, is_exclusive = false, metadata = {} }) => ({
   id,
   title,
   is_exclusive,
@@ -71,10 +63,7 @@ class FakeProductModuleService {
     this.calls.listProductOptions.push({ filters, config });
 
     return this.options.filter((existingOption) => {
-      if (
-        filters.title !== undefined &&
-        existingOption.title !== filters.title
-      ) {
+      if (filters.title !== undefined && existingOption.title !== filters.title) {
         return false;
       }
 
@@ -326,10 +315,7 @@ describe("Spreadconnect global product option import", () => {
         },
       },
     ]);
-    assert.deepEqual(resolved[0].value_ids, [
-      "opt_color_1_red",
-      "opt_color_1_blue",
-    ]);
+    assert.deepEqual(resolved[0].value_ids, ["opt_color_1_red", "opt_color_1_blue"]);
     assert.equal(testLogger.warnings.length, 1);
   });
 

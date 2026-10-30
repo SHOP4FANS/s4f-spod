@@ -1,11 +1,11 @@
 const assert = require("node:assert/strict");
 const { it } = require("node:test");
 const { fixture, articlePayload } = require("./helpers/plugin.cjs");
-const m = require("../.medusa/server/src/modules/spreadconnect/mappers/article-added-to-medusa-product.js");
+const m = require("../.medusa/server/src/mappers/product.js");
 const {
   getSpreadconnectArticleIdFromProduct: articleId,
-} = require("../.medusa/server/src/modules/spreadconnect/mappers/medusa-product-to-spreadconnect-article.js");
-const guards = require("../.medusa/server/src/modules/spreadconnect/types/webhook.js");
+} = require("../.medusa/server/src/mappers/article-id.js");
+const guards = require("../.medusa/server/src/types/webhook.js");
 for (const article of [fixture("articles.get").data, ...fixture("articles.list").data.items]) {
   it(`maps captured article ${article.id} without changing prices, stock, or options`, () => {
     const payload = articlePayload("Article.added", article);
@@ -89,8 +89,8 @@ it("mapping handles missing names, SKUs, prices, stock, and empty variant lists"
     Size: "Size Unknown",
   });
   assert.deepEqual(result.variants[0].prices, []);
-  assert.equal(result.variants[0].manage_inventory, false);
-  assert.equal(result.variants[0].allow_backorder, true);
+  assert.equal(result.variants[0].manage_inventory, true);
+  assert.equal(result.variants[0].allow_backorder, false);
   assert.equal(result.metadata.spreadconnect.size_chart, null);
   assert.deepEqual(
     m

@@ -10,8 +10,8 @@ const {
 } = require("@medusajs/framework/utils");
 const { asValue } = require("@medusajs/framework/awilix");
 const {
-  receiveSpreadconnectOrderWebhookWorkflow,
-} = require("../.medusa/server/src/workflows/spreadconnect/receive-order-webhook.js");
+  receiveSpreadconnectWebhookWorkflow,
+} = require("../.medusa/server/src/workflows/webhooks/receive-webhook.js");
 
 const databaseUrl = process.env.SPREADCONNECT_TEST_DATABASE_URL;
 
@@ -73,7 +73,7 @@ test(
       };
       const deliveries = await Promise.all(
         [1, 2].map(() =>
-          receiveSpreadconnectOrderWebhookWorkflow(container).run({ input: { payload } }),
+          receiveSpreadconnectWebhookWorkflow(container).run({ input: { payload } }),
         ),
       );
       receiptId = deliveries[0].result.receipt_id;

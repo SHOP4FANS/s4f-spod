@@ -1,6 +1,6 @@
 import { SubscriberArgs, type SubscriberConfig } from "@medusajs/framework";
 
-import { syncProductDeleteToSpreadconnectWorkflow } from "../workflows/spreadconnect/sync-product-delete.js";
+import { syncProductDeleteToSpreadconnectWorkflow } from "../workflows/products/sync-product-delete";
 
 export default async function productDeletedHandler({
   event: { data },

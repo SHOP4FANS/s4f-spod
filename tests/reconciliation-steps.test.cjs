@@ -3,7 +3,7 @@ const { it } = require("node:test");
 const { load, workflowSdk, container, makeLogger } = require("./helpers/plugin.cjs");
 const overrides = { "@medusajs/framework/workflows-sdk": workflowSdk };
 const resolve = load(
-  "workflows/spreadconnect-fulfillment/steps/resolve-reconciliation-target.js",
+  "workflows/fulfillment/steps/resolve-reconciliation-target.js",
   overrides,
 ).resolveReconciliationTargetStep;
 for (const [source, records, expected] of [
@@ -64,14 +64,14 @@ for (const [source, records, expected] of [
     if (calls[1]) assert.deepEqual(calls[1].filters, { payment_collection_id: "pc" });
   });
 const prepareModule = load(
-  "workflows/spreadconnect-fulfillment/steps/prepare-paid-spreadconnect-fulfillment.js",
+  "workflows/fulfillment/steps/prepare-paid-spreadconnect-fulfillment.js",
   overrides,
 );
 it("preparation skips queries for unresolved targets", async () => {
   assert.deepEqual(
     (
       await prepareModule.preparePaidSpreadconnectFulfillmentStep.invoke(
-        { resolved: false, reason: "payment_not_found" },
+        { target: { resolved: false, reason: "payment_not_found" } },
         { container: container({}) },
       )
     ).result,
@@ -86,7 +86,13 @@ it("preparation loads current order/payment/options and logs eligibility", async
       {
         id: "order",
         payment_collections: [{ id: "pc" }],
-        shipping_methods: [{ shipping_option_id: "option" }],
+        shipping_methods: [
+          {
+            id: "sm",
+            shipping_option_id: "option",
+            data: { integration: "spreadconnect", preferred_type: "STANDARD" },
+          },
+        ],
         items: [
           {
             id: "item",
@@ -114,13 +120,21 @@ it("preparation loads current order/payment/options and logs eligibility", async
   });
   const target = { resolved: true, order_id: "order", payment_collection_id: "pc" };
   const result = (
-    await prepareModule.preparePaidSpreadconnectFulfillmentStep.invoke(target, { container: scope })
+    await prepareModule.preparePaidSpreadconnectFulfillmentStep.invoke(
+      { target },
+      { container: scope },
+    )
   ).result;
-  assert.deepEqual(result, {
+  const { order, fulfillment_items, ...eligibility } = result;
+  assert.equal(order.id, "order");
+  assert.deepEqual(fulfillment_items, [{ line_item_id: "item", quantity: 2 }]);
+  assert.deepEqual(eligibility, {
     eligible: true,
     order_id: "order",
     payment_collection_id: "pc",
     shipping_option_id: "option",
+    shipping_method_id: "sm",
+    preferred_type: "STANDARD",
     items: [{ id: "item", quantity: 2 }],
   });
   assert.deepEqual(
@@ -132,9 +146,12 @@ it("preparation loads current order/payment/options and logs eligibility", async
   calls.length = 0;
   assert.equal(
     (
-      await prepareModule.preparePaidSpreadconnectFulfillmentStep.invoke(target, {
-        container: scope,
-      })
+      await prepareModule.preparePaidSpreadconnectFulfillmentStep.invoke(
+        { target },
+        {
+          container: scope,
+        },
+      )
     ).result.reason,
     "order_not_found",
   );
@@ -145,7 +162,13 @@ it("preparation handles absent items, invalid quantities, detail quantities, and
     order: {
       id: "order",
       payment_collections: [{ id: "pc" }],
-      shipping_methods: [{ shipping_option_id: "option" }],
+      shipping_methods: [
+        {
+          id: "sm",
+          shipping_option_id: "option",
+          data: { integration: "spreadconnect", preferred_type: "STANDARD" },
+        },
+      ],
     },
     paymentCollection: { id: "pc", status: "completed", amount: 1, captured_amount: 1 },
     shippingOptions: [{ id: "option", provider_id: "provider", shipping_profile_id: "profile" }],

@@ -2,22 +2,20 @@ const assert = require("node:assert/strict");
 const { describe, it } = require("node:test");
 const { asValue } = require("@medusajs/framework/awilix");
 const { createMedusaContainer, Modules } = require("@medusajs/framework/utils");
-const {
-  isShipmentSentWebhookPayload,
-} = require("../.medusa/server/src/modules/spreadconnect/types/webhook.js");
+const { isShipmentSentWebhookPayload } = require("../.medusa/server/src/types/webhook.js");
 const {
   handleSpreadconnectShipmentSentWebhookWorkflow,
   areFulfillmentItemsSent,
   mergeShipmentData,
   shipmentTrackingLabels,
-} = require("../.medusa/server/src/workflows/spreadconnect/handle-shipment-sent-webhook.js");
+} = require("../.medusa/server/src/workflows/orders/handle-shipment-sent-webhook.js");
 const {
-  receiveSpreadconnectOrderWebhookWorkflow,
-} = require("../.medusa/server/src/workflows/spreadconnect/receive-order-webhook.js");
+  receiveSpreadconnectWebhookWorkflow,
+} = require("../.medusa/server/src/workflows/webhooks/receive-webhook.js");
 const {
   processSpreadconnectWebhookReceiptWorkflow,
-} = require("../.medusa/server/src/workflows/spreadconnect/process-webhook-receipt.js");
-const { SpreadconnectClient } = require("../.medusa/server/src/lib/spreadconnect-client.js");
+} = require("../.medusa/server/src/workflows/webhooks/process-webhook-receipt.js");
+const { SpreadconnectApiService } = require("../.medusa/server/src/services/spreadconnect-api.js");
 const retryJob = require("../.medusa/server/src/jobs/spreadconnect-webhook-retries.js").default;
 const { POST } = require("../.medusa/server/src/api/spreadconnect/webhooks/route.js");
 
@@ -106,6 +104,8 @@ function harness() {
           (receipt) =>
             (!filters.id || receipt.id === filters.id) &&
             (!filters.status || receipt.status === filters.status) &&
+            (!filters.resource_key || receipt.resource_key === filters.resource_key) &&
+            (!filters.created_at?.$gt || receipt.created_at > filters.created_at.$gt) &&
             (!filters.next_attempt_at?.$lte ||
               receipt.next_attempt_at <= filters.next_attempt_at.$lte),
         )
@@ -113,7 +113,7 @@ function harness() {
     },
     async createWebhookReceipts(input) {
       if (receipts.has(input.id)) throw new Error("Duplicate");
-      const receipt = { status: "pending", attempts: 0, ...input };
+      const receipt = { status: "pending", attempts: 0, created_at: new Date(), ...input };
       receipts.set(receipt.id, receipt);
       return structuredClone(receipt);
     },
@@ -193,9 +193,8 @@ async function run(h, value = payload()) {
 }
 
 async function receive(h, value = payload()) {
-  return (
-    await receiveSpreadconnectOrderWebhookWorkflow(h.container).run({ input: { payload: value } })
-  ).result.receipt_id;
+  return (await receiveSpreadconnectWebhookWorkflow(h.container).run({ input: { payload: value } }))
+    .result.receipt_id;
 }
 
 async function processReceipt(h, id) {
@@ -228,7 +227,7 @@ describe("Spreadconnect shipment SDK contract", () => {
   });
   it("uses SDK order and shipment methods and normalizes failures", async () => {
     const calls = [];
-    const client = new SpreadconnectClient(
+    const client = new SpreadconnectApiService(
       { baseUrl: "https://api.example", token: "test" },
       logger,
       async () => ({
@@ -250,7 +249,7 @@ describe("Spreadconnect shipment SDK contract", () => {
       ["get", "9001"],
       ["shipments", "9001"],
     ]);
-    const failing = new SpreadconnectClient(
+    const failing = new SpreadconnectApiService(
       { baseUrl: "https://api.example", token: "test" },
       logger,
       async () => ({
@@ -542,5 +541,52 @@ describe("Spreadconnect durable webhook receipts", () => {
     let data = mergeShipmentData({}, [payload().data.shipment]);
     data = mergeShipmentData(data, [payload({ tracking: [{ code: "TRACK1" }] }).data.shipment]);
     assert.equal(shipmentTrackingLabels(data)[0].tracking_url, "https://carrier.example/track/1");
+  });
+});
+
+describe("article receipt recovery", () => {
+  it("holds the product lock through completion and skips a superseded receipt", async () => {
+    const h = harness();
+    const id = await receive(h, {
+      eventType: "Article.removed",
+      data: { pointOfSaleId: 1, articleId: 42 },
+    });
+    const older = h.receipts.get(id);
+    older.created_at = new Date("2026-01-01");
+    h.receipts.set("newer", {
+      id: "newer",
+      resource_key: older.resource_key,
+      status: "completed",
+      created_at: new Date("2026-01-02"),
+    });
+    const update = h.service.updateWebhookReceipts;
+    h.service.updateWebhookReceipts = async (input) => {
+      assert.equal(h.locks.has("spreadconnect:product-sync"), true);
+      return update(input);
+    };
+    assert.deepEqual(await processReceipt(h, id), { status: "ignored", reason: "superseded" });
+    assert.equal(h.locks.size, 0);
+  });
+
+  it("retries a failed article lookup and completes without another delivery", async () => {
+    const h = harness();
+    let calls = 0;
+    h.container.register({
+      [Modules.PRODUCT]: asValue({
+        async listProducts() {
+          if (++calls === 1) throw new Error("Database unavailable");
+          return [];
+        },
+      }),
+    });
+    const id = await receive(h, {
+      eventType: "Article.removed",
+      data: { pointOfSaleId: 1, articleId: 42 },
+    });
+    assert.equal((await processReceipt(h, id)).status, "pending");
+    h.receipts.get(id).next_attempt_at = new Date(0);
+    assert.equal((await processReceipt(h, id)).status, "completed");
+    assert.equal(h.receipts.get(id).attempts, 2);
+    assert.equal(h.locks.size, 0);
   });
 });

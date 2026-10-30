@@ -18,16 +18,16 @@ function webhookHarness({ fail = false } = {}) {
     { logger },
     { baseUrl: "https://example.invalid", token: "fixture", webhookSecret: "fixture-secret" },
   );
-  const overrides = {};
-  for (const kind of ["added", "updated", "removed"])
-    overrides[path.join(root, `workflows/spreadconnect/import-article-${kind}-webhook.js`)] = {
-      [`importArticle${kind[0].toUpperCase() + kind.slice(1)}WebhookWorkflow`]: (scope) => ({
+  const overrides = {
+    [path.join(root, "workflows/webhooks/receive-webhook.js")]: {
+      receiveSpreadconnectWebhookWorkflow: (scope) => ({
         run: async (input) => {
-          calls.push(["workflow", kind, input, scope]);
-          if (fail) throw new Error("failed");
+          calls.push(["workflow", input, scope]);
+          if (fail) throw new Error("storage failed");
         },
       }),
-    };
+    },
+  };
   const { POST } = load("api/spreadconnect/webhooks/route.js", overrides);
   const scope = container({ logger, spreadconnect: service });
   return {
@@ -63,45 +63,27 @@ function webhookHarness({ fail = false } = {}) {
     },
   };
 }
-it("webhook rejects invalid signatures before starting a workflow", async () => {
+it("webhook rejects invalid signatures without persistence", async () => {
   const h = webhookHarness();
   await h.run(articlePayload(), false);
-  assert.deepEqual(h.calls, [["response", 401, { message: "Invalid Signature" }]]);
+  assert.deepEqual(h.calls, [["response", 401, { message: "Invalid signature." }]]);
 });
-for (const kind of ["added", "updated", "removed"]) {
-  it(`webhook accepts Article.${kind} before dispatch and passes the exact payload`, async () => {
-    const h = webhookHarness();
-    const payload = articlePayload(`Article.${kind}`);
+for (const event of ["Article.added", "Article.updated", "Article.removed"]) {
+  it(`${event} is persisted before acknowledgment`, async () => {
+    const h = webhookHarness(),
+      payload = articlePayload(event);
     await h.run(payload);
-    assert.deepEqual(h.calls[0], ["response", 202, ["accepted"]]);
-    assert.equal(h.calls[1][1], kind);
-    assert.deepEqual(h.calls[1][2], { input: { payload } });
-  });
-  it(`webhook rejects invalid Article.${kind} data`, async () => {
-    const h = webhookHarness();
-    await h.run({ eventType: `Article.${kind}`, data: {} });
-    assert.deepEqual(h.calls, [["response", 422, { message: `Invalid Article.${kind} payload.` }]]);
-  });
-  it(`webhook logs asynchronous Article.${kind} failures after acceptance`, async () => {
-    const h = webhookHarness({ fail: true });
-    await h.run(articlePayload(`Article.${kind}`));
-    assert.equal(h.calls[0][1], 202);
-    assert.equal(h.logger.calls[0][0], "error");
+    assert.deepEqual(h.calls[0][1], { input: { payload } });
+    assert.deepEqual(h.calls[1], ["response", 202, ["accepted"]]);
   });
 }
-it("webhook acknowledges unsupported payloads and unused order/shipment events without dispatch", async () => {
-  for (const body of [
-    null,
-    {},
-    { eventType: "Shipment.sent" },
-    { eventType: "Order.cancelled" },
-    { eventType: "Order.needs-action" },
-    { eventType: "Order.processed" },
-  ]) {
-    const h = webhookHarness();
-    await h.run(body);
-    assert.deepEqual(h.calls, [["response", 202, ["accepted"]]]);
-  }
+it("receipt failure prevents acknowledgment", async () => {
+  const h = webhookHarness({ fail: true });
+  await assert.rejects(h.run(articlePayload()), /storage failed/);
+  assert.equal(
+    h.calls.some((x) => x[0] === "response"),
+    false,
+  );
 });
 for (const [route, method, workflowFile, workflowName, input, result, expected] of [
   [
@@ -137,7 +119,7 @@ for (const [route, method, workflowFile, workflowName, input, result, expected] 
       received = [];
     let fail = false;
     const handler = load(`api/admin/spreadconnect/${route}/route.js`, {
-      [path.join(root, `workflows/spreadconnect/${workflowFile}.js`)]: {
+      [path.join(root, `workflows/webhooks/${workflowFile}.js`)]: {
         [workflowName]: (value) => {
           assert.equal(value, scope);
           return {
@@ -171,13 +153,13 @@ it("webhook middleware preserves the raw body for signature validation", () => {
 for (const [file, workflowFile, workflowName, events] of [
   [
     "spreadconnect-product-deleted",
-    "spreadconnect/sync-product-delete",
+    "products/sync-product-delete",
     "syncProductDeleteToSpreadconnectWorkflow",
     [["product.deleted", { productId: "id" }]],
   ],
   [
     "spreadconnect-order-payment-reconciliation",
-    "spreadconnect-fulfillment/reconcile-order-payment",
+    "fulfillment/reconcile-order-payment",
     "reconcileSpreadconnectOrderPaymentWorkflow",
     [
       ["order.placed", { source: "order.placed", order_id: "id" }],

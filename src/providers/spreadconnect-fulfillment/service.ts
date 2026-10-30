@@ -16,11 +16,7 @@ import type { Order } from "spreadconnect-js-sdk" with {
   "resolution-mode": "import",
 };
 
-import {
-  SpreadconnectClient,
-  type SpreadconnectClientOptions,
-} from "../../lib/spreadconnect-client.js";
-import { SpreadconnectValidationError } from "../../lib/spreadconnect-errors.js";
+import { SpreadconnectValidationError } from "../../lib/errors";
 import {
   mapCartContextToQuoteOrder,
   mapPreSubmittedOrderToFulfillmentData,
@@ -29,9 +25,13 @@ import {
   validateRateData,
   type SpreadconnectPreferredType,
   type SpreadconnectShippingMethodData,
-} from "./mapper.js";
+} from "../../mappers/fulfillment";
+import {
+  SpreadconnectApiService,
+  type SpreadconnectApiServiceOptions,
+} from "../../services/spreadconnect-api";
 
-export type SpreadconnectFulfillmentProviderOptions = SpreadconnectClientOptions;
+export type SpreadconnectFulfillmentProviderOptions = SpreadconnectApiServiceOptions;
 
 type InjectedDependencies = {
   logger: Logger;
@@ -77,12 +77,12 @@ class SpreadconnectFulfillmentProviderService extends AbstractFulfillmentProvide
   static identifier = "spreadconnect";
 
   protected readonly logger_: Logger;
-  protected client_: SpreadconnectClient;
+  protected client_: SpreadconnectApiService;
 
   constructor({ logger }: InjectedDependencies, options: SpreadconnectFulfillmentProviderOptions) {
     super();
     this.logger_ = logger;
-    this.client_ = new SpreadconnectClient(options, logger);
+    this.client_ = new SpreadconnectApiService(options, logger);
   }
 
   async getFulfillmentOptions(): Promise<FulfillmentOption[]> {
@@ -174,7 +174,6 @@ class SpreadconnectFulfillmentProviderService extends AbstractFulfillmentProvide
               error_class:
                 cancelError instanceof Error ? cancelError.constructor.name : "UnknownError",
             }),
-            cancelError instanceof Error ? cancelError : undefined,
           );
 
           throw cancelError;

@@ -53,35 +53,6 @@ it("service resolves configuration defaults, whitespace, and environment fallbac
     else process.env.SPREADCONNECT_SHIPPING_PROFILE_ID = previous;
   }
 });
-it("service registers every supported event and continues after a failed registration", async () => {
-  const calls = [];
-  const s = service({
-    createWebhook: async (payload) => {
-      calls.push(payload);
-      if (payload.eventType === "Article.updated") throw new Error("failed");
-    },
-  });
-  const result = await s.registerWebhooks();
-  assert.deepEqual(
-    calls.map((x) => x.eventType),
-    [
-      "Article.added",
-      "Article.removed",
-      "Article.updated",
-      "Order.cancelled",
-      "Order.needs-action",
-      "Order.processed",
-      "Shipment.sent",
-    ],
-  );
-  for (const call of calls) {
-    assert.equal(call.url, options.medusaUrl);
-    assert.equal(call.secret, options.webhookSecret);
-  }
-  assert.equal(result.filter((x) => x.status === "success").length, 6);
-  assert.equal(result[2].status, "failed");
-  assert.equal(result[2].error.message, "failed");
-});
 it("service returns subscriptions and propagates listing failures", async () => {
   assert.deepEqual(
     await service({ listWebhooks: async () => fixture("subscriptions.list").data }).listWebhooks(),
@@ -96,28 +67,18 @@ it("service returns subscriptions and propagates listing failures", async () => 
     /offline/,
   );
 });
-it("service maps webhook removal success and failure", async () => {
-  let id;
+it("service delegates webhook removal and propagates failures", async () => {
   assert.equal(
-    (
-      await service({
-        deleteWebhook: async (value) => {
-          id = value;
-        },
-      }).removeWebhook("sub")
-    ).status,
-    200,
+    await service({ deleteWebhook: async () => undefined }).removeWebhook("sub"),
+    undefined,
   );
-  assert.equal(id, "sub");
-  assert.equal(
-    (
-      await service({
-        deleteWebhook: async () => {
-          throw new Error("offline");
-        },
-      }).removeWebhook("sub")
-    ).status,
-    500,
+  await assert.rejects(
+    service({
+      deleteWebhook: async () => {
+        throw new Error("offline");
+      },
+    }).removeWebhook("sub"),
+    /offline/,
   );
 });
 for (const status of ["deleted", "not_found"])
@@ -128,11 +89,7 @@ for (const status of ["deleted", "not_found"])
         return status;
       },
     }).deleteArticle(42);
-    assert.deepEqual(result, {
-      status,
-      articleId: 42,
-      ...(status === "not_found" ? { responseStatus: 404 } : {}),
-    });
+    assert.equal(result, status);
   });
 it("service propagates article deletion failures", async () => {
   await assert.rejects(
@@ -145,7 +102,6 @@ it("service propagates article deletion failures", async () => {
   );
 });
 for (const [method, arg, normalized, empty, fallback, value] of [
-  ["getStockBySku", " SKU ", "SKU", " ", undefined, 27],
   ["getProductTypeSizeChart", 20, "20", " ", null, fixture("productTypes.get_size_chart").data],
 ]) {
   it(`service ${method} normalizes input and safely handles missing data`, async () => {
@@ -172,10 +128,7 @@ for (const [method, arg, normalized, empty, fallback, value] of [
 }
 for (const [method, clientMethod, args, returns] of [
   ["createOrder", "createOrder", [{}], true],
-  ["updateOrder", "updateOrder", ["42", {}], true],
-  ["getShippingTypes", "getShippingTypes", ["42"], true],
-  ["setShippingType", "setShippingType", ["42", "type"], false],
-  ["confirmOrder", "confirmOrder", ["42"], false],
+
   ["cancelOrder", "cancelOrderWithRetry", ["42"], false],
 ])
   it(`service forwards ${method} and propagates failures`, async () => {

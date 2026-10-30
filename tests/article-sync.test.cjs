@@ -3,21 +3,20 @@ const { it } = require("node:test");
 const { fixture, articlePayload, makeLogger, container, load } = require("./helpers/plugin.cjs");
 const {
   resolveArticleWebhookVariantStocks: stocks,
-} = require("../.medusa/server/src/workflows/spreadconnect/resolve-article-variant-stocks.js");
+} = require("../.medusa/server/src/workflows/products/resolve-article-variant-stocks.js");
 const {
   resolveArticleSizeCharts: charts,
-} = require("../.medusa/server/src/workflows/spreadconnect/resolve-article-size-charts.js");
+} = require("../.medusa/server/src/workflows/products/resolve-article-size-charts.js");
 const {
   syncSpreadconnectProductPresentation: presentation,
-} = require("../.medusa/server/src/workflows/spreadconnect/sync-article-presentation.js");
-const options = require("../.medusa/server/src/workflows/spreadconnect/resolve-global-product-options.js");
+} = require("../.medusa/server/src/workflows/products/sync-article-presentation.js");
+const options = require("../.medusa/server/src/workflows/products/resolve-global-product-options.js");
 it("stock resolution preserves finite stock, converts numeric strings, fetches missing stock, and does not mutate input", async () => {
   const p = articlePayload();
   p.data.article.variants = [
     { id: 1, stock: 0 },
     { id: 2, stock: "12" },
     { id: 3, sku: " SKU " },
-    { stock: Infinity },
   ];
   const before = structuredClone(p);
   const calls = [];
@@ -34,11 +33,11 @@ it("stock resolution preserves finite stock, converts numeric strings, fetches m
   });
   assert.deepEqual(
     result.data.article.variants.map((x) => x.stock),
-    [0, 12, 27, Infinity],
+    [0, 12, 27],
   );
-  assert.deepEqual(calls, ["SKU", "SC-900000001-3"]);
+  assert.deepEqual(calls, ["SKU"]);
   assert.deepEqual(p, before);
-  assert.equal(logger.calls.filter((x) => x[0] === "warn").length, 1);
+  assert.equal(logger.calls.filter((x) => x[0] === "warn").length, 0);
 });
 it("size chart resolution fetches each product type once and records missing charts", async () => {
   const p = articlePayload();
@@ -90,7 +89,7 @@ function inventoryHarness(variants, locations = [{ id: "loc" }]) {
       updateInventoryLevels: record("update"),
     },
   };
-  const fn = load("workflows/spreadconnect/sync-article-inventory.js", {
+  const fn = load("workflows/products/sync-article-inventory.js", {
     "@medusajs/medusa/core-flows": { createLinksWorkflow: () => ({ run: record("link") }) },
   }).syncSpreadconnectVariantInventory;
   return {

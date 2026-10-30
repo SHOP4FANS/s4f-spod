@@ -9,16 +9,16 @@ const {
   isOrderNeedsActionWebhookPayload,
   isOrderProcessedWebhookPayload,
   isOrderWebhookPayload,
-} = require("../.medusa/server/src/modules/spreadconnect/types/webhook.js");
+} = require("../.medusa/server/src/types/webhook.js");
 const {
   isOrderAlreadyCanceledError,
   resolveSpreadconnectOrderCancellationLockState,
   resolveSpreadconnectOrderCancellationTargetState,
-} = require("../.medusa/server/src/workflows/spreadconnect/handle-order-cancelled-webhook.js");
+} = require("../.medusa/server/src/workflows/orders/handle-order-cancelled-webhook.js");
 const {
   resolveSpreadconnectOrderProcessedLockState,
   resolveSpreadconnectOrderProcessedTargetState,
-} = require("../.medusa/server/src/workflows/spreadconnect/handle-order-status-webhook.js");
+} = require("../.medusa/server/src/workflows/orders/handle-order-status-webhook.js");
 
 const orderPayload = (overrides = {}) => {
   const { data: dataOverrides = {}, ...rest } = overrides;
@@ -128,18 +128,10 @@ describe("Spreadconnect order webhook payload guards", () => {
 
   it("rejects invalid order webhook payload shapes", () => {
     assert.equal(isOrderWebhookPayload({ eventType: "Order.cancelled" }), false);
+    assert.equal(isOrderWebhookPayload(orderPayload({ data: { id: "" } })), false);
+    assert.equal(isOrderWebhookPayload(orderPayload({ data: { id: Number.NaN } })), false);
     assert.equal(
-      isOrderWebhookPayload(orderPayload({ data: { id: "" } })),
-      false,
-    );
-    assert.equal(
-      isOrderWebhookPayload(orderPayload({ data: { id: Number.NaN } })),
-      false,
-    );
-    assert.equal(
-      isOrderWebhookPayload(
-        orderPayload({ data: { externalOrderReference: 123 } }),
-      ),
+      isOrderWebhookPayload(orderPayload({ data: { externalOrderReference: 123 } })),
       false,
     );
   });
@@ -160,10 +152,7 @@ describe("Spreadconnect order webhook payload guards", () => {
   });
 
   it("extracts Medusa order IDs only from confirmed order references", () => {
-    assert.equal(
-      getMedusaOrderIdFromSpreadconnectExternalReference(orderPayload()),
-      "order_1",
-    );
+    assert.equal(getMedusaOrderIdFromSpreadconnectExternalReference(orderPayload()), "order_1");
     assert.equal(
       getMedusaOrderIdFromSpreadconnectExternalReference(
         orderPayload({

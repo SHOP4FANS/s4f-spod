@@ -21,9 +21,7 @@
             "deprecatedSku": "P900000002A2S1",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000002
-            ],
+            "imageIds": [900000002],
             "stock": 48
           },
           {
@@ -40,9 +38,7 @@
             "deprecatedSku": "P900000002A2S2",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000002
-            ],
+            "imageIds": [900000002],
             "stock": 205
           },
           {
@@ -59,9 +55,7 @@
             "deprecatedSku": "P900000002A2S3",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000002
-            ],
+            "imageIds": [900000002],
             "stock": 2090
           },
           {
@@ -78,9 +72,7 @@
             "deprecatedSku": "P900000002A2S4",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000002
-            ],
+            "imageIds": [900000002],
             "stock": 2407
           },
           {
@@ -97,9 +89,7 @@
             "deprecatedSku": "P900000002A2S5",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000002
-            ],
+            "imageIds": [900000002],
             "stock": 3413
           },
           {
@@ -116,9 +106,7 @@
             "deprecatedSku": "P900000002A2S6",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000002
-            ],
+            "imageIds": [900000002],
             "stock": 2613
           },
           {
@@ -135,9 +123,7 @@
             "deprecatedSku": "P900000002A2S38",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000002
-            ],
+            "imageIds": [900000002],
             "stock": 1953
           },
           {
@@ -154,9 +140,7 @@
             "deprecatedSku": "P900000002A2S94",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000002
-            ],
+            "imageIds": [900000002],
             "stock": 342
           },
           {
@@ -173,9 +157,7 @@
             "deprecatedSku": "P900000002A2S102",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000002
-            ],
+            "imageIds": [900000002],
             "stock": 709
           }
         ],
@@ -209,9 +191,7 @@
             "deprecatedSku": "P900000003A2S1",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000003
-            ],
+            "imageIds": [900000003],
             "stock": 48
           },
           {
@@ -228,9 +208,7 @@
             "deprecatedSku": "P900000003A2S2",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000003
-            ],
+            "imageIds": [900000003],
             "stock": 205
           },
           {
@@ -247,9 +225,7 @@
             "deprecatedSku": "P900000003A2S3",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000003
-            ],
+            "imageIds": [900000003],
             "stock": 2090
           },
           {
@@ -266,9 +242,7 @@
             "deprecatedSku": "P900000003A2S4",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000003
-            ],
+            "imageIds": [900000003],
             "stock": 2407
           },
           {
@@ -285,9 +259,7 @@
             "deprecatedSku": "P900000003A2S5",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000003
-            ],
+            "imageIds": [900000003],
             "stock": 3413
           },
           {
@@ -304,9 +276,7 @@
             "deprecatedSku": "P900000003A2S6",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000003
-            ],
+            "imageIds": [900000003],
             "stock": 2613
           },
           {
@@ -323,9 +293,7 @@
             "deprecatedSku": "P900000003A2S38",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000003
-            ],
+            "imageIds": [900000003],
             "stock": 1953
           },
           {
@@ -342,9 +310,7 @@
             "deprecatedSku": "P900000003A2S94",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000003
-            ],
+            "imageIds": [900000003],
             "stock": 342
           },
           {
@@ -361,9 +327,7 @@
             "deprecatedSku": "P900000003A2S102",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000003
-            ],
+            "imageIds": [900000003],
             "stock": 709
           }
         ],
@@ -397,9 +361,7 @@
             "deprecatedSku": "P900000004A2S1",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000004
-            ],
+            "imageIds": [900000004],
             "stock": 48
           },
           {
@@ -416,9 +378,7 @@
             "deprecatedSku": "P900000004A2S2",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000004
-            ],
+            "imageIds": [900000004],
             "stock": 205
           },
           {
@@ -435,9 +395,7 @@
             "deprecatedSku": "P900000004A2S3",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000004
-            ],
+            "imageIds": [900000004],
             "stock": 2090
           },
           {
@@ -454,9 +412,7 @@
             "deprecatedSku": "P900000004A2S4",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000004
-            ],
+            "imageIds": [900000004],
             "stock": 2407
           },
           {
@@ -473,9 +429,7 @@
             "deprecatedSku": "P900000004A2S5",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000004
-            ],
+            "imageIds": [900000004],
             "stock": 3413
           },
           {
@@ -492,9 +446,7 @@
             "deprecatedSku": "P900000004A2S6",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000004
-            ],
+            "imageIds": [900000004],
             "stock": 2613
           },
           {
@@ -511,9 +463,7 @@
             "deprecatedSku": "P900000004A2S38",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000004
-            ],
+            "imageIds": [900000004],
             "stock": 1953
           },
           {
@@ -530,9 +480,7 @@
             "deprecatedSku": "P900000004A2S94",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000004
-            ],
+            "imageIds": [900000004],
             "stock": 342
           },
           {
@@ -549,9 +497,7 @@
             "deprecatedSku": "P900000004A2S102",
             "d2cPrice": 25.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000004
-            ],
+            "imageIds": [900000004],
             "stock": 709
           }
         ],
@@ -585,11 +531,7 @@
             "deprecatedSku": "P900000005A2S1",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000005,
-              900000006,
-              900000007
-            ],
+            "imageIds": [900000005, 900000006, 900000007],
             "stock": 48
           },
           {
@@ -606,11 +548,7 @@
             "deprecatedSku": "P900000005A2S2",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000005,
-              900000006,
-              900000007
-            ],
+            "imageIds": [900000005, 900000006, 900000007],
             "stock": 205
           },
           {
@@ -627,11 +565,7 @@
             "deprecatedSku": "P900000005A2S3",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000005,
-              900000006,
-              900000007
-            ],
+            "imageIds": [900000005, 900000006, 900000007],
             "stock": 2090
           },
           {
@@ -648,11 +582,7 @@
             "deprecatedSku": "P900000005A2S4",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000005,
-              900000006,
-              900000007
-            ],
+            "imageIds": [900000005, 900000006, 900000007],
             "stock": 2407
           },
           {
@@ -669,11 +599,7 @@
             "deprecatedSku": "P900000005A2S5",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000005,
-              900000006,
-              900000007
-            ],
+            "imageIds": [900000005, 900000006, 900000007],
             "stock": 3413
           },
           {
@@ -690,11 +616,7 @@
             "deprecatedSku": "P900000005A2S6",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000005,
-              900000006,
-              900000007
-            ],
+            "imageIds": [900000005, 900000006, 900000007],
             "stock": 2613
           },
           {
@@ -711,11 +633,7 @@
             "deprecatedSku": "P900000005A2S38",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000005,
-              900000006,
-              900000007
-            ],
+            "imageIds": [900000005, 900000006, 900000007],
             "stock": 1953
           },
           {
@@ -732,11 +650,7 @@
             "deprecatedSku": "P900000005A2S94",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000005,
-              900000006,
-              900000007
-            ],
+            "imageIds": [900000005, 900000006, 900000007],
             "stock": 342
           },
           {
@@ -753,11 +667,7 @@
             "deprecatedSku": "P900000005A2S102",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000005,
-              900000006,
-              900000007
-            ],
+            "imageIds": [900000005, 900000006, 900000007],
             "stock": 709
           },
           {
@@ -774,10 +684,7 @@
             "deprecatedSku": "P900000005A1264S1",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000008,
-              900000009
-            ],
+            "imageIds": [900000008, 900000009],
             "stock": 41
           },
           {
@@ -794,10 +701,7 @@
             "deprecatedSku": "P900000005A1264S2",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000008,
-              900000009
-            ],
+            "imageIds": [900000008, 900000009],
             "stock": 120
           },
           {
@@ -814,10 +718,7 @@
             "deprecatedSku": "P900000005A1264S3",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000008,
-              900000009
-            ],
+            "imageIds": [900000008, 900000009],
             "stock": 100
           },
           {
@@ -834,10 +735,7 @@
             "deprecatedSku": "P900000005A1264S4",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000008,
-              900000009
-            ],
+            "imageIds": [900000008, 900000009],
             "stock": 443
           },
           {
@@ -854,10 +752,7 @@
             "deprecatedSku": "P900000005A1264S5",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000008,
-              900000009
-            ],
+            "imageIds": [900000008, 900000009],
             "stock": 171
           },
           {
@@ -874,10 +769,7 @@
             "deprecatedSku": "P900000005A1264S6",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000008,
-              900000009
-            ],
+            "imageIds": [900000008, 900000009],
             "stock": 161
           },
           {
@@ -894,10 +786,7 @@
             "deprecatedSku": "P900000005A1264S38",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000008,
-              900000009
-            ],
+            "imageIds": [900000008, 900000009],
             "stock": 0
           },
           {
@@ -914,10 +803,7 @@
             "deprecatedSku": "P900000005A1264S94",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000008,
-              900000009
-            ],
+            "imageIds": [900000008, 900000009],
             "stock": 32
           },
           {
@@ -934,10 +820,7 @@
             "deprecatedSku": "P900000005A1264S102",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000008,
-              900000009
-            ],
+            "imageIds": [900000008, 900000009],
             "stock": 87
           },
           {
@@ -954,10 +837,7 @@
             "deprecatedSku": "P900000005A1253S1",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000010,
-              900000011
-            ],
+            "imageIds": [900000010, 900000011],
             "stock": 5
           },
           {
@@ -974,10 +854,7 @@
             "deprecatedSku": "P900000005A1253S2",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000010,
-              900000011
-            ],
+            "imageIds": [900000010, 900000011],
             "stock": 95
           },
           {
@@ -994,10 +871,7 @@
             "deprecatedSku": "P900000005A1253S3",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000010,
-              900000011
-            ],
+            "imageIds": [900000010, 900000011],
             "stock": 250
           },
           {
@@ -1014,10 +888,7 @@
             "deprecatedSku": "P900000005A1253S4",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000010,
-              900000011
-            ],
+            "imageIds": [900000010, 900000011],
             "stock": 172
           },
           {
@@ -1034,10 +905,7 @@
             "deprecatedSku": "P900000005A1253S5",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000010,
-              900000011
-            ],
+            "imageIds": [900000010, 900000011],
             "stock": 193
           },
           {
@@ -1054,10 +922,7 @@
             "deprecatedSku": "P900000005A1253S6",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000010,
-              900000011
-            ],
+            "imageIds": [900000010, 900000011],
             "stock": 83
           },
           {
@@ -1074,10 +939,7 @@
             "deprecatedSku": "P900000005A1253S38",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000010,
-              900000011
-            ],
+            "imageIds": [900000010, 900000011],
             "stock": 26
           },
           {
@@ -1094,10 +956,7 @@
             "deprecatedSku": "P900000005A1253S94",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000010,
-              900000011
-            ],
+            "imageIds": [900000010, 900000011],
             "stock": 6
           },
           {
@@ -1114,10 +973,7 @@
             "deprecatedSku": "P900000005A1253S102",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000010,
-              900000011
-            ],
+            "imageIds": [900000010, 900000011],
             "stock": 125
           },
           {
@@ -1134,10 +990,7 @@
             "deprecatedSku": "P900000005A1254S1",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000012,
-              900000013
-            ],
+            "imageIds": [900000012, 900000013],
             "stock": 32
           },
           {
@@ -1154,10 +1007,7 @@
             "deprecatedSku": "P900000005A1254S2",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000012,
-              900000013
-            ],
+            "imageIds": [900000012, 900000013],
             "stock": 261
           },
           {
@@ -1174,10 +1024,7 @@
             "deprecatedSku": "P900000005A1254S3",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000012,
-              900000013
-            ],
+            "imageIds": [900000012, 900000013],
             "stock": 875
           },
           {
@@ -1194,10 +1041,7 @@
             "deprecatedSku": "P900000005A1254S4",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000012,
-              900000013
-            ],
+            "imageIds": [900000012, 900000013],
             "stock": 3173
           },
           {
@@ -1214,10 +1058,7 @@
             "deprecatedSku": "P900000005A1254S5",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000012,
-              900000013
-            ],
+            "imageIds": [900000012, 900000013],
             "stock": 1261
           },
           {
@@ -1234,10 +1075,7 @@
             "deprecatedSku": "P900000005A1254S6",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000012,
-              900000013
-            ],
+            "imageIds": [900000012, 900000013],
             "stock": 700
           },
           {
@@ -1254,10 +1092,7 @@
             "deprecatedSku": "P900000005A1254S38",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000012,
-              900000013
-            ],
+            "imageIds": [900000012, 900000013],
             "stock": 604
           },
           {
@@ -1274,10 +1109,7 @@
             "deprecatedSku": "P900000005A1254S94",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000012,
-              900000013
-            ],
+            "imageIds": [900000012, 900000013],
             "stock": 103
           },
           {
@@ -1294,10 +1126,7 @@
             "deprecatedSku": "P900000005A1254S102",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000012,
-              900000013
-            ],
+            "imageIds": [900000012, 900000013],
             "stock": 62
           },
           {
@@ -1314,10 +1143,7 @@
             "deprecatedSku": "P900000005A1274S1",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000014,
-              900000015
-            ],
+            "imageIds": [900000014, 900000015],
             "stock": 17
           },
           {
@@ -1334,10 +1160,7 @@
             "deprecatedSku": "P900000005A1274S2",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000014,
-              900000015
-            ],
+            "imageIds": [900000014, 900000015],
             "stock": 146
           },
           {
@@ -1354,10 +1177,7 @@
             "deprecatedSku": "P900000005A1274S3",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000014,
-              900000015
-            ],
+            "imageIds": [900000014, 900000015],
             "stock": 381
           },
           {
@@ -1374,10 +1194,7 @@
             "deprecatedSku": "P900000005A1274S4",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000014,
-              900000015
-            ],
+            "imageIds": [900000014, 900000015],
             "stock": 1468
           },
           {
@@ -1394,10 +1211,7 @@
             "deprecatedSku": "P900000005A1274S5",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000014,
-              900000015
-            ],
+            "imageIds": [900000014, 900000015],
             "stock": 786
           },
           {
@@ -1414,10 +1228,7 @@
             "deprecatedSku": "P900000005A1274S6",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000014,
-              900000015
-            ],
+            "imageIds": [900000014, 900000015],
             "stock": 611
           },
           {
@@ -1434,10 +1245,7 @@
             "deprecatedSku": "P900000005A1274S38",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000014,
-              900000015
-            ],
+            "imageIds": [900000014, 900000015],
             "stock": 62
           },
           {
@@ -1454,10 +1262,7 @@
             "deprecatedSku": "P900000005A1274S94",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000014,
-              900000015
-            ],
+            "imageIds": [900000014, 900000015],
             "stock": 0
           },
           {
@@ -1474,10 +1279,7 @@
             "deprecatedSku": "P900000005A1274S102",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000014,
-              900000015
-            ],
+            "imageIds": [900000014, 900000015],
             "stock": 65
           },
           {
@@ -1494,10 +1296,7 @@
             "deprecatedSku": "P900000005A1269S1",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000016,
-              900000017
-            ],
+            "imageIds": [900000016, 900000017],
             "stock": 0
           },
           {
@@ -1514,10 +1313,7 @@
             "deprecatedSku": "P900000005A1269S2",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000016,
-              900000017
-            ],
+            "imageIds": [900000016, 900000017],
             "stock": 694
           },
           {
@@ -1534,10 +1330,7 @@
             "deprecatedSku": "P900000005A1269S3",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000016,
-              900000017
-            ],
+            "imageIds": [900000016, 900000017],
             "stock": 721
           },
           {
@@ -1554,10 +1347,7 @@
             "deprecatedSku": "P900000005A1269S4",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000016,
-              900000017
-            ],
+            "imageIds": [900000016, 900000017],
             "stock": 1600
           },
           {
@@ -1574,10 +1364,7 @@
             "deprecatedSku": "P900000005A1269S5",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000016,
-              900000017
-            ],
+            "imageIds": [900000016, 900000017],
             "stock": 2011
           },
           {
@@ -1594,10 +1381,7 @@
             "deprecatedSku": "P900000005A1269S6",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000016,
-              900000017
-            ],
+            "imageIds": [900000016, 900000017],
             "stock": 811
           },
           {
@@ -1614,10 +1398,7 @@
             "deprecatedSku": "P900000005A1269S38",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000016,
-              900000017
-            ],
+            "imageIds": [900000016, 900000017],
             "stock": 471
           },
           {
@@ -1634,10 +1415,7 @@
             "deprecatedSku": "P900000005A1269S94",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000016,
-              900000017
-            ],
+            "imageIds": [900000016, 900000017],
             "stock": 105
           },
           {
@@ -1654,10 +1432,7 @@
             "deprecatedSku": "P900000005A1269S102",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000016,
-              900000017
-            ],
+            "imageIds": [900000016, 900000017],
             "stock": 549
           },
           {
@@ -1674,10 +1449,7 @@
             "deprecatedSku": "P900000005A1265S1",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000018,
-              900000019
-            ],
+            "imageIds": [900000018, 900000019],
             "stock": 23
           },
           {
@@ -1694,10 +1466,7 @@
             "deprecatedSku": "P900000005A1265S2",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000018,
-              900000019
-            ],
+            "imageIds": [900000018, 900000019],
             "stock": 33
           },
           {
@@ -1714,10 +1483,7 @@
             "deprecatedSku": "P900000005A1265S3",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000018,
-              900000019
-            ],
+            "imageIds": [900000018, 900000019],
             "stock": 57
           },
           {
@@ -1734,10 +1500,7 @@
             "deprecatedSku": "P900000005A1265S4",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000018,
-              900000019
-            ],
+            "imageIds": [900000018, 900000019],
             "stock": 286
           },
           {
@@ -1754,10 +1517,7 @@
             "deprecatedSku": "P900000005A1265S5",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000018,
-              900000019
-            ],
+            "imageIds": [900000018, 900000019],
             "stock": 568
           },
           {
@@ -1774,10 +1534,7 @@
             "deprecatedSku": "P900000005A1265S6",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000018,
-              900000019
-            ],
+            "imageIds": [900000018, 900000019],
             "stock": 243
           },
           {
@@ -1794,10 +1551,7 @@
             "deprecatedSku": "P900000005A1265S38",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000018,
-              900000019
-            ],
+            "imageIds": [900000018, 900000019],
             "stock": 17
           },
           {
@@ -1814,10 +1568,7 @@
             "deprecatedSku": "P900000005A1265S94",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000018,
-              900000019
-            ],
+            "imageIds": [900000018, 900000019],
             "stock": 91
           },
           {
@@ -1834,10 +1585,7 @@
             "deprecatedSku": "P900000005A1265S102",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000018,
-              900000019
-            ],
+            "imageIds": [900000018, 900000019],
             "stock": 0
           },
           {
@@ -1854,9 +1602,7 @@
             "deprecatedSku": "P900000005A1278S1",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000020
-            ],
+            "imageIds": [900000020],
             "stock": 27
           },
           {
@@ -1873,9 +1619,7 @@
             "deprecatedSku": "P900000005A1278S2",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000020
-            ],
+            "imageIds": [900000020],
             "stock": 344
           },
           {
@@ -1892,9 +1636,7 @@
             "deprecatedSku": "P900000005A1278S3",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000020
-            ],
+            "imageIds": [900000020],
             "stock": 603
           },
           {
@@ -1911,9 +1653,7 @@
             "deprecatedSku": "P900000005A1278S4",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000020
-            ],
+            "imageIds": [900000020],
             "stock": 531
           },
           {
@@ -1930,9 +1670,7 @@
             "deprecatedSku": "P900000005A1278S5",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000020
-            ],
+            "imageIds": [900000020],
             "stock": 434
           },
           {
@@ -1949,9 +1687,7 @@
             "deprecatedSku": "P900000005A1278S6",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000020
-            ],
+            "imageIds": [900000020],
             "stock": 215
           },
           {
@@ -1968,9 +1704,7 @@
             "deprecatedSku": "P900000005A1278S38",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000020
-            ],
+            "imageIds": [900000020],
             "stock": 82
           },
           {
@@ -1987,9 +1721,7 @@
             "deprecatedSku": "P900000005A1278S94",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000020
-            ],
+            "imageIds": [900000020],
             "stock": 28
           },
           {
@@ -2006,9 +1738,7 @@
             "deprecatedSku": "P900000005A1278S102",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000020
-            ],
+            "imageIds": [900000020],
             "stock": 76
           },
           {
@@ -2025,10 +1755,7 @@
             "deprecatedSku": "P900000005A1247S1",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000021,
-              900000022
-            ],
+            "imageIds": [900000021, 900000022],
             "stock": 27
           },
           {
@@ -2045,10 +1772,7 @@
             "deprecatedSku": "P900000005A1247S2",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000021,
-              900000022
-            ],
+            "imageIds": [900000021, 900000022],
             "stock": 68
           },
           {
@@ -2065,10 +1789,7 @@
             "deprecatedSku": "P900000005A1247S3",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000021,
-              900000022
-            ],
+            "imageIds": [900000021, 900000022],
             "stock": 130
           },
           {
@@ -2085,10 +1806,7 @@
             "deprecatedSku": "P900000005A1247S4",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000021,
-              900000022
-            ],
+            "imageIds": [900000021, 900000022],
             "stock": 49
           },
           {
@@ -2105,10 +1823,7 @@
             "deprecatedSku": "P900000005A1247S5",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000021,
-              900000022
-            ],
+            "imageIds": [900000021, 900000022],
             "stock": 64
           },
           {
@@ -2125,10 +1840,7 @@
             "deprecatedSku": "P900000005A1247S6",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000021,
-              900000022
-            ],
+            "imageIds": [900000021, 900000022],
             "stock": 58
           },
           {
@@ -2145,10 +1857,7 @@
             "deprecatedSku": "P900000005A1247S38",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000021,
-              900000022
-            ],
+            "imageIds": [900000021, 900000022],
             "stock": 0
           },
           {
@@ -2165,10 +1874,7 @@
             "deprecatedSku": "P900000005A1247S94",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000021,
-              900000022
-            ],
+            "imageIds": [900000021, 900000022],
             "stock": 31
           },
           {
@@ -2185,10 +1891,7 @@
             "deprecatedSku": "P900000005A1247S102",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000021,
-              900000022
-            ],
+            "imageIds": [900000021, 900000022],
             "stock": 107
           },
           {
@@ -2205,10 +1908,7 @@
             "deprecatedSku": "P900000005A1S1",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000023,
-              900000024
-            ],
+            "imageIds": [900000023, 900000024],
             "stock": 63
           },
           {
@@ -2225,10 +1925,7 @@
             "deprecatedSku": "P900000005A1S2",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000023,
-              900000024
-            ],
+            "imageIds": [900000023, 900000024],
             "stock": 488
           },
           {
@@ -2245,10 +1942,7 @@
             "deprecatedSku": "P900000005A1S3",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000023,
-              900000024
-            ],
+            "imageIds": [900000023, 900000024],
             "stock": 293
           },
           {
@@ -2265,10 +1959,7 @@
             "deprecatedSku": "P900000005A1S4",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000023,
-              900000024
-            ],
+            "imageIds": [900000023, 900000024],
             "stock": 531
           },
           {
@@ -2285,10 +1976,7 @@
             "deprecatedSku": "P900000005A1S5",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000023,
-              900000024
-            ],
+            "imageIds": [900000023, 900000024],
             "stock": 320
           },
           {
@@ -2305,10 +1993,7 @@
             "deprecatedSku": "P900000005A1S6",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000023,
-              900000024
-            ],
+            "imageIds": [900000023, 900000024],
             "stock": 94
           },
           {
@@ -2325,10 +2010,7 @@
             "deprecatedSku": "P900000005A1S38",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000023,
-              900000024
-            ],
+            "imageIds": [900000023, 900000024],
             "stock": 181
           },
           {
@@ -2345,10 +2027,7 @@
             "deprecatedSku": "P900000005A1S94",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000023,
-              900000024
-            ],
+            "imageIds": [900000023, 900000024],
             "stock": 203
           },
           {
@@ -2365,10 +2044,7 @@
             "deprecatedSku": "P900000005A1S102",
             "d2cPrice": 124.6,
             "b2bPrice": 25.6,
-            "imageIds": [
-              900000023,
-              900000024
-            ],
+            "imageIds": [900000023, 900000024],
             "stock": 141
           }
         ],
@@ -2554,12 +2230,7 @@
             "deprecatedSku": "P900000006A4S29",
             "d2cPrice": 99,
             "b2bPrice": 11.36,
-            "imageIds": [
-              900000025,
-              900000026,
-              900000027,
-              900000028
-            ],
+            "imageIds": [900000025, 900000026, 900000027, 900000028],
             "stock": 4110
           },
           {
@@ -2576,12 +2247,7 @@
             "deprecatedSku": "P900000006A22S29",
             "d2cPrice": 99,
             "b2bPrice": 11.36,
-            "imageIds": [
-              900000029,
-              900000030,
-              900000031,
-              900000032
-            ],
+            "imageIds": [900000029, 900000030, 900000031, 900000032],
             "stock": 4360
           },
           {
@@ -2598,12 +2264,7 @@
             "deprecatedSku": "P900000006A33S29",
             "d2cPrice": 99,
             "b2bPrice": 11.36,
-            "imageIds": [
-              900000033,
-              900000034,
-              900000035,
-              900000036
-            ],
+            "imageIds": [900000033, 900000034, 900000035, 900000036],
             "stock": 3522
           },
           {
@@ -2620,12 +2281,7 @@
             "deprecatedSku": "P900000006A8S29",
             "d2cPrice": 99,
             "b2bPrice": 11.36,
-            "imageIds": [
-              900000037,
-              900000038,
-              900000039,
-              900000040
-            ],
+            "imageIds": [900000037, 900000038, 900000039, 900000040],
             "stock": 2704
           },
           {
@@ -2642,12 +2298,7 @@
             "deprecatedSku": "P900000006A5S29",
             "d2cPrice": 99,
             "b2bPrice": 11.36,
-            "imageIds": [
-              900000041,
-              900000042,
-              900000043,
-              900000044
-            ],
+            "imageIds": [900000041, 900000042, 900000043, 900000044],
             "stock": 1458
           },
           {
@@ -2664,12 +2315,7 @@
             "deprecatedSku": "P900000006A17S29",
             "d2cPrice": 99,
             "b2bPrice": 11.36,
-            "imageIds": [
-              900000045,
-              900000046,
-              900000047,
-              900000048
-            ],
+            "imageIds": [900000045, 900000046, 900000047, 900000048],
             "stock": 1360
           },
           {
@@ -2686,11 +2332,7 @@
             "deprecatedSku": "P900000006A2S29",
             "d2cPrice": 99,
             "b2bPrice": 11.36,
-            "imageIds": [
-              900000049,
-              900000050,
-              900000051
-            ],
+            "imageIds": [900000049, 900000050, 900000051],
             "stock": 3562
           },
           {
@@ -2707,12 +2349,7 @@
             "deprecatedSku": "P900000006A1S29",
             "d2cPrice": 99,
             "b2bPrice": 11.36,
-            "imageIds": [
-              900000052,
-              900000053,
-              900000054,
-              900000055
-            ],
+            "imageIds": [900000052, 900000053, 900000054, 900000055],
             "stock": 1265
           }
         ],
@@ -2986,9 +2623,7 @@
             "deprecatedSku": "P900000007A4S29",
             "d2cPrice": 11.36,
             "b2bPrice": 11.36,
-            "imageIds": [
-              900000056
-            ],
+            "imageIds": [900000056],
             "stock": 4110
           }
         ],
@@ -3022,11 +2657,7 @@
             "deprecatedSku": "P900000008A1S29",
             "d2cPrice": 15.67,
             "b2bPrice": 15.67,
-            "imageIds": [
-              900000057,
-              900000058,
-              900000059
-            ],
+            "imageIds": [900000057, 900000058, 900000059],
             "stock": 140
           },
           {
@@ -3043,11 +2674,7 @@
             "deprecatedSku": "P900000008A305S29",
             "d2cPrice": 15.67,
             "b2bPrice": 15.67,
-            "imageIds": [
-              900000060,
-              900000061,
-              900000062
-            ],
+            "imageIds": [900000060, 900000061, 900000062],
             "stock": 0
           },
           {
@@ -3064,11 +2691,7 @@
             "deprecatedSku": "P900000008A349S29",
             "d2cPrice": 15.67,
             "b2bPrice": 15.67,
-            "imageIds": [
-              900000063,
-              900000064,
-              900000065
-            ],
+            "imageIds": [900000063, 900000064, 900000065],
             "stock": 52
           }
         ],
@@ -3166,10 +2789,7 @@
             "deprecatedSku": "P900000009A1S442",
             "d2cPrice": 13,
             "b2bPrice": 12.43,
-            "imageIds": [
-              900000066,
-              900000067
-            ],
+            "imageIds": [900000066, 900000067],
             "stock": 2158
           },
           {
@@ -3186,10 +2806,7 @@
             "deprecatedSku": "P900000009A1S443",
             "d2cPrice": 13,
             "b2bPrice": 12.43,
-            "imageIds": [
-              900000066,
-              900000067
-            ],
+            "imageIds": [900000066, 900000067],
             "stock": 2368
           }
         ],
@@ -3231,10 +2848,7 @@
             "deprecatedSku": "P900000010A1S442",
             "d2cPrice": 13,
             "b2bPrice": 12.43,
-            "imageIds": [
-              900000068,
-              900000069
-            ],
+            "imageIds": [900000068, 900000069],
             "stock": 2158
           },
           {
@@ -3251,10 +2865,7 @@
             "deprecatedSku": "P900000010A1S443",
             "d2cPrice": 13,
             "b2bPrice": 12.43,
-            "imageIds": [
-              900000068,
-              900000069
-            ],
+            "imageIds": [900000068, 900000069],
             "stock": 2368
           }
         ],
@@ -3296,10 +2907,7 @@
             "deprecatedSku": "P900000011A1S442",
             "d2cPrice": 13.99,
             "b2bPrice": 12.43,
-            "imageIds": [
-              900000070,
-              900000071
-            ],
+            "imageIds": [900000070, 900000071],
             "stock": 2158
           },
           {
@@ -3316,10 +2924,7 @@
             "deprecatedSku": "P900000011A1S443",
             "d2cPrice": 13.99,
             "b2bPrice": 12.43,
-            "imageIds": [
-              900000070,
-              900000071
-            ],
+            "imageIds": [900000070, 900000071],
             "stock": 2368
           }
         ],

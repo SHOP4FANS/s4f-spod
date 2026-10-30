@@ -3,7 +3,7 @@ const { describe, it } = require("node:test");
 
 const Provider =
   require("../.medusa/server/src/providers/spreadconnect-fulfillment/service.js").default;
-const { SpreadconnectClient } = require("../.medusa/server/src/lib/spreadconnect-client.js");
+const { SpreadconnectApiService } = require("../.medusa/server/src/services/spreadconnect-api.js");
 
 const logger = {
   panic() {},
@@ -56,6 +56,8 @@ const option = (preferredType = "STANDARD") => ({
 });
 
 const context = {
+  email: "buyer@example.com",
+  currency_code: "eur",
   id: "cart_1",
   shipping_address: {
     first_name: "Ada",
@@ -130,7 +132,7 @@ describe("Spreadconnect fulfillment provider", () => {
         preferred_type: "EXPRESS",
         token: "must-not-be-stored",
       },
-      {},
+      context,
     );
 
     assert.deepEqual(result, {
@@ -211,7 +213,7 @@ describe("Spreadconnect fulfillment provider", () => {
     });
   }
 
-  it("calculates from persisted method data when Medusa refresh omits cart email", async () => {
+  it("uses saved cart data instead of stale shipping method data", async () => {
     let payload;
     const client = {
       async createOrder(input) {
@@ -227,11 +229,12 @@ describe("Spreadconnect fulfillment provider", () => {
       {
         integration: "spreadconnect",
         preferred_type: "STANDARD",
-        email: "cart-buyer@example.com",
-        currency_code: "eur",
+        email: "stale@example.com",
+        currency_code: "USD",
       },
       {
         ...context,
+        email: "cart-buyer@example.com",
         currency_code: "eur",
       },
     );
@@ -281,15 +284,11 @@ describe("Spreadconnect fulfillment provider", () => {
     });
 
     await assert.rejects(
-      provider.calculatePrice(option("STANDARD"), { email: "", currency_code: "EUR" }, context),
+      provider.calculatePrice(option("STANDARD"), {}, { ...context, email: "" }),
       /valid email/,
     );
     await assert.rejects(
-      provider.calculatePrice(
-        option("STANDARD"),
-        { email: "buyer@example.com", currency_code: "EU" },
-        context,
-      ),
+      provider.calculatePrice(option("STANDARD"), {}, { ...context, currency_code: "EU" }),
       /three-letter currency/,
     );
     await assert.rejects(
@@ -522,7 +521,7 @@ describe("Spreadconnect client cancellation retry", () => {
         },
       },
     };
-    const client = new SpreadconnectClient(
+    const client = new SpreadconnectApiService(
       {
         baseUrl: "https://api.example.test",
         token: "secret",
@@ -551,7 +550,7 @@ describe("Spreadconnect client cancellation retry", () => {
         },
       },
     };
-    const client = new SpreadconnectClient(
+    const client = new SpreadconnectApiService(
       {
         baseUrl: "https://api.example.test",
         token: "secret",

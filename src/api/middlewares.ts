@@ -1,6 +1,6 @@
 import { defineMiddlewares } from "@medusajs/framework/http";
 
-import { validateSpreadconnectPaymentStock } from "./validate-spreadconnect-payment-stock.js";
+import { validateSpreadconnectPaymentStock } from "./validate-spreadconnect-payment-stock";
 
 export default defineMiddlewares({
   routes: [
