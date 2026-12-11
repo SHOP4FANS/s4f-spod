@@ -6,12 +6,12 @@
 
 > **Unofficial integration:** This plugin is not affiliated with, endorsed by, or an official product of Spreadconnect. Spreadconnect is a third-party service.
 
-This release requires Medusa **2.22.1** and Node.js **22.22.0 or later**. Use the same Medusa version in the host application.
+This release requires Medusa **2.23.2**, React and React DOM **19.3.1** (or compatible 19.x releases), and Node.js **22.22.0 or later**. Use the same Medusa version in the host application.
 
 ## Install
 
 ```bash
-npm install s4f-spreadconnect@0.9.0
+npm install s4f-spreadconnect@1.0.0
 ```
 
 Create a stock location and a shipping profile in Medusa Admin. Use their IDs in the configuration below.

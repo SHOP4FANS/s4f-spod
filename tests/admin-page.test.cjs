@@ -5,7 +5,9 @@ const Module = require("node:module");
 const fs = require("node:fs");
 const ts = require("typescript");
 const React = require("react");
-const { create, act } = require("react-test-renderer");
+const { create } = require("react-test-renderer");
+const { act } = React;
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 const { QueryClient, QueryClientProvider } = require("@tanstack/react-query");
 const { fixture } = require("./helpers/plugin.cjs");
 // React runs real hooks and updates. Medusa visual components become simple host nodes.
